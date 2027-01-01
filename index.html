@@ -403,10 +403,16 @@ function put(o, x, y, r, sc, blur, z, tag, dark = 0) {
   o.el.style.zIndex = z;
   o.t.style.opacity = tag.toFixed(3); o.t.style.transform = `translateX(-50%) scale(${(1 / sc).toFixed(3)})`;
 }
-function slot(j, W, H) {
-  return W / H > 0.9
-    ? { x: (-0.38 + j * 0.152) * W, y: 0.12 * H, s: 0.8, up: j % 2 === 1 }
-    : { x: (-0.3 + (j % 3) * 0.3) * W, y: (j < 3 ? -0.05 : 0.29) * H, s: 0.58, up: false };
+// final line-up: every label sits under its product, and the whole line-up fits between the heading and the bottom edge
+function slot(j, W, H, o, topY) {
+  const LBL = 44, GAP = 14, bot = H / 2 - 18;
+  const wide = W / H > 0.9, cols = wide ? 6 : 3, row = wide ? 0 : (j < 3 ? 0 : 1), col = wide ? j : j % 3;
+  const span = Math.min(W * 0.9, wide ? 1500 : W), cw = span / cols;
+  const rows = wide ? 1 : 2, rowH = (bot - topY - GAP * rows) / rows;
+  const hpx = o.h / 100 * H;
+  const s = Math.max(0.2, Math.min(wide ? 0.8 : 0.58, (rowH - LBL) / hpx, (cw * 0.78) / (hpx * o.ar)));
+  const foot = topY + GAP + row * (rowH + GAP) + (rowH - LBL);   // the bottom of the product; its label hangs below
+  return { x: -span / 2 + cw * (col + 0.5), y: foot - hpx * s / 2, s, up: false };
 }
 
 function draw(p, t = performance.now() / 1000) {
@@ -440,6 +446,7 @@ function draw(p, t = performance.now() / 1000) {
   const wsFit = ws * Math.max(0.55, k), whFit = word.offsetHeight * wsFit;
   const wyFit = Math.max(roomTop + whFit / 2, Math.min(wy, roomBot - whFit / 2));
   wy = lerp(wyFit, wy, free); ws = lerp(wsFit, ws, free);
+  wy = Math.max(wy, roomTop + word.offsetHeight * ws / 2);   // the logo never tucks under the header
   word.style.transform = `translate(-50%,-50%) translate(0,${wy.toFixed(1)}px) scale(${ws.toFixed(3)})`;
   // letters ripple gently while the products circle the name, and settle for the line-up
   const wave = sm(clamp((p - 0.3) / 0.12)) * (1 - land);
@@ -447,6 +454,7 @@ function draw(p, t = performance.now() / 1000) {
   // the line-up heading sits just under the name, so the two never touch
   const wr = word.getBoundingClientRect(), pr0 = pin.getBoundingClientRect();
   capSub.style.top = (wr.bottom - pr0.top + 14).toFixed(1) + 'px';
+  const lineTop = (capSub.offsetHeight ? capSub.offsetTop + capSub.offsetHeight : wr.bottom - pr0.top) - H / 2 + 6;
 
   // 3. products rise out of the open carton one by one, then join the orbit around the name.
   //    While any part is still inside, the item sits between the carton's back and front layers,
@@ -491,7 +499,7 @@ function draw(p, t = performance.now() / 1000) {
     // rising items pass behind the name (so nothing covers CORPORATION); on the ring the front half passes in front
     let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 10 : 1) : 8);
     const dark = (1 - ease) * 0.55;
-    const S = slot(lineup.indexOf(i), W, H);
+    const S = slot(lineup.indexOf(i), W, H, o, lineTop);
     o.t.classList.toggle('up', S.up);
     x = lerp(x, S.x, land); y = lerp(y, S.y, land); sc = lerp(sc, S.s, land); r = lerp(r, 0, land); bl = lerp(bl, 0, land);
     if (land > 0.5) z = 3;
