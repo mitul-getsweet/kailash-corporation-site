@@ -186,6 +186,82 @@ nav a.cta:hover,nav a.cta:focus-visible{background:linear-gradient(135deg,#e2bd6
 .shot .none .ring{width:86px;height:86px;border-radius:50%;border:1.5px dashed rgba(201,160,70,.7);display:grid;place-items:center;background:rgba(255,253,248,.7);animation:soonPulse 3.2s ease-in-out infinite}
 .shot .none img{width:46px;height:46px;opacity:.75}
 @keyframes soonPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,160,70,.25)}50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(201,160,70,0)}}
+/* range filter buttons */
+.filters button{flex:none;font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:10px 16px;min-height:44px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);transition:background .3s,color .3s,border-color .3s,transform .2s,box-shadow .3s}
+.filters button span{color:var(--gold);font-weight:600;transition:color .3s}
+.filters button:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.filters button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.filters button.on{background:linear-gradient(135deg,#d9b25e,#b8892f);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(150,105,30,.7)}
+.filters button.on span{color:#fff}
+#ranges .range.gone{display:none}
+#ranges .range.solo{grid-column:1/-1}
+#ranges .range.solo .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){#ranges .range.solo .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cards open a detail view; a gold light follows the pointer */
+.card{cursor:pointer}
+.card:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),rgba(255,232,170,.42),transparent 60%)}
+.card:hover::after{opacity:1}
+.card .spec{display:flex;align-items:center;gap:6px}
+.card .more{margin-left:auto;font-size:13px;font-weight:600;color:var(--gold);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.card .more::after{content:" →"}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
+.swipe-hint,.swipe-bar{display:none}
+/* phones: each range becomes a swipeable row */
+@media(max-width:600px){
+  #ranges .grid,#ranges .n2 .grid,#ranges .n3 .grid,#ranges .range.solo .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:6px 16px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #ranges .grid::-webkit-scrollbar{display:none}
+  #ranges .card{flex:0 0 80%;scroll-snap-align:center}
+  #ranges .n1 .card{flex-basis:100%}
+  .swipe-hint{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600;color:var(--gold);animation:nudge 1.6s ease-in-out infinite}
+  .swipe-hint::after{content:"→"}
+  .swipe-bar{display:block;height:3px;border-radius:3px;background:var(--line);margin:2px 0 0;overflow:hidden}
+  .swipe-bar i{display:block;height:100%;width:30%;border-radius:3px;background:linear-gradient(90deg,#d9b25e,#b8892f);transform-origin:0 0}
+  .card .more{opacity:1;transform:none}
+}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* product detail pop-up */
+.pm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.pm[hidden]{display:none}
+.pm-bg{position:absolute;inset:0;background:rgba(40,27,12,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+.pm.open .pm-bg{opacity:1}
+.pm-card{position:relative;width:min(980px,100%);max-height:calc(100svh - 24px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--bg2);border-radius:26px;border:1px solid rgba(201,160,70,.35);box-shadow:0 40px 80px -30px rgba(40,25,8,.6);opacity:0;transform:translateY(26px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.1)}
+.pm.open .pm-card{opacity:1;transform:none}
+.pm-x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(201,160,70,.16);font-size:26px;line-height:1;cursor:pointer;color:var(--ink);transition:background .2s,transform .3s}
+.pm-x:hover{background:rgba(201,160,70,.3);transform:rotate(90deg)}
+.pm-stage{position:relative;min-height:360px;background:radial-gradient(75% 80% at 40% 35%,#fffdf8,#f4e9d6 60%,#e8d9bf);perspective:900px;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;overflow:hidden}
+.pm-stage.dragging{cursor:grabbing}
+.pm-spin{position:relative;width:88%;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,1.3,.4,1);z-index:1}
+.pm-stage.dragging .pm-spin{transition:none}
+.pm-spin>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(10px 20px 16px rgba(90,61,26,.3));animation:sway 5s ease-in-out infinite}
+.pm-stage.dragging .pm-spin>img,.pm-stage.zoom .pm-spin>img{animation:none}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.pm-floor{position:absolute;left:22%;right:22%;bottom:12%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,61,26,.25),transparent)}
+.pm-soon{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;color:#9a7a3e;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pm-soon .ring{width:120px;height:120px;border-radius:50%;border:1.5px dashed rgba(201,160,70,.7);display:grid;place-items:center;background:rgba(255,253,248,.7);animation:soonPulse 3.2s ease-in-out infinite}
+.pm-soon img{width:64px;height:64px}
+.pm.nopic .pm-soon{display:grid}.pm.nopic #pmImg{display:none}.pm.nopic .pm-hint{visibility:hidden}.pm.nopic .pm-stage{cursor:default}
+.pm-hint{position:absolute;bottom:10px;left:0;right:0;margin:0;text-align:center;font-size:13px;color:var(--mute);z-index:2}
+.pm-info{padding:clamp(24px,4vw,44px) clamp(22px,3.5vw,40px);display:flex;flex-direction:column;gap:12px}
+.pm-cat{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pm-info h3{font-size:clamp(28px,3.4vw,40px)}
+.pm-info p{margin:0;color:var(--mute)}
+.pm-pts{list-style:none;margin:4px 0;padding:0;display:grid;gap:8px}
+.pm-pts li{display:flex;gap:10px;align-items:flex-start}
+.pm-pts li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:linear-gradient(135deg,#e2bd6a,#b8892f)}
+.pm-info .spec{padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.pm-act{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pm-enq{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;color:#fff;background:linear-gradient(135deg,#d9b25e,#b8892f);box-shadow:0 10px 22px -10px rgba(150,105,30,.8);transition:transform .2s,box-shadow .3s}
+.pm-enq:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(150,105,30,.9)}
+.pm-nav{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.pm-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:24px;line-height:1;cursor:pointer;color:var(--ink);transition:border-color .2s,transform .2s}
+.pm-nav button:hover{border-color:var(--gold2);transform:scale(1.06)}
+.pm-info.swap>*{animation:infoIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.pm-info.swap>*:nth-child(2){animation-delay:.04s}.pm-info.swap>*:nth-child(3){animation-delay:.08s}.pm-info.swap>*:nth-child(4){animation-delay:.12s}
+@keyframes infoIn{from{opacity:0;transform:translateY(10px)}}
+html.pm-lock{overflow:hidden}
+@media(max-width:720px){.pm{padding:0;place-items:end center}.pm-card{grid-template-columns:minmax(0,1fr);border-radius:24px 24px 0 0;max-height:92svh}.pm-stage{min-height:0;height:min(44svh,320px)}.pm-spin{width:74%}.pm.open .pm-card{transform:none}.pm-card{transform:translateY(60px)}}
+@media(prefers-reduced-motion:reduce){.pm-card,.pm-bg,.pm-spin{transition:none}.pm-spin>img,.swipe-hint,.pm-soon .ring{animation:none}.pm-info.swap>*{animation:none}}
 @media(prefers-reduced-motion:reduce){.shot .none .ring{animation:none}.card,.card::before,.shot img.pic{transition:none}}
 .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h4{font-size:21px;line-height:1.15}
@@ -261,7 +337,7 @@ footer img{width:28px;height:28px}
   <div class="wrap">
     <h2>Products</h2>
     <p class="lede">Wooden cutlery, dessert spoons and sticks, picks and skewers, paper cups and plastic glasses, straws, and kitchen hygiene supplies. Sizes and pack details are waiting on Kailash's specifications.</p>
-    <nav class="scroll" id="chips" aria-label="Product ranges"></nav>
+    <div class="scroll filters" id="chips" role="toolbar" aria-label="Show a product range"></div>
     <div id="ranges"></div>
     <p class="note">The cup and glass pictures are made from Kailash's own photos. The cutlery, straw and glove pictures come from free Pexels stock photos, and the sticks, picks, skewers and cap are drawn illustrations, all used until Kailash's own photos are ready. Cards marked “Photo coming soon” need a photo. Lines marked “to confirm” are placeholders.</p>
   </div>
@@ -297,6 +373,28 @@ footer img{width:28px;height:28px}
   </div>
 </section>
 </main>
+<div class="pm" id="pm" hidden>
+  <div class="pm-bg" data-close></div>
+  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmT">
+    <button class="pm-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="pm-stage" id="pmStage">
+      <div class="pm-spin" id="pmSpin"><img id="pmImg" alt="" draggable="false"><div class="pm-soon" id="pmSoon"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div></div>
+      <div class="pm-floor"></div>
+      <p class="pm-hint" id="pmHint">Drag to turn it · double-tap to zoom</p>
+    </div>
+    <div class="pm-info">
+      <span class="pm-cat" id="pmC"></span>
+      <h3 id="pmT"></h3>
+      <p id="pmD"></p>
+      <ul class="pm-pts" id="pmP"></ul>
+      <p class="spec">Sizes and pack: <span class="tbc">to confirm</span></p>
+      <div class="pm-act">
+        <a class="pm-enq" href="#contact" id="pmE">Enquire about this</a>
+        <div class="pm-nav"><button type="button" id="pmPrev" aria-label="Previous product">&#8249;</button><span id="pmN"></span><button type="button" id="pmNext" aria-label="Next product">&#8250;</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 <footer><span><img src="img/logo.webp" alt="">© 2027 Kailash Corporation</span><span>Wooden cutlery · Straws · Food-service disposables</span></footer>
 
 <script>
@@ -339,41 +437,45 @@ footer img{width:28px;height:28px}
 {
   const ranges = [
     { id: 'cutlery', name: 'Wooden cutlery', items: [
-      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', img: 'spoon' },
-      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork' },
-      { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', img: 'knife' },
-      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.' }] },
+      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', img: 'spoon', pts: ['Shallow bowl', 'For meals, desserts and takeaway'] },
+      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork', pts: ['Four tines', 'For salads, noodles and hot meals'] },
+      { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', img: 'knife', pts: ['Serrated edge', 'For spreading and light cutting'] },
+      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.', pts: ['Spoon bowl with short tines', 'One piece for both jobs'] }] },
     { id: 'dessert', name: 'Ice cream and dessert', items: [
-      { n: 'Ice cream spoon', d: 'Small paddle spoon for cups, tubs and sundaes.' },
-      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick' }] },
+      { n: 'Ice cream spoon', d: 'Small paddle spoon for cups, tubs and sundaes.', pts: ['Small paddle shape', 'For cups, tubs and sundaes'] },
+      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick', pts: ['Rounded ends', 'For kulfi, candy and frozen bars'] }] },
     { id: 'cups', name: 'Cups and glasses', items: [
-      { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', img: 'cups' },
-      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses' }] },
+      { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', img: 'cups', pts: ['Double-wall ripple', 'Plain kraft or brown check print', 'A range of sizes'] },
+      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses', pts: ['Clear plastic', 'Flat, dome and sipper lids', 'Plain or printed with your design'] }] },
     { id: 'sticks', name: 'Sticks and picks', items: [
-      { n: 'Wooden stirrer', d: 'Flat stirrer for tea, coffee and hot drinks.' },
-      { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', img: 'toothpick' },
-      { n: 'Bamboo skewers', d: 'Pointed bamboo sticks for kebabs, grills and starters.', img: 'skewer' }] },
+      { n: 'Wooden stirrer', d: 'Flat stirrer for tea, coffee and hot drinks.', pts: ['Flat stirrer', 'For tea, coffee and hot drinks'] },
+      { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', img: 'toothpick', pts: ['Fine picks', 'Pointed at both ends'] },
+      { n: 'Bamboo skewers', d: 'Pointed bamboo sticks for kebabs, grills and starters.', img: 'skewer', pts: ['Pointed bamboo sticks', 'For kebabs, grills and starters'] }] },
     { id: 'straws', name: 'Straws', items: [
-      { n: 'Disposable straws', d: 'Straight straws in kraft and white finishes.', img: 'straws' }] },
+      { n: 'Disposable straws', d: 'Straight straws in kraft and white finishes.', img: 'straws', pts: ['Straight straws', 'Kraft and white finishes'] }] },
     { id: 'hygiene', name: 'Kitchen and hygiene', items: [
-      { n: 'Bouffant cap', d: 'Pleated cap with an elastic edge for kitchen and food-handling staff.', img: 'cap' },
-      { n: 'Disposable gloves', d: 'Single-use hand gloves for food prep and serving.', img: 'gloves' },
-      { n: 'Magic tablet tissue', d: 'A compressed tablet that opens into a full towel with a little water.' },
-      { n: 'Gold foil sweet tray', d: 'Gold foil tray for mithai boxes and sweet counters.' }] }
+      { n: 'Bouffant cap', d: 'Pleated cap with an elastic edge for kitchen and food-handling staff.', img: 'cap', pts: ['Pleated, with an elastic edge', 'For kitchen and food-handling staff'] },
+      { n: 'Disposable gloves', d: 'Single-use hand gloves for food prep and serving.', img: 'gloves', pts: ['Single use', 'For food prep and serving'] },
+      { n: 'Magic tablet tissue', d: 'A compressed tablet that opens into a full towel with a little water.', pts: ['Compressed tablet', 'Opens into a full towel with a little water'] },
+      { n: 'Gold foil sweet tray', d: 'Gold foil tray for mithai boxes and sweet counters.', pts: ['Gold foil', 'For mithai boxes and sweet counters'] }] }
   ];
   const shot = p => p.img ? `<img class="pic" src="img/card-${p.img}.webp" alt="${p.n}" loading="lazy">`
     : `<div class="none"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div>`;
-  document.getElementById('chips').innerHTML = ranges.map(r => `<a href="#r-${r.id}">${r.name} <span>${r.items.length}</span></a>`).join('');
+  const total = ranges.reduce((a, r) => a + r.items.length, 0);
+  document.getElementById('chips').innerHTML = `<button type="button" class="chip on" data-f="all" aria-pressed="true">All <span>${total}</span></button>` +
+    ranges.map(r => `<button type="button" class="chip" data-f="${r.id}" aria-pressed="false">${r.name} <span>${r.items.length}</span></button>`).join('');
+  window.__products = [];
   document.getElementById('ranges').innerHTML = ranges.map(r => `
-    <div class="range n${Math.min(r.items.length, 4)}" id="r-${r.id}">
-      <h3>${r.name} <span>${r.items.length} ${r.items.length > 1 ? 'products' : 'product'}</span></h3>
-      <div class="grid">${r.items.map(p => `
-        <article class="card${p.img ? '' : ' soon'}">
+    <div class="range n${Math.min(r.items.length, 4)}" id="r-${r.id}" data-id="${r.id}">
+      <h3>${r.name} <span>${r.items.length} ${r.items.length > 1 ? 'products' : 'product'}</span>${r.items.length > 1 ? '<em class="swipe-hint" aria-hidden="true">Swipe</em>' : ''}</h3>
+      <div class="grid">${r.items.map(p => { const k = window.__products.push({ ...p, cat: r.name }) - 1; return `
+        <article class="card${p.img ? '' : ' soon'}" tabindex="0" role="button" data-k="${k}" aria-label="See details: ${p.n}">
           <div class="shot">${shot(p)}</div>
-          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">Sizes and pack: <span class="tbc">to confirm</span></p></div>
-        </article>`).join('')}</div>
+          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">Sizes and pack: <span class="tbc">to confirm</span><b class="more" aria-hidden="true">View</b></p></div>
+        </article>`; }).join('')}</div>
+      ${r.items.length > 1 ? '<div class="swipe-bar" aria-hidden="true"><i></i></div>' : ''}
     </div>`).join('');
-  document.getElementById('n-prod').textContent = ranges.reduce((a, r) => a + r.items.length, 0);
+  document.getElementById('n-prod').textContent = total;
   document.getElementById('n-range').textContent = ranges.length;
 }
 </script>
@@ -549,7 +651,7 @@ if (!window.gsap || !window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -568,6 +670,7 @@ if (!window.gsap || !window.ScrollTrigger) {
     gsap.utils.toArray('.range').forEach(r => {
       const cards = r.querySelectorAll('.card'), pics = r.querySelectorAll('.pic, .none .ring'), head = r.querySelector('h3');
       const tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 85%' } });
+      r._tl = tl;
       tl.from(head, { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out' })
         .from(cards, { y: 60, opacity: 0, rotateX: -8, duration: 0.8, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.3')
         .from(pics, { y: 30, scale: 0.9, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.7');
@@ -575,6 +678,7 @@ if (!window.gsap || !window.ScrollTrigger) {
     // gentle 3D tilt that follows the pointer on each card
     if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.card').forEach(c => {
       c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.setProperty('--mx', ((x + 0.5) * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((y + 0.5) * 100).toFixed(1) + '%');
         c.style.transform = `translateY(-6px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`; });
       c.addEventListener('pointerleave', () => { c.style.transform = ''; });
     });
@@ -589,6 +693,114 @@ if (!window.gsap || !window.ScrollTrigger) {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 }
+</script>
+<script>
+// Products: range filters with animated re-sorting, a swipe bar on phones, and a detail pop-up you can turn by dragging
+(() => {
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chips = document.getElementById('chips'), rangesEl = document.getElementById('ranges');
+  const rangeEls = [...rangesEl.querySelectorAll('.range')];
+  const P = window.__products || [];
+  const refreshST = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+
+  // ---- filters ----
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+    chips.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    const f = b.dataset.f;
+    const cards = [...rangesEl.querySelectorAll('.card')];
+    const before = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+    rangeEls.forEach(r => {
+      if (r._tl) r._tl.progress(1);
+      const show = f === 'all' || r.dataset.id === f;
+      r.classList.toggle('gone', !show); r.classList.toggle('solo', f !== 'all' && show);
+    });
+    if (!reduceM) {
+      let k = 0;
+      cards.forEach(c => {
+        if (c.closest('.range').classList.contains('gone')) return;
+        const a = before.get(c), n = c.getBoundingClientRect();
+        if (a.width && a.height) {   // was on screen before: glide from the old place and size
+          c.animate([{ transform: `translate(${a.left - n.left}px,${a.top - n.top}px) scale(${a.width / n.width},${a.height / n.height})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        } else {                     // newly shown: pop in one after another
+          c.animate([{ opacity: 0, transform: 'translateY(30px) scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 40 * k++, easing: 'cubic-bezier(.2,.9,.25,1.15)', fill: 'backwards' });
+        }
+      });
+      rangeEls.forEach(r => { if (!r.classList.contains('gone')) { const h = r.querySelector('h3'); h.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' }); } });
+    }
+    refreshST(); updateBars();
+    const first = rangesEl.querySelector('.range:not(.gone)');
+    if (first && first.getBoundingClientRect().top < 0) (window.__lenis ? window.__lenis.scrollTo(chips, { offset: -100 }) : chips.scrollIntoView({ behavior: 'smooth' }));
+  });
+
+  // ---- swipe bar on phones ----
+  const updateBars = () => rangeEls.forEach(r => {
+    const g = r.querySelector('.grid'), bar = r.querySelector('.swipe-bar i'); if (!bar) return;
+    const max = g.scrollWidth - g.clientWidth, vis = g.scrollWidth ? g.clientWidth / g.scrollWidth : 1;
+    bar.style.width = (Math.min(1, vis) * 100).toFixed(1) + '%';
+    bar.style.transform = `translateX(${max > 0 ? (g.scrollLeft / max) * ((1 / Math.min(1, vis)) - 1) * 100 : 0}%)`;
+  });
+  rangeEls.forEach(r => r.querySelector('.grid').addEventListener('scroll', updateBars, { passive: true }));
+  addEventListener('resize', updateBars); updateBars();
+
+  // ---- detail pop-up ----
+  const pm = document.getElementById('pm'), stage = document.getElementById('pmStage'), spin = document.getElementById('pmSpin'), img = document.getElementById('pmImg');
+  const info = pm.querySelector('.pm-info'), $i = id => document.getElementById(id);
+  let cur = -1, lastFocus = null, rx = 0, ry = 0, zoom = 1;
+  const setSpin = () => { spin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(${zoom})`; };
+  const visibleKeys = () => [...rangesEl.querySelectorAll('.range:not(.gone) .card')].map(c => +c.dataset.k);
+  function fill(k, dir) {
+    const p = P[k]; cur = k;
+    pm.classList.toggle('nopic', !p.img);
+    if (p.img) { img.src = `img/card-${p.img}.webp`; img.alt = p.n; }
+    $i('pmC').textContent = p.cat; $i('pmT').textContent = p.n; $i('pmD').textContent = p.d;
+    $i('pmP').innerHTML = (p.pts || []).map(t => `<li>${t}</li>`).join('');
+    const keys = visibleKeys(); $i('pmN').textContent = `${keys.indexOf(k) + 1} / ${keys.length}`;
+    rx = 0; ry = dir ? dir * -40 : 0; zoom = 1; stage.classList.remove('zoom'); setSpin();
+    if (dir) requestAnimationFrame(() => requestAnimationFrame(() => { ry = 0; setSpin(); }));
+    info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+  }
+  function open(card) {
+    lastFocus = card; fill(+card.dataset.k, 0);
+    pm.hidden = false; document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
+    requestAnimationFrame(() => pm.classList.add('open'));
+    // the product picture flies from the card into the pop-up
+    const from = card.querySelector('.pic');
+    if (from && !reduceM) requestAnimationFrame(() => { const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
+      if (b.width) img.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 620, easing: 'cubic-bezier(.2,.9,.25,1.05)' }); });
+    setTimeout(() => pm.querySelector('.pm-x').focus(), 60);
+  }
+  function close() {
+    pm.classList.remove('open'); document.documentElement.classList.remove('pm-lock'); if (window.__lenis) window.__lenis.start();
+    setTimeout(() => { pm.hidden = true; }, reduceM ? 0 : 380);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  function step(d) { const keys = visibleKeys(); const i = keys.indexOf(cur); fill(keys[(i + d + keys.length) % keys.length], d); }
+  rangesEl.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c); });
+  rangesEl.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c); } });
+  pm.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  $i('pmPrev').addEventListener('click', () => step(-1)); $i('pmNext').addEventListener('click', () => step(1));
+  $i('pmE').addEventListener('click', e => { e.preventDefault(); close(); const t = document.getElementById('contact');
+    setTimeout(() => window.__lenis ? window.__lenis.scrollTo(t, { duration: 1.4, offset: -90 }) : t.scrollIntoView({ behavior: reduceM ? 'auto' : 'smooth' }), 60); });
+  document.addEventListener('keydown', e => {
+    if (pm.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Tab') { const f = [...pm.querySelectorAll('button, a[href]')]; const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  });
+  // drag to turn the product in 3D; it springs back when let go; double-tap zooms
+  let drag = null, lastTap = 0;
+  stage.addEventListener('pointerdown', e => { if (pm.classList.contains('nopic')) return; drag = { x: e.clientX, y: e.clientY, rx, ry, moved: false }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
+  stage.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    ry = Math.max(-65, Math.min(65, drag.ry + dx * 0.45)); rx = Math.max(-35, Math.min(35, drag.rx - dy * 0.35)); setSpin(); });
+  const endDrag = () => { if (!drag) return; const moved = drag.moved; drag = null; stage.classList.remove('dragging');
+    if (moved) { rx = 0; ry = 0; setSpin(); $i('pmHint').style.opacity = 0; }
+    else { const now = Date.now(); if (now - lastTap < 320) { zoom = zoom > 1 ? 1 : 1.55; stage.classList.toggle('zoom', zoom > 1); setSpin(); } lastTap = now; } };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  // swipe left or right on the pop-up picture (phones) moves to the next product
+  let sx = null; info.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  info.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); sx = null; });
+})();
 </script>
 </body>
 </html>
