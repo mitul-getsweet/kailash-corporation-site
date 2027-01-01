@@ -36,11 +36,15 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 .it img{height:100%;width:auto;display:block}
 .it .b{position:absolute;inset:0;opacity:0}
 .it .s{filter:drop-shadow(14px 22px 16px #5a3d1a3d)}
+.it .dk{position:absolute;inset:0;background:#24160a;opacity:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
 .tag{position:absolute;left:50%;top:96%;transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:4px 10px}
 .tag.up{top:auto;bottom:96%;transform-origin:50% 100%}
-.stage3d{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%;z-index:6;pointer-events:none;will-change:opacity}
+.stage3d{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%;pointer-events:none;will-change:opacity}
+.back3d{z-index:4}.front3d{z-index:7}
+.inbottom{background-image:radial-gradient(ellipse at 50% 60%,rgba(25,14,5,.55),rgba(25,14,5,.2) 70%),url(img/kraft-in.webp)!important;background-size:auto,320px!important}
+.inback{background-image:linear-gradient(rgba(25,14,5,.05),rgba(25,14,5,.5)),url(img/kraft-in.webp)!important;background-size:auto,320px!important}
 .shadow{position:absolute;left:50%;top:50%;width:min(86vmin,120vw);height:min(16vmin,24vw);background:radial-gradient(closest-side,rgba(70,45,20,.42),rgba(70,45,20,0));will-change:transform}
-.carton{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;--w:min(44vmin,62vw);--d:min(32vmin,45vw);--h:min(30vmin,42vw);will-change:transform}
+.carton{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;--w:min(40vmin,60vw);--d:min(29vmin,44vw);--h:min(27vmin,40vw);will-change:transform}
 .carton>div{position:absolute;background:#c79d69 url(img/kraft.webp) center/320px}
 .carton .in{background-image:url(img/kraft-in.webp);backface-visibility:hidden}
 .front,.back,.infront,.inback{width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2)}
@@ -75,6 +79,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 .print.sm{flex-direction:column;gap:.3em;font-size:calc(var(--h)*.09);letter-spacing:.2em;text-align:center;padding-top:0}
 .cap{position:absolute;left:max(5vw,16px);bottom:clamp(28px,7vh,80px);max-width:400px;z-index:20;opacity:0}
 .cap.top{bottom:auto;top:84px}
+@media(max-width:600px){.cap.top{display:none}}
 .cap h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:10px}
 .cap p{margin:0;color:var(--mute);font-size:17px;max-width:36ch}
 .cap.hero{opacity:1}
@@ -144,16 +149,21 @@ footer img{width:28px;height:28px}
       <h1>KAILASH</h1>
       <p>CORPORATION</p>
     </div>
-    <div class="stage3d" id="stage3d">
+    <div class="stage3d back3d" id="stageB">
       <div class="shadow" id="shadow"></div>
-      <div class="carton" id="box" role="img" aria-label="Kailash kraft carton">
+      <div class="carton" id="boxB" aria-hidden="true">
         <div class="bottom"></div><div class="inbottom in"></div>
         <div class="back"></div><div class="left"></div>
         <div class="inback in"></div><div class="inleft in"></div><div class="inright in"></div><div class="infront in"></div>
+        <div class="flap fl-left"></div>
+        <div class="flap fl-back"><div class="tape"></div></div>
+      </div>
+    </div>
+    <div class="stage3d front3d" id="stageF">
+      <div class="carton" id="boxF" role="img" aria-label="Kailash kraft carton">
         <div class="right"><div class="print sm">KAILASH<span>CORPORATION</span></div></div>
         <div class="front"><div class="tape"></div><div class="print"><img src="img/logo.webp" alt="">KAILASH</div></div>
-        <div class="flap fl-left"></div><div class="flap fl-right"></div>
-        <div class="flap fl-back"><div class="tape"></div></div>
+        <div class="flap fl-right"></div>
         <div class="flap fl-front"><div class="tape"></div></div>
       </div>
     </div>
@@ -161,9 +171,9 @@ footer img{width:28px;height:28px}
       <p>Wooden cutlery, cups, straws and food-service disposables.</p>
       <div class="cue"><b></b>Scroll to open the box</div>
     </div>
-    <div class="cap" data-a=".15" data-b=".42"><h2>Out of the box</h2><p>Cutlery, straws, paper cups and plastic glasses, one by one.</p></div>
-    <div class="cap" data-a=".5" data-b=".7"><h2>Around the brand</h2><p>Everything Kailash supplies, circling one name.</p></div>
-    <div class="cap top" data-a=".82" data-b="2"><h2>Every product, laid out</h2><p>Each piece on its own, so you can see what goes into an order.</p></div>
+    <div class="cap" data-a=".15" data-b=".47"><h2>Out of the box</h2><p>Cutlery, straws, paper cups and plastic glasses, one by one.</p></div>
+    <div class="cap" data-a=".56" data-b=".73"><h2>Around the brand</h2><p>Everything Kailash supplies, circling one name.</p></div>
+    <div class="cap top" data-a=".84" data-b="2"><h2>Every product, laid out</h2><p>Each piece on its own, so you can see what goes into an order.</p></div>
   </div>
 </section>
 
@@ -274,7 +284,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pin = $('#pin'), word = $('#word'), box = $('#box'), stage = $('#stage3d'), shadow = $('#shadow');
+const pin = $('#pin'), word = $('#word'), boxes = [$('#boxB'), $('#boxF')], stages = [$('#stageB'), $('#stageF')], shadow = $('#shadow');
+const frontFace = $('#boxF .front');
 const flaps = { front: $('.fl-front'), back: $('.fl-back'), left: $('.fl-left'), right: $('.fl-right') };
 const caps = [...document.querySelectorAll('.cap')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 
@@ -290,11 +301,13 @@ const P = [
 const lineup = [2, 0, 1, 3, 4, 5]; // left-to-right order in the final layout: cup, fork, spoon, knife, straw, glass
 const items = P.map(p => {
   const el = document.createElement('div'); el.className = 'it'; el.style.height = p.h + 'vh';
-  el.innerHTML = `<img class="s" src="img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="img/cut-${p.k}-soft.webp" alt=""><div class="tag">${p.n}</div>`;
+  el.innerHTML = `<img class="s" src="img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="img/cut-${p.k}-soft.webp" alt=""><div class="dk"></div><div class="tag">${p.n}</div>`;
+  el.style.setProperty('--m', `url(img/cut-${p.k}.webp)`);
   pin.appendChild(el);
-  return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), t: el.querySelector('.tag') };
+  return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), dk: el.querySelector('.dk'), t: el.querySelector('.tag'), h: p.h, ar: { fork: 0.284, spoon: 0.329, cup1: 0.811, knife: 0.263, straw: 0.215, glass2: 0.67 }[p.k] };
 });
-function put(o, x, y, r, sc, blur, z, tag) {
+function put(o, x, y, r, sc, blur, z, tag, dark = 0) {
+  o.dk.style.opacity = dark.toFixed(3);
   o.el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
   const b = clamp(blur); o.b.style.opacity = b.toFixed(3); o.s.style.opacity = (1 - b).toFixed(3);
   o.el.style.zIndex = z;
@@ -309,39 +322,57 @@ function slot(j, W, H) {
 function draw(p) {
   const W = pin.clientWidth, H = pin.clientHeight;
   // 1. the carton: flaps closed and taped, front and back flaps swing open, then the side flaps, then it sinks away once empty
-  const outer = sm(clamp((p - 0.02) / 0.09)), side = sm(clamp((p - 0.06) / 0.09)), away = sm(clamp((p - 0.42) / 0.18));
-  const boxY = lerp(0.26, 0.7, away) * H, boxS = lerp(1, 0.86, away), boxH = Math.min(0.3 * Math.min(W, H), 0.42 * W);
-  box.style.transform = `translate3d(0px,${boxY.toFixed(1)}px,0px) rotateX(-24deg) rotateY(${(-32 + 14 * p).toFixed(2)}deg) scale(${boxS.toFixed(3)})`;
+  const outer = sm(clamp((p - 0.02) / 0.09)), side = sm(clamp((p - 0.06) / 0.09)), away = sm(clamp((p - 0.5) / 0.16));
+  const boxY = lerp(0.15, 0.7, away) * H, boxS = lerp(1, 0.86, away);
+  const vmin = Math.min(W, H), boxH = Math.min(0.27 * vmin, 0.4 * W) * boxS, boxW = Math.min(0.4 * vmin, 0.6 * W) * boxS;
+
+  const tf = `translate3d(0px,${boxY.toFixed(1)}px,0px) rotateX(-24deg) rotateY(${(-32 + 10 * clamp(p / 0.6)).toFixed(2)}deg) scale(${boxS.toFixed(3)})`;
+  boxes.forEach(b => { b.style.transform = tf; });
+  // measure where the front wall really sits on screen, so items switch layers only once fully clear of its rim
+  const fr = frontFace.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+  const rimY = fr.top - pr.top - H / 2, floorY = rimY + boxH * 0.72;
   flaps.front.style.setProperty('--a', lerp(-90, 64, outer).toFixed(1) + 'deg');
   flaps.back.style.setProperty('--a', lerp(-90, 58, outer).toFixed(1) + 'deg');
   flaps.left.style.setProperty('--a', lerp(-90, 56, side).toFixed(1) + 'deg');
   flaps.right.style.setProperty('--a', lerp(-90, 56, side).toFixed(1) + 'deg');
-  stage.style.opacity = (1 - away).toFixed(3);
+  stages.forEach(st => { st.style.opacity = (1 - away).toFixed(3); });
   shadow.style.transform = `translate(-50%,-50%) translate(0px,${(boxY + boxH * 0.62 * boxS).toFixed(1)}px) scale(${boxS.toFixed(3)})`;
 
   // 2. the name sits above the box, moves to the centre for the orbit, then rises for the line-up
   const land = sm(clamp((p - 0.72) / 0.22));
-  const wy = lerp(lerp(-0.15, 0, sm(clamp((p - 0.3) / 0.25))), -0.33, land) * H, ws = lerp(lerp(0.78, 1, sm(clamp((p - 0.3) / 0.25))), 0.46, land);
+  const mid = sm(clamp((p - 0.38) / 0.24));
+  const wy = lerp(lerp(-0.17, 0, mid), -0.33, land) * H, ws = lerp(lerp(0.74, 1, mid), 0.46, land);
   word.style.transform = `translate(-50%,-50%) translate(0,${wy.toFixed(1)}px) scale(${ws.toFixed(3)})`;
 
-  // 3. products leave the box one by one and join the orbit around the name
-  const spin = p * Math.PI * 2.2;
+  // 3. products rise out of the open carton one by one, then join the orbit around the name.
+  //    While any part is still inside, the item sits between the carton's back and front layers,
+  //    so the front wall hides it; it only moves above the carton once it has fully cleared the rim.
+  const spin = p * Math.PI * 2.2, kS = Math.min(1, (W / H) / 1.1 + 0.2);
   items.forEach((o, i) => {
-    const t0 = 0.1 + i * 0.055;
-    const rise = sm(clamp((p - t0) / 0.07)), join = sm(clamp((p - t0 - 0.06) / 0.12));
-    const inside = { x: (i - 2.5) * 0.035 * W * boxS, y: boxY + 0.04 * H, s: 0.42 * boxS };
-    const above = { x: (i - 2.5) * 0.05 * W, y: boxY - 0.3 * H, s: 0.72 };
+    const t0 = 0.14 + i * 0.05;
+    const rise = clamp((p - t0) / 0.08), join = sm(clamp((p - t0 - 0.085) / 0.12));
+    const ease = 1 - Math.pow(1 - rise, 3);
+    const hpx = o.h / 100 * H;
+    const slotX = ((i - 2.5) / 2.5) * boxW * 0.26;
+    const sIn = Math.min(0.44, (boxH * 0.78) / hpx, (boxW * 0.16) / (hpx * o.ar)) ;
+    const sUp = Math.max(sIn, Math.min(0.7 * kS, 0.42 * H * kS / hpx));
+    const yIn = floorY - hpx * sIn / 2;
+    const yUp = rimY - hpx * sUp / 2 - 0.025 * H;
+    let sc = lerp(sIn, sUp, ease), x = slotX * lerp(1, 1.5, ease), y = lerp(yIn, yUp, ease);
+    const bottom = y + hpx * sc / 2;
+    let r = (i - 2.5) * 3.2 * ease, bl = 0;
     const th = i * Math.PI / 3 + Math.PI / 2 + Math.PI / 6 + spin, d = Math.sin(th);
-    const orb = { x: Math.cos(th) * 0.36 * W, y: wy + d * 0.06 * H + 0.02 * H, s: 0.55 + 0.3 * (d + 1) / 2, r: Math.cos(th) * 16, b: clamp((0.55 - d) / 1.1) };
-    let x = lerp(inside.x, above.x, rise), y = lerp(inside.y, above.y, rise), sc = lerp(inside.s, above.s, rise), r = (i - 2.5) * 5 * rise, bl = 0;
+    const orb = { x: Math.cos(th) * 0.36 * W, y: wy + d * 0.06 * H + 0.02 * H, s: (0.55 + 0.3 * (d + 1) / 2) * kS, r: Math.cos(th) * 16, b: clamp((0.55 - d) / 1.1) };
     x = lerp(x, orb.x, join); y = lerp(y, orb.y, join); sc = lerp(sc, orb.s, join); r = lerp(r, orb.r, join); bl = lerp(0, orb.b, join);
-    let z = rise < 0.45 ? 5 : (join > 0.5 ? (d > 0 ? 3 : 1) : 9);
-    // 4. exploded view: everything lands in a labelled line-up
+    const clear = bottom < rimY - 2 || join > 0;
+    let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 9 : 1) : 9);
+    const dark = (1 - ease) * 0.55 * (1 - join);
     const S = slot(lineup.indexOf(i), W, H);
     o.t.classList.toggle('up', S.up);
     x = lerp(x, S.x, land); y = lerp(y, S.y, land); sc = lerp(sc, S.s, land); r = lerp(r, 0, land); bl = lerp(bl, 0, land);
     if (land > 0.5) z = 3;
-    put(o, x, y, r, sc, bl, z, clamp((land - 0.75) / 0.25));
+    o.el.style.visibility = (rise <= 0 && p < 0.9) ? 'hidden' : 'visible';
+    put(o, x, y, r, sc, bl, z, clamp((land - 0.75) / 0.25), dark);
   });
   for (const c of caps) {
     const o = clamp(Math.min((p - c.a) / 0.03, (c.b - p) / 0.03));
@@ -365,7 +396,7 @@ if (!window.gsap || !window.ScrollTrigger) {
   ScrollTrigger.create({ trigger: pin, start: 'top top', end: () => '+=' + innerHeight * 4, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => { prog = s.progress; draw(prog); }, onRefresh: () => draw(prog) });
   draw(0);
   if (!reduce) {
-    gsap.from([word, stage], { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
+    gsap.from([word, ...stages], { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
     gsap.utils.toArray('.card, .pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
