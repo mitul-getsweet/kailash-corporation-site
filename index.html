@@ -720,36 +720,46 @@ window.KC3D = (() => {
     const T = THREE; R = { cache: {} };
     const r = R.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = T.sRGBEncoding;
-    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.92;
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
     r.domElement.className = 'pm-3d'; stage.appendChild(r.domElement);
     const sc = R.scene = new T.Scene();
     const cam = R.camera = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 1.4, 8);
-    sc.add(new T.HemisphereLight(0xfff6e8, 0xcdb48c, 0.85));
-    const key = new T.DirectionalLight(0xffffff, 1.15); key.position.set(-3, 6, 4); key.castShadow = true;
+    sc.add(new T.HemisphereLight(0xfff3e0, 0xb89a70, 0.55));
+    const key = new T.DirectionalLight(0xfff8ee, 0.95); key.position.set(-3, 6, 4); key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 }); key.shadow.bias = -0.0006; key.shadow.radius = 4;
     sc.add(key);
-    const fill = new T.DirectionalLight(0xffe4bd, 0.45); fill.position.set(4, 2, -3); sc.add(fill);
-    const rim = new T.DirectionalLight(0xffffff, 0.4); rim.position.set(0, 3, -6); sc.add(rim);
+    const fill = new T.DirectionalLight(0xffe4bd, 0.3); fill.position.set(4, 2, -3); sc.add(fill);
+    const rim = new T.DirectionalLight(0xffffff, 0.3); rim.position.set(0, 3, -6); sc.add(rim);
     const ground = R.ground = new T.Mesh(new T.PlaneGeometry(14, 14), new T.ShadowMaterial({ opacity: 0.16 }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
     const ctl = R.controls = new T.OrbitControls(cam, r.domElement);
     Object.assign(ctl, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 3.6, maxDistance: 12, autoRotate: true, autoRotateSpeed: 1.6, rotateSpeed: 0.9, zoomSpeed: 0.8 });
     ctl.addEventListener('start', () => { ctl.autoRotate = false; hint.style.opacity = 0; });
-    const tl = new T.TextureLoader();
-    const tex = (src, rx, ry) => { const t = tl.load(src); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t; };
+    // each texture starts as a drawn one in the product's real colours, then switches to the photo texture
+    // when the browser allows it (a page opened straight from disk often blocks photo textures in 3D)
+    const tex = (src, rx, ry, draw) => {
+      const c = document.createElement('canvas'); draw(c); const t = new T.CanvasTexture(c);
+      t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4;
+      const im = new Image(); im.onload = () => { try { const k = document.createElement('canvas'); k.width = im.naturalWidth; k.height = im.naturalHeight; const kg = k.getContext('2d'); kg.drawImage(im, 0, 0); kg.getImageData(0, 0, 1, 1); t.image = k; t.needsUpdate = true; } catch (e) { /* keep the drawn texture */ } };
+      im.src = src; return t;
+    };
+    const grain = c => { c.width = 128; c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#d6a466'; g.fillRect(0, 0, 128, 1024);
+      for (let i = 0; i < 70; i++) { const x = Math.random() * 128; g.strokeStyle = `rgba(${Math.random() < 0.5 ? '150,95,40' : '240,200,140'},${0.15 + Math.random() * 0.25})`; g.lineWidth = 0.6 + Math.random() * 1.8; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 1024; y += 64) g.lineTo(x + Math.sin(y / 180 + i) * 3, y); g.stroke(); } };
+    const ripples = c => { c.width = 512; c.height = 880; const g = c.getContext('2d'); g.fillStyle = '#8c6a45'; g.fillRect(0, 0, 512, 880);
+      for (let x = -1024; x < 512; x += 512 / 24) { g.strokeStyle = 'rgba(190,150,100,0.55)'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, 880); g.lineTo(x + 512, 0); g.stroke(); g.strokeStyle = 'rgba(70,48,25,0.45)'; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 10.7, 880); g.lineTo(x + 522.7, 0); g.stroke(); } };
     R.mat = {
-      wood: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1 / 0.5, 1 / 2.8), roughness: 0.62 }),
-      woodStick: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1, 1.2), roughness: 0.62 }),
-      ripple: new T.MeshStandardMaterial({ map: tex('img/tex-ripple.webp', 3, 1), roughness: 0.88 }),
-      cream: new T.MeshStandardMaterial({ color: 0xeadfc6, roughness: 0.8 }),
+      wood: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1 / 0.5, 1 / 2.8, grain), color: 0xf0d2a8, roughness: 0.6 }),
+      woodStick: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1, 1.2, grain), color: 0xf0d2a8, roughness: 0.6 }),
+      ripple: new T.MeshStandardMaterial({ map: tex('img/tex-ripple.webp', 3, 1, ripples), roughness: 0.88 }),
+      cream: new T.MeshStandardMaterial({ color: 0xf1e8d6, roughness: 0.8 }),
       paperIn: new T.MeshStandardMaterial({ color: 0xd8c29c, roughness: 0.9, side: T.BackSide }),
       lid: new T.MeshStandardMaterial({ color: 0x070707, roughness: 0.32, metalness: 0.1 }),
       clear: new T.MeshStandardMaterial({ color: 0xeef4f8, transparent: true, opacity: 0.13, roughness: 0.05, metalness: 0.15, side: T.DoubleSide, depthWrite: false }),
       clearEdge: new T.MeshStandardMaterial({ color: 0xe8eef2, transparent: true, opacity: 0.55, roughness: 0.1 })
     };
     R.mat.paperWhite = new T.MeshStandardMaterial({ map: paper('#fbfaf6', 'rgba(0,0,0,0.05)'), roughness: 0.75 });
-    R.mat.paperKraft = new T.MeshStandardMaterial({ map: paper('#b98a52', 'rgba(70,40,10,0.18)'), roughness: 0.8 });
+    R.mat.paperKraft = new T.MeshStandardMaterial({ map: paper('#a9763f', 'rgba(70,40,10,0.22)'), roughness: 0.8 });
     addEventListener('resize', size);
   }
   // paper straw texture: base colour with faint spiral seams
