@@ -1,6 +1,6 @@
 # Kailash Corporation website
 
-A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story layers real photos of a wooden spoon, fork, knife and straw in front of and behind the gold logo and company name, racks focus between them, gathers them into a banded bundle, and pulls it apart in an exploded view. After that come the product catalogue, about and contact sections.
+A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story layers real photos of a wooden spoon, fork, knife, straw, paper cup and plastic glass in front of and behind the gold logo and company name, racks focus between them, gathers them into a banded bundle, and pulls it apart in an exploded view. After that come the product catalogue, about and contact sections.
 
 ## Files
 
@@ -29,6 +29,8 @@ To get the latest version after an update, run `git pull` in this folder.
 The product photos are free stock photos from [Pexels](https://www.pexels.com/license/), used until Kailash's own product photos are ready:
 
 - Fork, knife, spoon and straw cutouts: https://www.pexels.com/photo/wooden-cutlery-and-tube-with-brush-on-marble-table-4397817/
+- Paper cup: https://www.pexels.com/photo/a-coffee-cup-on-a-white-background-8015715/
+- Clear cup with iced coffee: https://www.pexels.com/photo/refreshing-iced-coffee-with-milk-on-white-background-38519299/
 - Ice cream stick: https://www.pexels.com/photo/chocolate-ice-cream-bar-with-chocolate-shavings-38321419/
 - Toothpicks: https://www.pexels.com/photo/close-up-shot-of-toothpicks-12246685/
 - Bamboo skewers: https://www.pexels.com/photo/a-delicious-assorted-grilled-food-on-stick-9200388/

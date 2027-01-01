@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kailash Corporation</title>
-<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero layers real photos of a wooden spoon, fork, knife and straw in front of and behind the gold KC logo and company name, with soft focus on the layers further away; scrolling racks focus between them, gathers them into a banded bundle and pulls it apart in an exploded view. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
+<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero layers real photos of a wooden spoon, fork, knife and straw, a paper cup and a plastic glass in front of and behind the gold KC logo and company name, with soft focus on the layers further away; scrolling racks focus between them, gathers them into a banded bundle and pulls it apart in an exploded view. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,13 +30,15 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 #pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#c9b79c55 100%)}
 .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);text-align:center;z-index:2;width:100%;pointer-events:none}
 .word img{width:clamp(70px,11vmin,120px);height:auto;display:block;margin:0 auto 1.2vmin}
-.word h1{font-size:clamp(64px,19vw,300px);font-weight:900;font-stretch:122%;letter-spacing:-.01em;color:#22180f;line-height:.88}
+.word h1{white-space:nowrap;font-size:clamp(40px,14.5vw,260px);font-weight:900;font-stretch:122%;letter-spacing:-.01em;color:#22180f;line-height:.88}
 .word p{margin:.6em 0 0;font-family:Archivo,sans-serif;font-weight:700;font-stretch:125%;font-size:clamp(14px,2.2vw,28px);letter-spacing:.35em;color:var(--gold);padding-left:.35em}
 .it{position:absolute;left:50%;top:50%;height:min(70vh,150vw);width:auto;will-change:transform}
 .it img{height:100%;width:auto;display:block}
 .it .b{position:absolute;inset:0;opacity:0}
 .it .s{filter:drop-shadow(18px 26px 18px #5a3d1a40)}
 .px{position:absolute;inset:0;pointer-events:none}
+.it.cupi{height:min(32vh,44vw)}
+.it.cupi .tag{bottom:100%}
 #i-knife,#i-fork{z-index:1}#i-spoon{z-index:3}#i-straw{z-index:4}
 .tag{position:absolute;left:50%;bottom:calc(100% - 50px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink);opacity:0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .tag span{background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:5px 11px}
@@ -57,7 +59,9 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 .static #i-fork{transform:translate(-50%,-50%) translate(-22vw,-3vh) rotate(-16deg) scale(.82)}
 .static #i-knife{transform:translate(-50%,-50%) translate(30vw,-6vh) rotate(12deg) scale(.7)}
 .static #i-straw{transform:translate(-50%,-50%) translate(-30vw,28vh) rotate(58deg) scale(1.5)}
-.static #i-fork .b,.static #i-knife .b,.static #i-straw .b{opacity:1}
+.static #i-glass{transform:translate(-50%,-50%) translate(-38vw,12vh)}
+.static #i-cup{transform:translate(-50%,-50%) translate(36vw,24vh) scale(1.2)}
+.static #i-fork .b,.static #i-knife .b,.static #i-straw .b,.static #i-glass .b,.static #i-cup .b{opacity:1}
 .static .cap:not(.hero){display:none}
 
 /* ---- sections ---- */
@@ -121,10 +125,12 @@ footer img{width:28px;height:28px}
       <h1>KAILASH</h1>
       <p>CORPORATION</p>
     </div>
+    <div class="px" data-d="5"><div class="it cupi" id="i-glass"><img class="s" src="img/cut-glass.webp" alt="Clear plastic cup"><img class="b" src="img/cut-glass-soft.webp" alt=""><div class="tag"><span>Plastic glass</span></div></div></div>
     <div class="px" data-d="8"><div class="it" id="i-knife"><img class="s" src="img/cut-knife.webp" alt=""><img class="b" src="img/cut-knife-soft.webp" alt=""><div class="tag"><span>Wooden knife</span></div></div></div>
     <div class="px" data-d="14"><div class="it" id="i-fork"><img class="s" src="img/cut-fork.webp" alt=""><img class="b" src="img/cut-fork-soft.webp" alt=""><div class="tag"><span>Wooden fork</span></div></div></div>
     <div class="px" data-d="24" style="z-index:3"><div class="it" id="i-spoon"><img class="s" src="img/cut-spoon.webp" alt="Wooden spoon"><img class="b" src="img/cut-spoon-soft.webp" alt=""><div class="tag"><span>Wooden spoon</span></div></div></div>
     <div class="px" data-d="40" style="z-index:4"><div class="it" id="i-straw"><img class="s" src="img/cut-straw.webp" alt=""><img class="b" src="img/cut-straw-soft.webp" alt=""><div class="tag"><span>Straw</span></div></div></div>
+    <div class="px" data-d="48" style="z-index:4"><div class="it cupi" id="i-cup"><img class="s" src="img/cut-cup.webp" alt="Paper cup"><img class="b" src="img/cut-cup-soft.webp" alt=""><div class="tag"><span>Paper cup</span></div></div></div>
     <div class="band" id="band"><img src="img/logo.webp" alt="">KAILASH</div>
     <div class="orb" style="width:26vmin;height:26vmin;left:68%;top:8%"></div>
     <div class="orb" style="width:14vmin;height:14vmin;left:12%;top:62%"></div>
@@ -133,7 +139,7 @@ footer img{width:28px;height:28px}
       <div class="cue"><b></b>Scroll to explore</div>
     </div>
     <div class="cap" id="c1"><h2>Wooden cutlery</h2><p>Spoons, forks and knives with smooth, rounded edges, made for meals on the go.</p></div>
-    <div class="cap" id="c2"><h2>Packed as one</h2><p>Cutlery and straws, banded together for each order.</p></div>
+    <div class="cap" id="c2"><h2>Ready for every order</h2><p>Cutlery and straws banded together, with paper and plastic cups to match.</p></div>
     <div class="cap" id="c3"><h2>Every part, pulled apart</h2><p>Each piece in the bundle, laid out so you can see what goes in.</p></div>
   </div>
 </section>
@@ -220,6 +226,18 @@ footer img{width:28px;height:28px}
   document.getElementById('n-range').textContent = ranges.length;
 }
 </script>
+<script>
+{
+  const h = document.querySelector('#word h1'), pin = document.getElementById('pin');
+  const fit = () => {
+    h.style.fontSize = '';
+    const max = pin.clientWidth * 0.86, w = h.scrollWidth;
+    if (w > max) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * max / w).toFixed(1) + 'px';
+  };
+  fit(); addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -250,13 +268,15 @@ if (!window.gsap || !window.ScrollTrigger) {
   gsap.set(it('fork'), { ...center, x: '-22vw', y: '-3vh', rotation: -16, scale: 0.82 });
   gsap.set(it('knife'), { ...center, x: '30vw', y: '-6vh', rotation: 12, scale: 0.7 });
   gsap.set(it('straw'), { ...center, x: '-30vw', y: '28vh', rotation: 58, scale: 1.5 });
-  ['fork', 'knife', 'straw'].forEach(n => { gsap.set(soft(n), { opacity: 1 }); gsap.set(sharp(n), { opacity: 0 }); });
+  gsap.set(it('glass'), { ...center, x: '-38vw', y: '12vh', rotation: -4, scale: 1 });
+  gsap.set(it('cup'), { ...center, x: '36vw', y: '24vh', rotation: 6, scale: 1.2 });
+  ['fork', 'knife', 'straw', 'glass', 'cup'].forEach(n => { gsap.set(soft(n), { opacity: 1 }); gsap.set(sharp(n), { opacity: 0 }); });
   gsap.set(['#c1', '#c2', '#c3'], { opacity: 0, y: 18 });
 
   // load-in: the key light comes up on the scene
   if (!reduce) {
     gsap.from('#word', { opacity: 0, y: 30, duration: 1.4, ease: 'power3.out' });
-    gsap.from(names.map(it), { opacity: 0, y: '+=6vh', duration: 1.6, ease: 'power3.out', stagger: 0.12, delay: 0.15 });
+    gsap.from([...names, 'glass', 'cup'].map(it), { opacity: 0, y: '+=6vh', duration: 1.6, ease: 'power3.out', stagger: 0.12, delay: 0.15 });
   }
 
   const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '#pin', start: 'top top', end: () => '+=' + innerHeight * 3.4, pin: true, scrub: reduce ? true : 0.7, anticipatePin: 1, invalidateOnRefresh: true } });
@@ -269,6 +289,8 @@ if (!window.gsap || !window.ScrollTrigger) {
     .to(sharp('fork'), { opacity: 1, duration: 1.2 }, 0.3).to(soft('fork'), { opacity: 0, duration: 1.2 }, 0.3)
     .set(it('fork').parentNode, { zIndex: 3 }, 1).set(it('spoon').parentNode, { zIndex: 1 }, 1)
     .to(it('straw'), { y: '20vh', x: '-34vw', rotation: 64, duration: 2 }, 0)
+    .to(it('glass'), { x: '-42vw', y: '6vh', rotation: -8, duration: 2 }, 0)
+    .to(it('cup'), { x: '40vw', y: '30vh', rotation: 10, duration: 2 }, 0)
     .to('#word', { scale: 1.06, duration: 2 }, 0)
     .to('#c1', { opacity: 1, y: 0, duration: 0.6 }, 0.6)
     .to('#c1', { opacity: 0, y: -12, duration: 0.5 }, 2.2);
@@ -279,6 +301,9 @@ if (!window.gsap || !window.ScrollTrigger) {
     .to(names.map(soft), { opacity: 0, duration: 1.2 }, 2.6).to(names.map(sharp), { opacity: 1, duration: 1.2 }, 2.6)
     .set([it('spoon').parentNode, it('fork').parentNode], { zIndex: 3 }, 3)
     .to('#word', { opacity: 0.14, scale: 1.18, duration: 2 }, 2.4)
+    .to([it('glass'), it('cup')], { y: '4vh', rotation: 0, scale: 0.95, duration: 2, x: i => i ? '34vw' : '-34vw' }, 2.4)
+    .to([soft('glass'), soft('cup')], { opacity: 0, duration: 1.2 }, 2.8).to([sharp('glass'), sharp('cup')], { opacity: 1, duration: 1.2 }, 2.8)
+    .set([it('glass').parentNode, it('cup').parentNode], { zIndex: 3 }, 3)
     .fromTo('#band', { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.9 }, 3.7)
     .to('#c2', { opacity: 1, y: 0, duration: 0.6 }, 3.4)
     .to('#c2', { opacity: 0, y: -12, duration: 0.5 }, 5);
@@ -287,7 +312,8 @@ if (!window.gsap || !window.ScrollTrigger) {
   const spread = { fork: ['-33vw', -3, 18], knife: ['-11vw', 3, 8], spoon: ['11vw', -3, -8], straw: ['33vw', 3, -18] };
   tl.to('#band', { y: '-36vh', rotation: -3, scale: 0.9, duration: 2 }, 5.2)
     .to(names.map(it), { duration: 2.2, x: i => spread[names[i]][0], y: i => spread[names[i]][1] + 'vh', rotationY: i => spread[names[i]][2], scale: 0.8, ease: 'power3.inOut' }, 5.2)
-    .to(names.map(tag), { opacity: 1, duration: 0.8, stagger: 0.1 }, 6.6)
+    .to([it('glass'), it('cup')], { y: '-30vh', scale: 0.7, duration: 2.2, x: i => i ? '40vw' : '-40vw', ease: 'power3.inOut' }, 5.2)
+    .to([...names, 'glass', 'cup'].map(tag), { opacity: 1, duration: 0.8, stagger: 0.1 }, 6.6)
     .to('#c3', { opacity: 1, y: 0, duration: 0.6 }, 6.2)
     .to({}, { duration: 1 });
 
