@@ -41,9 +41,6 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 .tag.up{top:auto;bottom:96%;transform-origin:50% 100%}
 .stage3d{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%;pointer-events:none;will-change:opacity}
 .back3d{z-index:4}.front3d{z-index:7}
-.track{position:absolute;left:50%;top:50%;border:2px solid rgba(190,145,55,.8);box-shadow:0 0 14px rgba(201,160,70,.35),inset 0 0 14px rgba(201,160,70,.25);border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
-.track.tb{z-index:1;clip-path:inset(0 0 50% 0);border-color:rgba(190,145,55,.42);border-style:dashed}
-.track.tf{z-index:6;clip-path:inset(50% 0 0 0)}
 .inbottom{background-image:radial-gradient(ellipse at 50% 60%,rgba(25,14,5,.55),rgba(25,14,5,.2) 70%),url(img/kraft-in.webp)!important;background-size:auto,320px!important}
 .inback{background-image:linear-gradient(rgba(25,14,5,.05),rgba(25,14,5,.5)),url(img/kraft-in.webp)!important;background-size:auto,320px!important}
 .shadow{position:absolute;left:50%;top:50%;width:min(86vmin,120vw);height:min(16vmin,24vw);background:radial-gradient(closest-side,rgba(70,45,20,.42),rgba(70,45,20,0));will-change:transform}
@@ -163,8 +160,6 @@ footer img{width:28px;height:28px}
       <h1 aria-label="Kailash">KAILASH</h1>
       <p aria-label="Corporation">CORPORATION</p>
     </div>
-    <div class="track tb" id="trackB"></div>
-    <div class="track tf" id="trackF"></div>
     <div class="stage3d back3d" id="stageB">
       <div class="shadow" id="shadow"></div>
       <div class="carton" id="boxB" aria-hidden="true">
@@ -302,10 +297,10 @@ const sm = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pin = $('#pin'), word = $('#word'), boxes = [$('#boxB'), $('#boxF')], stages = [$('#stageB'), $('#stageF')], shadow = $('#shadow');
-const frontFace = $('#boxF .front'), trackB = $('#trackB'), trackF = $('#trackF');
+const frontFace = $('#boxF .front');
 const flaps = { front: $('.fl-front'), back: $('.fl-back'), left: $('.fl-left'), right: $('.fl-right') };
 const caps = [...document.querySelectorAll('.cap')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
-const letters = [...document.querySelectorAll('#word h1 .ch')], capSub = $('#capSub'), wordP = $('#word p');
+const letters = [...document.querySelectorAll('#word h1 .ch')], capSub = $('#capSub'), wordP = $('#word p'), wordH1 = $('#word h1'), wordSub = wordP;
 
 // the products, in the order they leave the box; heights in vh at full size
 const P = [
@@ -374,15 +369,16 @@ function draw(p, t = performance.now() / 1000) {
   // the ring: a tilted ellipse around the name. Each product joins it as soon as it is out of the box,
   // and the ring keeps turning on its own (and a little with scroll) so the front crosses left to right.
   const kS = Math.min(1, (W / H) / 1.1 + 0.2);
-  const RX = 0.38 * W, RY = Math.min(0.15 * H, 0.22 * W);
-  const ringOn = sm(clamp((p - 0.2) / 0.08)) * (1 - land);
+  const RX = 0.38 * W;
   const spin = -(t * (reduce ? 0 : 0.7) + p * Math.PI * 2.4);
-  const ringY = wy + 0.03 * H;
-  [trackB, trackF].forEach(el => {
-    el.style.width = (2 * RX).toFixed(1) + 'px'; el.style.height = (2 * RY).toFixed(1) + 'px';
-    el.style.transform = `translate(-50%,-50%) translate(0px,${ringY.toFixed(1)}px)`;
-    el.style.opacity = (ringOn * ringOn * 0.9).toFixed(3);
-  });
+  // keep the front of the ring clear of CORPORATION and of the caption: front items stand on a line just above
+  // CORPORATION and cross the KAILASH letters; back items sit higher, partly hidden behind the letters
+  const top0 = pr0.top + H / 2;
+  const hr = wordH1.getBoundingClientRect(), cr = wordSub.getBoundingClientRect();
+  const hT = hr.top - top0, hB = hr.bottom - top0, corpT = cr.top - top0;
+  const capNow = caps.find(c => p >= c.a && p <= c.b && !c.el.classList.contains('sub'));
+  const capR = capNow ? capNow.el.getBoundingClientRect() : null;
+  const headerB = 64 - H / 2;
   items.forEach((o, i) => {
     const t0 = 0.14 + i * 0.05;
     const rise = clamp((p - t0) / 0.08);
@@ -399,7 +395,12 @@ function draw(p, t = performance.now() / 1000) {
     // join the ring right after clearing the rim
     const join = sm(clamp((p - t0 - 0.075) / 0.07));
     const th = Math.PI / 2 + (i - 2.5) * (Math.PI / 3) + spin, d = Math.sin(th);
-    const ring = { x: Math.cos(th) * RX, y: ringY + d * RY, s: (0.34 + 0.6 * (d + 1) / 2) * kS, r: Math.cos(th) * 12, b: clamp((0.3 - d) / 0.9) };
+    const rx = Math.cos(th) * RX, f = (d + 1) / 2;
+    let lim = corpT - 10;
+    if (capR) { const l = capR.left - pr0.left - W / 2 - 20, rr = capR.right - pr0.left - W / 2 + 20; if (rx + 0.15 * W > l && rx - 0.15 * W < rr) lim = Math.min(lim, capR.top - top0 - 14); }
+    const foot = lerp(hT + 0.12 * (hB - hT), lim, f);
+    const rs = Math.min((0.34 + 0.6 * f) * kS, Math.max(0.12, (foot - headerB) / hpx));
+    const ring = { x: rx, y: foot - hpx * rs / 2, s: rs, r: Math.cos(th) * 12, b: clamp((0.3 - d) / 0.9) };
     x = lerp(x, ring.x, join); y = lerp(y, ring.y, join); sc = lerp(sc, ring.s, join); r = lerp(r, ring.r, join); bl = lerp(bl, ring.b, join);
     const clear = bottom < rimY - 2 || join > 0;
     let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 9 : 1) : 9);
