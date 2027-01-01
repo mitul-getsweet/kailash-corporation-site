@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kailash hero concepts</title>
+<meta name="claude:search" content="Three scroll-driven hero animation concepts for the Kailash Corporation website, shown one after another on a light, warm page. Concept A orbits real photos of wooden cutlery, a straw, a paper cup and a plastic glass around the gold KC logo; concept B opens a kraft box and lifts the products out in layers; concept C moves the camera through the products and the lettering. Each ends in an exploded view with every product labelled. Also called animation previews or motion options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f2ea;--ink:#1d150e;--mute:#6b5d4f;--gold:#a87a22;--gold2:#d9b04e;--line:#e4d9c8}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,sans-serif;font-weight:800;font-stretch:108%;line-height:1.05;margin:0}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#f7f2eaee;border-bottom:1px solid #e4d9c880}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px Archivo,sans-serif;font-stretch:115%}
+.brand img{width:34px;height:34px}
+header nav{display:flex;gap:6px}
+header nav a{text-decoration:none;min-height:44px;min-width:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:#fffdf9;font-weight:600}
+header nav a:hover,header nav a:focus-visible{border-color:var(--gold2);outline:none}
+.intro{padding:120px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.intro p{color:var(--mute);font-size:17px;max-width:60ch;margin:0 0 20px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.picks a{display:block;text-decoration:none;background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.picks a:hover,.picks a:focus-visible{border-color:var(--gold2);outline:none}
+.picks b{font:800 22px Archivo,sans-serif;font-stretch:110%;display:block;margin-bottom:4px}
+.picks b span{color:var(--gold)}
+.picks small{color:var(--mute);font-size:15px}
+.demo{position:relative}
+.pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 30% 20%,#fffaf2 0%,#f4ecdf 45%,#e3d3bb 100%)}
+.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#b9a37f55 100%);z-index:30}
+.badge{position:absolute;left:max(4vw,16px);top:74px;z-index:40;background:#1d150e;color:#f7f2ea;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.badge span{color:var(--gold2)}
+.hint{position:absolute;right:max(4vw,16px);bottom:22px;z-index:40;color:var(--mute);font-size:14px}
+.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;pointer-events:none;will-change:transform,opacity}
+.word img{width:clamp(64px,10vmin,110px);display:block;margin:0 auto 1vmin}
+.word h2{white-space:nowrap;font-size:clamp(40px,14vw,240px);font-weight:900;font-stretch:122%;line-height:.88;color:#22180f}
+.word p{margin:.5em 0 0;font:700 clamp(13px,2vw,24px) Archivo,sans-serif;font-stretch:125%;letter-spacing:.35em;padding-left:.35em;color:var(--gold)}
+.it{position:absolute;left:50%;top:50%;will-change:transform}
+.it img{height:100%;width:auto;display:block}
+.it .b{position:absolute;inset:0;opacity:0}
+.it .s{filter:drop-shadow(14px 22px 16px #5a3d1a3d)}
+.tag{position:absolute;left:50%;top:calc(100% - 4%);transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:4px 10px}
+.tag.up{top:auto;bottom:calc(100% - 4%);transform-origin:50% 100%}
+/* concept B box */
+.box{position:absolute;left:50%;top:50%;width:min(56vmin,84vw);z-index:6;will-change:transform}
+.box .back{position:absolute;left:4%;right:4%;bottom:100%;height:min(9vmin,13vw);background:linear-gradient(#8a6238,#a8794a);border-radius:6px 6px 0 0;z-index:1}
+.box .front{position:relative;height:min(30vmin,45vw);background:linear-gradient(175deg,#cfa574,#b98a57 60%,#a87a48);border-radius:4px;box-shadow:0 30px 40px -18px #5a3d1a66,inset 0 2px 0 #e7c493;display:flex;align-items:center;justify-content:center;gap:2vmin;z-index:3;font:800 min(4.6vmin,6.8vw) Archivo,sans-serif;font-stretch:118%;letter-spacing:.18em;color:#2a1a0e}
+.box .front img{height:min(10vmin,15vw)}
+.lid{position:absolute;left:50%;top:50%;width:min(60vmin,90vw);height:min(7vmin,10vw);z-index:7;background:linear-gradient(#d8b07e,#b98a57);border-radius:5px;box-shadow:0 12px 20px -8px #5a3d1a66,inset 0 2px 0 #eccd9e;will-change:transform,opacity}
+footer{padding:56px max(5vw,16px) 80px;max-width:1240px;margin:0 auto}
+footer h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+footer p{color:var(--mute);font-size:17px;max-width:60ch;margin:0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="../img/logo.webp" alt="">Hero concepts</div>
+  <nav aria-label="Concepts"><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a></nav>
+</header>
+
+<section class="intro">
+  <h1>Three ways to open the Kailash site</h1>
+  <p>Scroll through each concept. All three use your real product cutouts, the gold logo, soft light, lettering inside the scene, soft focus on near and far objects, and finish on an exploded view where nothing covers a product.</p>
+  <div class="picks">
+    <a href="#a"><b><span>A</span> Orbit</b><small>Products circle the logo in depth, passing in front of and behind the name, then land in a labelled line-up.</small></a>
+    <a href="#b"><b><span>B</span> Kraft box</b><small>A Kailash box opens, and the set lifts out in layers and spreads into a labelled exploded view above it.</small></a>
+    <a href="#c"><b><span>C</span> Camera move</b><small>The camera glides forward through scattered products and straight through the lettering to the full set.</small></a>
+  </div>
+</section>
+
+<section class="demo" id="a"><div class="pin" id="pa">
+  <div class="badge"><span>A</span> Orbit</div><div class="hint">Keep scrolling</div>
+  <div class="word"><img src="../img/logo.webp" alt="Kailash Corporation logo"><h2>KAILASH</h2><p>CORPORATION</p></div>
+</div></section>
+
+<section class="demo" id="b"><div class="pin" id="pb">
+  <div class="badge"><span>B</span> Kraft box</div><div class="hint">Keep scrolling</div>
+  <div class="word"><img src="../img/logo.webp" alt="Kailash Corporation logo"><h2>KAILASH</h2><p>CORPORATION</p></div>
+  <div class="box"><div class="back"></div><div class="front"><img src="../img/logo.webp" alt="">KAILASH</div></div>
+  <div class="lid"></div>
+</div></section>
+
+<section class="demo" id="c"><div class="pin" id="pc">
+  <div class="badge"><span>C</span> Camera move</div><div class="hint">Keep scrolling</div>
+  <div class="word"><img src="../img/logo.webp" alt="Kailash Corporation logo"><h2>KAILASH</h2><p>CORPORATION</p></div>
+</div></section>
+
+<footer>
+  <h2>Which one should I build?</h2>
+  <p>Reply with A, B or C, or mix parts of them. The chosen one replaces the current opening on the Kailash site.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const sm = t => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* products: height in vh at scale 1 */
+const P = [
+  { k: 'cup1', n: 'Paper cup', h: 30 },
+  { k: 'fork', n: 'Wooden fork', h: 52 },
+  { k: 'spoon', n: 'Wooden spoon', h: 52 },
+  { k: 'knife', n: 'Wooden knife', h: 50 },
+  { k: 'straw', n: 'Straw', h: 54 },
+  { k: 'glass2', n: 'Plastic glass', h: 36 }
+];
+function make(parent, p, withTag = true) {
+  const el = document.createElement('div'); el.className = 'it'; el.style.height = p.h + 'vh';
+  el.innerHTML = `<img class="s" src="../../img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="../../img/cut-${p.k}-soft.webp" alt="">` + (withTag ? `<div class="tag">${p.n}</div>` : '');
+  parent.appendChild(el);
+  return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), t: el.querySelector('.tag'), p };
+}
+function put(o, x, y, r, sc, blur, z, tag = 0, op = 1) {
+  o.el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  const b = clamp(blur); o.b.style.opacity = b.toFixed(3); o.s.style.opacity = (1 - b).toFixed(3);
+  o.el.style.zIndex = z; o.el.style.opacity = op.toFixed(3);
+  if (o.t) { o.t.style.opacity = tag.toFixed(3); o.t.style.transform = `translateX(-50%) scale(${(1 / sc).toFixed(3)})`; }
+}
+function placeWord(w, x, y, sc, op = 1) { w.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${sc})`; w.style.opacity = op; }
+/* fit the big word so it never clips */
+function fitWords() {
+  document.querySelectorAll('.word h2').forEach(h => {
+    h.style.fontSize = '';
+    const max = innerWidth * 0.84, w = h.scrollWidth;
+    if (w > max) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * max / w).toFixed(1) + 'px';
+  });
+}
+/* final exploded line-up: one row on wide screens, two rows on narrow ones; labels alternate so none collide */
+function slots(W, H, yRow) {
+  const wide = W / H > 0.9;
+  return P.map((p, i) => wide
+    ? { x: (-0.38 + i * 0.152) * W, y: yRow * H, s: 0.8, up: i % 2 === 1 }
+    : { x: (-0.3 + (i % 3) * 0.3) * W, y: (i < 3 ? -0.08 : 0.26) * H + yRow * H * 0.3, s: 0.58, up: false });
+}
+
+fitWords();
+addEventListener('resize', fitWords);
+if (document.fonts) document.fonts.ready.then(fitWords);
+
+if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add('nolib'); }
+else {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !reduce) {
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 }); } }));
+  }
+  const pinScroll = (el, len, fn) => {
+    let p = 0;
+    const draw = () => fn(p, el.clientWidth, el.clientHeight);
+    ScrollTrigger.create({ trigger: el, start: 'top top', end: () => '+=' + innerHeight * len, pin: true, scrub: true, onUpdate: s => { p = s.progress; draw(); }, onRefresh: draw });
+    draw();
+  };
+
+  /* ---------- A: orbit ---------- */
+  {
+    const pin = $('#pa'), word = $('.word', pin), items = P.map(p => make(pin, p));
+    pinScroll(pin, 3, (p, W, H) => {
+      const po = sm(clamp(p / 0.66)), land = sm(clamp((p - 0.62) / 0.3)), sl = slots(W, H, 0.12);
+      placeWord(word, 0, lerp(0, -0.33 * H, land), lerp(1, 0.46, land));
+      items.forEach((o, i) => {
+        const th = i * Math.PI / 3 + Math.PI / 2 + Math.PI / 6 + po * Math.PI * 1.7;
+        const d = Math.sin(th), rx = 0.36 * W;
+        const ox = Math.cos(th) * rx, oy = d * 0.06 * H + 0.02 * H, os = 0.55 + 0.3 * (d + 1) / 2, or = Math.cos(th) * 16;
+        const ob = clamp((0.55 - d) / 1.1), z = d > 0 ? 3 : 1;
+        const s = sl[i];
+        if (o.t) o.t.classList.toggle('up', s.up);
+        put(o, lerp(ox, s.x, land), lerp(oy, s.y, land), lerp(or, 0, land), lerp(os, s.s, land), lerp(ob, 0, land), land > 0.5 ? 3 : z, clamp((land - 0.7) / 0.3));
+      });
+    });
+  }
+
+  /* ---------- B: kraft box ---------- */
+  {
+    const pin = $('#pb'), word = $('.word', pin), box = $('.box', pin), lid = $('.lid', pin), items = P.map(p => make(pin, p));
+    const depth = [-1, 1, -1, 1, -1, 1];
+    pinScroll(pin, 3, (p, W, H) => {
+      const open = sm(clamp(p / 0.2)), settle = sm(clamp((p - 0.62) / 0.28));
+      const boxY = lerp(0.24, 0.36, settle) * H, boxS = lerp(1, 0.78, settle);
+      box.style.transform = `translate(-50%,-50%) translate(0,${boxY}px) scale(${boxS})`;
+      const lidTop = boxY - box.offsetHeight * boxS / 2 - 4;
+      lid.style.transform = `translate(-50%,-50%) translate(${lerp(0, 0.18 * W, open)}px,${lerp(lidTop, -0.42 * H, open)}px) rotate(${lerp(0, 14, open)}deg)`;
+      lid.style.opacity = 1 - sm(clamp((p - 0.12) / 0.12));
+      placeWord(word, 0, lerp(-0.12 * H, -0.34 * H, settle), lerp(1, 0.5, settle), lerp(1, 1, settle));
+      const sl = slots(W, H, -0.02);
+      items.forEach((o, i) => {
+        const rise = sm(clamp((p - 0.14 - i * 0.045) / 0.3));
+        const inside = { x: (i - 2.5) * 0.045 * W * boxS, y: boxY - 0.02 * H, s: 0.62 * boxS };
+        const mid = { x: (i - 2.5) * 0.13 * W, y: -0.1 * H + depth[i] * 0.05 * H, s: depth[i] > 0 ? 0.78 : 0.56 };
+        let x = lerp(inside.x, mid.x, rise), y = lerp(inside.y, mid.y, rise), s = lerp(inside.s, mid.s, rise);
+        let blur = depth[i] < 0 ? 0.85 * rise : 0, r = (i - 2.5) * 6 * rise;
+        const S = sl[i];
+        x = lerp(x, S.x, settle); y = lerp(y, S.y, settle); s = lerp(s, S.s, settle); blur = lerp(blur, 0, settle); r = lerp(r, 0, settle);
+        if (o.t) o.t.classList.toggle('up', S.up);
+        const z = rise < 0.3 ? 5 : (settle > 0.5 || depth[i] > 0 ? 9 : 1);
+        put(o, x, y, r, s, blur, z, clamp((settle - 0.7) / 0.3));
+      });
+    });
+  }
+
+  /* ---------- C: camera move ---------- */
+  {
+    const pin = $('#pc'), word = $('.word', pin), F = 900;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const decor = [];
+    for (let i = 0; i < 12; i++) {
+      const p = P[[4, 2, 1, 3, 4, 0, 2, 5, 1, 4, 3, 2][i]];
+      decor.push({ o: make(pin, p, false), x: (rnd() - 0.5) * 1.5, y: (rnd() - 0.5) * 1.1, z: -150 - i * 105, r: (rnd() - 0.5) * 80 });
+    }
+    const set = P.map(p => make(pin, p));
+    const lock = word.cloneNode(true); pin.appendChild(lock); lock.querySelector('img').alt = '';
+    const wordZ = -620, setZ = -1850;
+    pinScroll(pin, 3.2, (p, W, H) => {
+      const cam = sm(clamp(p / 0.8)) * 1500, burst = sm(clamp((p - 0.7) / 0.25));
+      const proj = z => { const rz = z + cam; return { rz, k: F / (F - rz) }; };
+      const focusBlur = rz => clamp(Math.abs(rz + 350) / 650);
+      const fade = rz => clamp((-rz - 60) / 220);
+      decor.forEach(d => {
+        const q = proj(d.z);
+        if (q.rz > -40) { d.o.el.style.opacity = 0; return; }
+        put(d.o, d.x * W * q.k, d.y * H * q.k, d.r, q.k * 0.9, focusBlur(q.rz), Math.round(2000 + q.rz), 0, fade(q.rz));
+      });
+      const qw = proj(wordZ);
+      if (qw.rz > -40) word.style.opacity = 0;
+      else { placeWord(word, 0, -0.02 * H * qw.k, qw.k * 1.4, fade(qw.rz)); word.style.zIndex = Math.round(2000 + qw.rz); }
+      const ql = proj(-2400); placeWord(lock, 0, -0.68 * H * ql.k, ql.k * 0.9, clamp((p - 0.35) / 0.3)); lock.style.zIndex = Math.round(2000 + ql.rz);
+      const sl = slots(W, H, 0.06), qs = proj(setZ);
+      set.forEach((o, i) => {
+        const S = sl[i];
+        const bx = (i - 2.5) * 0.03 * W, by = 0.02 * H;
+        const x = lerp(bx, S.x / 0.72, burst) * qs.k, y = lerp(by, S.y / 0.72, burst) * qs.k;
+        const r = lerp((i - 2.5) * 9, 0, burst);
+        if (o.t) o.t.classList.toggle('up', S.up);
+        put(o, x, y, r, lerp(0.7, S.s, burst) / 0.72 * qs.k, focusBlur(qs.rz), Math.round(2000 + qs.rz + i), clamp((burst - 0.75) / 0.25));
+      });
+    });
+  }
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
