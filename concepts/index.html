@@ -118,7 +118,7 @@ const P = [
 ];
 function make(parent, p, withTag = true) {
   const el = document.createElement('div'); el.className = 'it'; el.style.height = p.h + 'vh';
-  el.innerHTML = `<img class="s" src="../../img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="../../img/cut-${p.k}-soft.webp" alt="">` + (withTag ? `<div class="tag">${p.n}</div>` : '');
+  el.innerHTML = `<img class="s" src="../img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="../img/cut-${p.k}-soft.webp" alt="">` + (withTag ? `<div class="tag">${p.n}</div>` : '');
   parent.appendChild(el);
   return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), t: el.querySelector('.tag'), p };
 }
