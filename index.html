@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kailash Corporation</title>
-<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ripple paper cups, plastic glasses, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero opens a Kailash kraft box; real photos of a wooden fork, spoon, knife, straw, paper cup and plastic glass rise out one by one and orbit the gold KC logo and company name, passing in front of and behind it with soft focus on the far side, then land in a labelled exploded line-up. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
+<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ripple paper cups, plastic glasses, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero opens a 3D corrugated Kailash carton flap by flap; real photos of a wooden fork, spoon, knife, straw, paper cup and plastic glass rise out one by one and orbit the gold KC logo and company name, passing in front of and behind it with soft focus on the far side, then land in a labelled exploded line-up. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,11 +38,41 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 .it .s{filter:drop-shadow(14px 22px 16px #5a3d1a3d)}
 .tag{position:absolute;left:50%;top:96%;transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:4px 10px}
 .tag.up{top:auto;bottom:96%;transform-origin:50% 100%}
-.box{position:absolute;left:50%;top:50%;width:min(56vmin,84vw);z-index:6;will-change:transform,opacity}
-.box .back{position:absolute;left:4%;right:4%;bottom:100%;height:min(9vmin,13vw);background:linear-gradient(#8a6238,#a8794a);border-radius:6px 6px 0 0}
-.box .front{position:relative;height:min(30vmin,45vw);background:linear-gradient(175deg,#cfa574,#b98a57 60%,#a87a48);border-radius:4px;box-shadow:0 30px 40px -18px #5a3d1a66,inset 0 2px 0 #e7c493;display:flex;align-items:center;justify-content:center;gap:2vmin;font:800 min(4.6vmin,6.8vw) Archivo,sans-serif;font-stretch:118%;letter-spacing:.18em;color:#2a1a0e}
-.box .front img{height:min(10vmin,15vw);width:auto}
-.lid{position:absolute;left:50%;top:50%;width:min(60vmin,90vw);height:min(7vmin,10vw);z-index:7;background:linear-gradient(#d8b07e,#b98a57);border-radius:5px;box-shadow:0 12px 20px -8px #5a3d1a66,inset 0 2px 0 #eccd9e;will-change:transform,opacity}
+.stage3d{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%;z-index:6;pointer-events:none;will-change:opacity}
+.shadow{position:absolute;left:50%;top:50%;width:min(86vmin,120vw);height:min(16vmin,24vw);background:radial-gradient(closest-side,rgba(70,45,20,.42),rgba(70,45,20,0));will-change:transform}
+.carton{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;--w:min(44vmin,62vw);--d:min(32vmin,45vw);--h:min(30vmin,42vw);will-change:transform}
+.carton>div{position:absolute;background:#c79d69 url(img/kraft.webp) center/320px}
+.carton .in{background-image:url(img/kraft-in.webp);backface-visibility:hidden}
+.front,.back,.infront,.inback{width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2)}
+.right,.left,.inleft,.inright{width:var(--d);height:var(--h);left:calc(var(--d)/-2);top:calc(var(--h)/-2)}
+.bottom,.inbottom{width:var(--w);height:var(--d);left:calc(var(--w)/-2);top:calc(var(--d)/-2)}
+.front{transform:translateZ(calc(var(--d)/2))}
+.back{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.right{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.bottom{transform:rotateX(90deg) translateZ(calc(var(--h)/-2))}
+.inback{transform:translateZ(calc(var(--d)/-2 + 1px))}
+.infront{transform:rotateY(180deg) translateZ(calc(var(--d)/-2 + 1px))}
+.inleft{transform:rotateY(90deg) translateZ(calc(var(--w)/-2 + 1px))}
+.inright{transform:rotateY(-90deg) translateZ(calc(var(--w)/-2 + 1px))}
+.inbottom{transform:rotateX(90deg) translateZ(calc(var(--h)/-2 + 1px))}
+.right::after,.left::after,.back::after{content:"";position:absolute;inset:0;background:rgba(45,28,10,.2)}
+.left::after{background:rgba(45,28,10,.3)}
+.front::before,.right::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:radial-gradient(circle at 50% 0,#7a5530 42%,transparent 46%) 0 0/5px 3px,#d2a974}
+.flap{top:0;transform-origin:50% 0}
+.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,240,210,.14),rgba(40,25,10,.1))}
+.flap::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:4px;background:radial-gradient(circle at 50% 0,#7a5530 42%,transparent 46%) 0 0/5px 4px,#d2a974}
+.fl-front,.fl-back{width:var(--w);height:calc(var(--d)/2);left:calc(var(--w)/-2)}
+.fl-left,.fl-right{width:var(--d);height:calc(var(--w)/2);left:calc(var(--d)/-2)}
+.fl-front{transform:translate3d(0,calc(var(--h)/-2 - 2px),calc(var(--d)/2)) rotateX(var(--a,-90deg))}
+.fl-back{transform:translate3d(0,calc(var(--h)/-2 - 2px),calc(var(--d)/-2)) rotateY(180deg) rotateX(var(--a,-90deg))}
+.fl-right{transform:translate3d(calc(var(--w)/2),calc(var(--h)/-2),0) rotateY(90deg) rotateX(var(--a,-90deg))}
+.fl-left{transform:translate3d(calc(var(--w)/-2),calc(var(--h)/-2),0) rotateY(-90deg) rotateX(var(--a,-90deg))}
+.tape{position:absolute;left:50%;width:17%;transform:translateX(-50%);top:0;bottom:0;background:linear-gradient(90deg,rgba(140,95,45,.6),rgba(185,135,75,.48) 50%,rgba(140,95,45,.6));box-shadow:inset 0 0 0 1px rgba(255,235,200,.18);z-index:1}
+.front .tape{bottom:auto;height:24%;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,72% 90%,55% 100%,38% 91%,20% 100%,0 92%)}
+.print{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.6vmin;font:800 calc(var(--h)*.15) Archivo,sans-serif;font-stretch:118%;letter-spacing:.16em;color:#2a1a0e;mix-blend-mode:multiply;opacity:.9;padding-top:6%}
+.print img{height:calc(var(--h)*.34);width:auto}
+.print.sm{flex-direction:column;gap:.3em;font-size:calc(var(--h)*.09);letter-spacing:.2em;text-align:center;padding-top:0}
 .cap{position:absolute;left:max(5vw,16px);bottom:clamp(28px,7vh,80px);max-width:400px;z-index:20;opacity:0}
 .cap.top{bottom:auto;top:84px}
 .cap h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:10px}
@@ -114,8 +144,19 @@ footer img{width:28px;height:28px}
       <h1>KAILASH</h1>
       <p>CORPORATION</p>
     </div>
-    <div class="box" id="box"><div class="back"></div><div class="front"><img src="img/logo.webp" alt="">KAILASH</div></div>
-    <div class="lid" id="lid"></div>
+    <div class="stage3d" id="stage3d">
+      <div class="shadow" id="shadow"></div>
+      <div class="carton" id="box" role="img" aria-label="Kailash kraft carton">
+        <div class="bottom"></div><div class="inbottom in"></div>
+        <div class="back"></div><div class="left"></div>
+        <div class="inback in"></div><div class="inleft in"></div><div class="inright in"></div><div class="infront in"></div>
+        <div class="right"><div class="print sm">KAILASH<span>CORPORATION</span></div></div>
+        <div class="front"><div class="tape"></div><div class="print"><img src="img/logo.webp" alt="">KAILASH</div></div>
+        <div class="flap fl-left"></div><div class="flap fl-right"></div>
+        <div class="flap fl-back"><div class="tape"></div></div>
+        <div class="flap fl-front"><div class="tape"></div></div>
+      </div>
+    </div>
     <div class="cap hero" data-a="-1" data-b=".09">
       <p>Wooden cutlery, cups, straws and food-service disposables.</p>
       <div class="cue"><b></b>Scroll to open the box</div>
@@ -233,7 +274,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pin = $('#pin'), word = $('#word'), box = $('#box'), lid = $('#lid');
+const pin = $('#pin'), word = $('#word'), box = $('#box'), stage = $('#stage3d'), shadow = $('#shadow');
+const flaps = { front: $('.fl-front'), back: $('.fl-back'), left: $('.fl-left'), right: $('.fl-right') };
 const caps = [...document.querySelectorAll('.cap')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
 
 // the products, in the order they leave the box; heights in vh at full size
@@ -266,14 +308,16 @@ function slot(j, W, H) {
 
 function draw(p) {
   const W = pin.clientWidth, H = pin.clientHeight;
-  // 1. the box: closed, lid opens, then the box sinks away once it is empty
-  const open = sm(clamp((p - 0.02) / 0.12)), away = sm(clamp((p - 0.42) / 0.18));
-  const boxY = lerp(0.25, 0.7, away) * H, boxS = lerp(1, 0.86, away);
-  box.style.transform = `translate(-50%,-50%) translate(0,${boxY.toFixed(1)}px) scale(${boxS.toFixed(3)})`;
-  box.style.opacity = (1 - away).toFixed(3);
-  const lidTop = boxY - box.offsetHeight * boxS / 2 - 4;
-  lid.style.transform = `translate(-50%,-50%) translate(${lerp(0, 0.2 * W, open).toFixed(1)}px,${lerp(lidTop, -0.45 * H, open).toFixed(1)}px) rotate(${lerp(0, 16, open).toFixed(2)}deg)`;
-  lid.style.opacity = (1 - sm(clamp((p - 0.1) / 0.08))).toFixed(3);
+  // 1. the carton: flaps closed and taped, front and back flaps swing open, then the side flaps, then it sinks away once empty
+  const outer = sm(clamp((p - 0.02) / 0.09)), side = sm(clamp((p - 0.06) / 0.09)), away = sm(clamp((p - 0.42) / 0.18));
+  const boxY = lerp(0.26, 0.7, away) * H, boxS = lerp(1, 0.86, away), boxH = Math.min(0.3 * Math.min(W, H), 0.42 * W);
+  box.style.transform = `translate3d(0px,${boxY.toFixed(1)}px,0px) rotateX(-24deg) rotateY(${(-32 + 14 * p).toFixed(2)}deg) scale(${boxS.toFixed(3)})`;
+  flaps.front.style.setProperty('--a', lerp(-90, 64, outer).toFixed(1) + 'deg');
+  flaps.back.style.setProperty('--a', lerp(-90, 58, outer).toFixed(1) + 'deg');
+  flaps.left.style.setProperty('--a', lerp(-90, 56, side).toFixed(1) + 'deg');
+  flaps.right.style.setProperty('--a', lerp(-90, 56, side).toFixed(1) + 'deg');
+  stage.style.opacity = (1 - away).toFixed(3);
+  shadow.style.transform = `translate(-50%,-50%) translate(0px,${(boxY + boxH * 0.62 * boxS).toFixed(1)}px) scale(${boxS.toFixed(3)})`;
 
   // 2. the name sits above the box, moves to the centre for the orbit, then rises for the line-up
   const land = sm(clamp((p - 0.72) / 0.22));
@@ -285,13 +329,13 @@ function draw(p) {
   items.forEach((o, i) => {
     const t0 = 0.1 + i * 0.055;
     const rise = sm(clamp((p - t0) / 0.07)), join = sm(clamp((p - t0 - 0.06) / 0.12));
-    const inside = { x: (i - 2.5) * 0.04 * W * boxS, y: boxY + 0.01 * H, s: 0.6 * boxS };
+    const inside = { x: (i - 2.5) * 0.035 * W * boxS, y: boxY + 0.04 * H, s: 0.42 * boxS };
     const above = { x: (i - 2.5) * 0.05 * W, y: boxY - 0.3 * H, s: 0.72 };
     const th = i * Math.PI / 3 + Math.PI / 2 + Math.PI / 6 + spin, d = Math.sin(th);
     const orb = { x: Math.cos(th) * 0.36 * W, y: wy + d * 0.06 * H + 0.02 * H, s: 0.55 + 0.3 * (d + 1) / 2, r: Math.cos(th) * 16, b: clamp((0.55 - d) / 1.1) };
     let x = lerp(inside.x, above.x, rise), y = lerp(inside.y, above.y, rise), sc = lerp(inside.s, above.s, rise), r = (i - 2.5) * 5 * rise, bl = 0;
     x = lerp(x, orb.x, join); y = lerp(y, orb.y, join); sc = lerp(sc, orb.s, join); r = lerp(r, orb.r, join); bl = lerp(0, orb.b, join);
-    let z = rise < 0.35 ? 5 : (join > 0.5 ? (d > 0 ? 3 : 1) : 9);
+    let z = rise < 0.45 ? 5 : (join > 0.5 ? (d > 0 ? 3 : 1) : 9);
     // 4. exploded view: everything lands in a labelled line-up
     const S = slot(lineup.indexOf(i), W, H);
     o.t.classList.toggle('up', S.up);
@@ -321,7 +365,7 @@ if (!window.gsap || !window.ScrollTrigger) {
   ScrollTrigger.create({ trigger: pin, start: 'top top', end: () => '+=' + innerHeight * 4, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => { prog = s.progress; draw(prog); }, onRefresh: () => draw(prog) });
   draw(0);
   if (!reduce) {
-    gsap.from([word, box, lid], { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
+    gsap.from([word, stage], { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
     gsap.utils.toArray('.card, .pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {

@@ -1,6 +1,6 @@
 # Kailash Corporation website
 
-A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story starts with a Kailash kraft box: the lid lifts, real photos of a wooden fork, spoon, knife, straw, paper cup and plastic glass rise out one by one and orbit the gold logo and company name, passing in front of and behind it, then land in a labelled exploded line-up. After that come the product catalogue, about and contact sections. `concepts/` holds the three animation previews the opening was chosen from.
+A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story starts with a 3D corrugated Kailash carton: its taped flaps fold open, real photos of a wooden fork, spoon, knife, straw, paper cup and plastic glass rise out one by one and orbit the gold logo and company name, passing in front of and behind it, then land in a labelled exploded line-up. After that come the product catalogue, about and contact sections. `concepts/` holds the three animation previews the opening was chosen from.
 
 ## Files
 
@@ -35,6 +35,7 @@ The paper cup and plastic glass photos are Kailash's own. The other product phot
 - Straws: https://www.pexels.com/photo/close-up-photo-of-a-box-of-drinking-straws-9475306/
 - Bouffant caps: https://www.pexels.com/photo/chefs-cooking-in-a-kitchen-while-wearing-face-masks-7488820/
 - Gloves: https://www.pexels.com/photo/a-pair-of-blue-latex-gloves-7856715/
+- Carton texture: https://www.pexels.com/photo/close-up-of-cardboard-canvas-surface-16549277/ and https://pexels.com/photo/brown-cardboard-close-up-corrugated-479450
 
 Still without a photo: wooden spork, ice cream spoon, wooden stirrer, magic tablet tissue and gold foil sweet tray.
 
