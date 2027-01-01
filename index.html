@@ -28,7 +28,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 #story{position:relative}
 #pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 30% 20%,#fffaf2 0%,#f4ecdf 45%,#e3d3bb 100%)}
 #pin::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#b9a37f55 100%)}
-.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;pointer-events:none;will-change:transform}
+.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:9;pointer-events:none;will-change:transform}
 .word img{width:clamp(64px,10vmin,110px);height:auto;display:block;margin:0 auto 1vmin}
 .word h1{white-space:nowrap;font-size:clamp(40px,14.5vw,260px);font-weight:900;font-stretch:122%;letter-spacing:-.01em;color:#22180f;line-height:.88}
 .word p{margin:.5em 0 0;font-family:Archivo,sans-serif;font-weight:700;font-stretch:125%;font-size:clamp(13px,2vw,24px);letter-spacing:.35em;color:var(--gold);padding-left:.35em}
@@ -354,7 +354,15 @@ function draw(p, t = performance.now() / 1000) {
   // 2. the name sits above the box, moves to the centre for the orbit, then rises for the line-up
   const land = sm(clamp((p - 0.76) / 0.15));
   const mid = sm(clamp((p - 0.38) / 0.24));
-  const wy = lerp(lerp(-0.25, 0, mid), -0.33, land) * H, ws = lerp(lerp(0.7, 1, mid), 0.4, land);
+  let ws = lerp(lerp(0.7, 1, mid), 0.4, land);
+  let wy = lerp(lerp(-0.25, 0, mid), -0.33, land) * H;
+  // never let the name slide down onto the carton: keep its bottom above the highest flap until the carton has faded
+  const boxTop = Math.min(...[flaps.front, flaps.back, flaps.left, flaps.right, frontFace].map(e => e.getBoundingClientRect().top)) - pr.top - H / 2;
+  const free = sm(clamp((away - 0.55) / 0.35)), roomTop = 64 - H / 2, roomBot = boxTop - 14;
+  const k = Math.min(1, (roomBot - roomTop) / (word.offsetHeight * ws));   // on short screens the name shrinks a little to fit above the carton
+  const wsFit = ws * Math.max(0.55, k), whFit = word.offsetHeight * wsFit;
+  const wyFit = Math.max(roomTop + whFit / 2, Math.min(wy, roomBot - whFit / 2));
+  wy = lerp(wyFit, wy, free); ws = lerp(wsFit, ws, free);
   word.style.transform = `translate(-50%,-50%) translate(0,${wy.toFixed(1)}px) scale(${ws.toFixed(3)})`;
   // letters ripple gently while the products circle the name, and settle for the line-up
   const wave = sm(clamp((p - 0.3) / 0.12)) * (1 - land);
@@ -403,7 +411,8 @@ function draw(p, t = performance.now() / 1000) {
     const ring = { x: rx, y: foot - hpx * rs / 2, s: rs, r: Math.cos(th) * 12, b: clamp((0.3 - d) / 0.9) };
     x = lerp(x, ring.x, join); y = lerp(y, ring.y, join); sc = lerp(sc, ring.s, join); r = lerp(r, ring.r, join); bl = lerp(bl, ring.b, join);
     const clear = bottom < rimY - 2 || join > 0;
-    let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 9 : 1) : 9);
+    // rising items pass behind the name (so nothing covers CORPORATION); on the ring the front half passes in front
+    let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 10 : 1) : 8);
     const dark = (1 - ease) * 0.55;
     const S = slot(lineup.indexOf(i), W, H);
     o.t.classList.toggle('up', S.up);
