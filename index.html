@@ -19,10 +19,9 @@ img{max-width:100%}
 h1,h2,h3,h4{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:800;font-stretch:108%;line-height:1.05;margin:0}
 /* the header floats as a rounded pop-up bar, clear of the page edges */
 header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:1760px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(255,252,246,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(201,160,70,.28);box-shadow:0 10px 30px -12px rgba(60,38,12,.28),0 2px 6px rgba(60,38,12,.06),inset 0 1px 0 rgba(255,255,255,.7);transition:top .35s ease,padding .35s ease,width .35s ease,box-shadow .35s ease,background .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;animation:hdDrop .6s cubic-bezier(.2,.9,.25,1.2) .15s backwards,hdGrow .75s cubic-bezier(.65,0,.2,1) .6s backwards}
-header.small{top:8px;padding-top:4px;padding-bottom:4px;width:calc(100% - 20px);background:rgba(255,252,246,.86);box-shadow:0 14px 34px -12px rgba(60,38,12,.35),0 2px 6px rgba(60,38,12,.08),inset 0 1px 0 rgba(255,255,255,.7)}
+header.small{top:8px;padding-top:2px;padding-bottom:2px;padding-left:12px;width:calc(100% - 120px);max-width:1500px;background:rgba(255,252,246,.86);box-shadow:0 14px 34px -12px rgba(60,38,12,.35),0 2px 6px rgba(60,38,12,.08),inset 0 1px 0 rgba(255,255,255,.7)}
 @keyframes hdDrop{from{opacity:0;transform:translate(-50%,-70px)}}
 @keyframes hdGrow{from{width:250px}}
-header.hide{transform:translate(-50%,-140%);opacity:0;pointer-events:none}
 /* a thin gold shine that runs along the bar's edge */
 header::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:linear-gradient(100deg,transparent 0 42%,rgba(240,205,120,.95) 50%,transparent 58% 100%) 0 0/320% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:edgeShine 6s ease-in-out 1.6s infinite;opacity:.9}
 @keyframes edgeShine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
@@ -38,10 +37,14 @@ nav > a:nth-child(1),.menu-btn{animation-delay:1.3s}nav > a:nth-child(2){animati
 nav{position:relative}
 nav .ink{position:absolute;bottom:5px;left:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,#d9b25e,#f3d68a,#b8892f);box-shadow:0 0 8px rgba(217,178,94,.7);opacity:0;pointer-events:none;transition:left .4s cubic-bezier(.3,1.2,.4,1),width .4s cubic-bezier(.3,1.2,.4,1),opacity .25s}
 nav a.on:not(.cta){color:var(--ink)}
-@media(prefers-reduced-motion:reduce){header,header::before,header .logo img,header .logo span,nav > a,.menu-btn{animation:none}header.hide{transform:translateX(-50%);opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){header,header::before,header .logo img,header .logo span,nav > a,.menu-btn{animation:none}}
 .logo{font-family:Archivo,sans-serif;font-weight:800;font-stretch:115%;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
 .logo img{width:36px;height:36px;display:block;transition:width .35s,height .35s}
-header.small .logo img{width:32px;height:32px}
+header.small .logo img{width:28px;height:28px}
+.logo span{transition:font-size .35s}header.small .logo span{font-size:15px}
+nav a{transition:background .2s,color .2s,padding .35s,font-size .35s,min-height .35s}
+@media(min-width:641px){header.small nav a{font-size:14px;padding-top:6px;padding-bottom:6px;min-height:40px}}
+@media(max-width:640px){header.small{width:calc(100% - 44px)}}
 nav{display:flex;gap:2px;align-items:center}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:background .2s,color .2s}
 nav a:hover,nav a:focus-visible{color:var(--ink);background:rgba(201,160,70,.14);outline:none}
@@ -272,8 +275,7 @@ footer img{width:28px;height:28px}
 // pop-up header: shrinks a little once you scroll, and on phones the menu button opens a small pop-up menu
 (() => {
   const hd = document.querySelector('header'), btn = hd.querySelector('.menu-btn'), nav = document.getElementById('siteNav');
-  // slim down after a little scroll; slide away when scrolling down, pop back when scrolling up
-  let lastY = scrollY;
+  // stays on screen and shrinks a little once you scroll, growing back at the top
   const secs = ['products', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
   const ink = document.createElement('span'); ink.className = 'ink'; nav.appendChild(ink);
   const links = [...nav.querySelectorAll('a')];
@@ -290,11 +292,6 @@ footer img{width:28px;height:28px}
   const onScroll = () => {
     const y = scrollY;
     hd.classList.toggle('small', y > 40);
-    if (!nav.classList.contains('open') && !(hd.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) {
-      if (y > lastY + 6 && y > 240) hd.classList.add('hide');
-      else if (y < lastY - 6 || y < 240) hd.classList.remove('hide');
-    }
-    lastY = y;
     let cur = null;
     for (const sEl of secs) if (sEl.getBoundingClientRect().top < innerHeight * 0.4) cur = sEl.id;
     activeA = cur ? nav.querySelector(`a[href="#${cur}"]`) : null;
