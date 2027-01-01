@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kailash Corporation</title>
-<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ripple paper cups, plastic glasses, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero layers real photos of a wooden spoon, fork, knife and straw, a ripple paper cup and a plastic glass in front of and behind the gold KC logo and company name, with soft focus on the layers further away; scrolling racks focus between them, gathers them into a banded bundle and pulls it apart in an exploded view. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
+<meta name="claude:search" content="A light, warm company portfolio website for Kailash Corporation, a supplier of wooden cutlery, ripple paper cups, plastic glasses, ice cream sticks, toothpicks, bamboo skewers, straws and kitchen hygiene consumables. The full-screen hero opens a Kailash kraft box; real photos of a wooden fork, spoon, knife, straw, paper cup and plastic glass rise out one by one and orbit the gold KC logo and company name, passing in front of and behind it with soft focus on the far side, then land in a labelled exploded line-up. Below are product cards with photos, an about section and contact details. Also known as a company profile, brand site or product showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,43 +26,32 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 
 /* ---- story stage ---- */
 #story{position:relative}
-#pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 30% 20%,#fffaf2 0%,#f4ecdf 45%,#e6d8c3 100%)}
-#pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#c9b79c55 100%)}
-.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);text-align:center;z-index:2;width:100%;pointer-events:none}
-.word img{width:clamp(70px,11vmin,120px);height:auto;display:block;margin:0 auto 1.2vmin}
+#pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 30% 20%,#fffaf2 0%,#f4ecdf 45%,#e3d3bb 100%)}
+#pin::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,#b9a37f55 100%)}
+.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;pointer-events:none;will-change:transform}
+.word img{width:clamp(64px,10vmin,110px);height:auto;display:block;margin:0 auto 1vmin}
 .word h1{white-space:nowrap;font-size:clamp(40px,14.5vw,260px);font-weight:900;font-stretch:122%;letter-spacing:-.01em;color:#22180f;line-height:.88}
-.word p{margin:.6em 0 0;font-family:Archivo,sans-serif;font-weight:700;font-stretch:125%;font-size:clamp(14px,2.2vw,28px);letter-spacing:.35em;color:var(--gold);padding-left:.35em}
-.it{position:absolute;left:50%;top:50%;height:min(70vh,150vw);width:auto;will-change:transform}
+.word p{margin:.5em 0 0;font-family:Archivo,sans-serif;font-weight:700;font-stretch:125%;font-size:clamp(13px,2vw,24px);letter-spacing:.35em;color:var(--gold);padding-left:.35em}
+.it{position:absolute;left:50%;top:50%;will-change:transform}
 .it img{height:100%;width:auto;display:block}
 .it .b{position:absolute;inset:0;opacity:0}
-.it .s{filter:drop-shadow(18px 26px 18px #5a3d1a40)}
-.px{position:absolute;inset:0;pointer-events:none}
-.it.cupi{height:min(38vh,52vw)}
-.it.cupi .tag{bottom:100%}
-#i-knife,#i-fork{z-index:1}#i-spoon{z-index:3}#i-straw{z-index:4}
-.tag{position:absolute;left:50%;bottom:calc(100% - 50px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink);opacity:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.tag span{background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:5px 11px}
-.tag::after{content:"";width:1px;height:28px;background:var(--gold2)}
-.band{position:absolute;left:50%;top:50%;width:46vh;height:6.5vh;margin:-3.25vh 0 0 -23vh;z-index:5;border-radius:3px;background:repeating-linear-gradient(90deg,#c8a06e 0 6px,#c59b68 6px 12px);box-shadow:0 10px 20px #5a3d1a33,inset 0 3px 0 var(--gold2),inset 0 -3px 0 var(--gold2);display:flex;align-items:center;justify-content:center;gap:1.4vh;font:800 2.3vh Archivo,sans-serif;font-stretch:115%;letter-spacing:.2em;color:#2a1a0e;opacity:0;transform-origin:center}
-.band img{height:4.2vh;width:auto}
-.orb{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8e8 0%,#fff8e800 70%);pointer-events:none;z-index:6;opacity:.7}
-.cap{position:absolute;left:max(5vw,16px);bottom:clamp(28px,8vh,88px);max-width:420px;z-index:8;opacity:0}
-.cap h2{font-size:clamp(30px,4.6vw,48px);margin-bottom:10px}
+.it .s{filter:drop-shadow(14px 22px 16px #5a3d1a3d)}
+.tag{position:absolute;left:50%;top:96%;transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:4px 10px}
+.tag.up{top:auto;bottom:96%;transform-origin:50% 100%}
+.box{position:absolute;left:50%;top:50%;width:min(56vmin,84vw);z-index:6;will-change:transform,opacity}
+.box .back{position:absolute;left:4%;right:4%;bottom:100%;height:min(9vmin,13vw);background:linear-gradient(#8a6238,#a8794a);border-radius:6px 6px 0 0}
+.box .front{position:relative;height:min(30vmin,45vw);background:linear-gradient(175deg,#cfa574,#b98a57 60%,#a87a48);border-radius:4px;box-shadow:0 30px 40px -18px #5a3d1a66,inset 0 2px 0 #e7c493;display:flex;align-items:center;justify-content:center;gap:2vmin;font:800 min(4.6vmin,6.8vw) Archivo,sans-serif;font-stretch:118%;letter-spacing:.18em;color:#2a1a0e}
+.box .front img{height:min(10vmin,15vw);width:auto}
+.lid{position:absolute;left:50%;top:50%;width:min(60vmin,90vw);height:min(7vmin,10vw);z-index:7;background:linear-gradient(#d8b07e,#b98a57);border-radius:5px;box-shadow:0 12px 20px -8px #5a3d1a66,inset 0 2px 0 #eccd9e;will-change:transform,opacity}
+.cap{position:absolute;left:max(5vw,16px);bottom:clamp(28px,7vh,80px);max-width:400px;z-index:20;opacity:0}
+.cap.top{bottom:auto;top:84px}
+.cap h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:10px}
 .cap p{margin:0;color:var(--mute);font-size:17px;max-width:36ch}
 .cap.hero{opacity:1}
 .cap.hero p{color:var(--ink);font-size:clamp(17px,2vw,21px)}
 .cue{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--mute);font-size:14px}
 .cue b{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);display:block;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
-/* layout without the animation library */
-.static #i-spoon{transform:translate(-50%,-50%) translate(12vw,2vh) rotate(22deg)}
-.static #i-fork{transform:translate(-50%,-50%) translate(-22vw,-3vh) rotate(-16deg) scale(.82)}
-.static #i-knife{transform:translate(-50%,-50%) translate(30vw,-6vh) rotate(12deg) scale(.7)}
-.static #i-straw{transform:translate(-50%,-50%) translate(-30vw,28vh) rotate(58deg) scale(1.5)}
-.static #i-glass{transform:translate(-50%,-50%) translate(-38vw,12vh)}
-.static #i-cup{transform:translate(-50%,-50%) translate(36vw,24vh) scale(1.2)}
-.static #i-fork .b,.static #i-knife .b,.static #i-straw .b,.static #i-glass .b,.static #i-cup .b{opacity:1}
-.static .cap:not(.hero){display:none}
 
 /* ---- sections ---- */
 .band2{position:relative;background:var(--bg);padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -107,7 +96,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:#1d150e0d;outline:no
 footer{background:#22180f;color:#d8ccbb;padding:28px max(5vw,16px);font-size:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 footer span:first-child{display:flex;align-items:center;gap:10px}
 footer img{width:28px;height:28px}
-@media(max-width:560px){nav a{padding:10px 8px;font-size:14px}.logo span{display:none}.it{height:min(58vh,150vw)}}
+@media(max-width:560px){nav a{padding:10px 8px;font-size:14px}.logo span{display:none}}
 @media(prefers-reduced-motion:reduce){.cue b{animation:none}.card{transition:none}}
 </style>
 </head>
@@ -125,22 +114,15 @@ footer img{width:28px;height:28px}
       <h1>KAILASH</h1>
       <p>CORPORATION</p>
     </div>
-    <div class="px" data-d="5"><div class="it cupi" id="i-glass"><img class="s" src="img/cut-glass2.webp" alt="Clear plastic glass with a sipper lid"><img class="b" src="img/cut-glass2-soft.webp" alt=""><div class="tag"><span>Plastic glass</span></div></div></div>
-    <div class="px" data-d="8"><div class="it" id="i-knife"><img class="s" src="img/cut-knife.webp" alt=""><img class="b" src="img/cut-knife-soft.webp" alt=""><div class="tag"><span>Wooden knife</span></div></div></div>
-    <div class="px" data-d="14"><div class="it" id="i-fork"><img class="s" src="img/cut-fork.webp" alt=""><img class="b" src="img/cut-fork-soft.webp" alt=""><div class="tag"><span>Wooden fork</span></div></div></div>
-    <div class="px" data-d="24" style="z-index:3"><div class="it" id="i-spoon"><img class="s" src="img/cut-spoon.webp" alt="Wooden spoon"><img class="b" src="img/cut-spoon-soft.webp" alt=""><div class="tag"><span>Wooden spoon</span></div></div></div>
-    <div class="px" data-d="40" style="z-index:4"><div class="it" id="i-straw"><img class="s" src="img/cut-straw.webp" alt=""><img class="b" src="img/cut-straw-soft.webp" alt=""><div class="tag"><span>Straw</span></div></div></div>
-    <div class="px" data-d="48" style="z-index:4"><div class="it cupi" id="i-cup"><img class="s" src="img/cut-cup1.webp" alt="Kraft ripple paper cup"><img class="b" src="img/cut-cup1-soft.webp" alt=""><div class="tag"><span>Ripple paper cup</span></div></div></div>
-    <div class="band" id="band"><img src="img/logo.webp" alt="">KAILASH</div>
-    <div class="orb" style="width:26vmin;height:26vmin;left:68%;top:8%"></div>
-    <div class="orb" style="width:14vmin;height:14vmin;left:12%;top:62%"></div>
-    <div class="cap hero" id="c0">
-      <p>Wooden cutlery, straws and food-service disposables.</p>
-      <div class="cue"><b></b>Scroll to explore</div>
+    <div class="box" id="box"><div class="back"></div><div class="front"><img src="img/logo.webp" alt="">KAILASH</div></div>
+    <div class="lid" id="lid"></div>
+    <div class="cap hero" data-a="-1" data-b=".09">
+      <p>Wooden cutlery, cups, straws and food-service disposables.</p>
+      <div class="cue"><b></b>Scroll to open the box</div>
     </div>
-    <div class="cap" id="c1"><h2>Wooden cutlery</h2><p>Spoons, forks and knives with smooth, rounded edges, made for meals on the go.</p></div>
-    <div class="cap" id="c2"><h2>Ready for every order</h2><p>Cutlery and straws banded together, with paper and plastic cups to match.</p></div>
-    <div class="cap" id="c3"><h2>Every part, pulled apart</h2><p>Each piece in the bundle, laid out so you can see what goes in.</p></div>
+    <div class="cap" data-a=".15" data-b=".42"><h2>Out of the box</h2><p>Cutlery, straws, paper cups and plastic glasses, one by one.</p></div>
+    <div class="cap" data-a=".5" data-b=".7"><h2>Around the brand</h2><p>Everything Kailash supplies, circling one name.</p></div>
+    <div class="cap top" data-a=".82" data-b="2"><h2>Every product, laid out</h2><p>Each piece on its own, so you can see what goes into an order.</p></div>
   </div>
 </section>
 
@@ -247,11 +229,85 @@ footer img{width:28px;height:28px}
 <script>
 {
 const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const sm = t => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(pointer: fine)').matches;
+const pin = $('#pin'), word = $('#word'), box = $('#box'), lid = $('#lid');
+const caps = [...document.querySelectorAll('.cap')].map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+
+// the products, in the order they leave the box; heights in vh at full size
+const P = [
+  { k: 'fork', n: 'Wooden fork', h: 50 },
+  { k: 'spoon', n: 'Wooden spoon', h: 50 },
+  { k: 'cup1', n: 'Paper cup', h: 29 },
+  { k: 'knife', n: 'Wooden knife', h: 48 },
+  { k: 'straw', n: 'Straw', h: 52 },
+  { k: 'glass2', n: 'Plastic glass', h: 34 }
+];
+const lineup = [2, 0, 1, 3, 4, 5]; // left-to-right order in the final layout: cup, fork, spoon, knife, straw, glass
+const items = P.map(p => {
+  const el = document.createElement('div'); el.className = 'it'; el.style.height = p.h + 'vh';
+  el.innerHTML = `<img class="s" src="img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="img/cut-${p.k}-soft.webp" alt=""><div class="tag">${p.n}</div>`;
+  pin.appendChild(el);
+  return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), t: el.querySelector('.tag') };
+});
+function put(o, x, y, r, sc, blur, z, tag) {
+  o.el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  const b = clamp(blur); o.b.style.opacity = b.toFixed(3); o.s.style.opacity = (1 - b).toFixed(3);
+  o.el.style.zIndex = z;
+  o.t.style.opacity = tag.toFixed(3); o.t.style.transform = `translateX(-50%) scale(${(1 / sc).toFixed(3)})`;
+}
+function slot(j, W, H) {
+  return W / H > 0.9
+    ? { x: (-0.38 + j * 0.152) * W, y: 0.12 * H, s: 0.8, up: j % 2 === 1 }
+    : { x: (-0.3 + (j % 3) * 0.3) * W, y: (j < 3 ? -0.05 : 0.29) * H, s: 0.58, up: false };
+}
+
+function draw(p) {
+  const W = pin.clientWidth, H = pin.clientHeight;
+  // 1. the box: closed, lid opens, then the box sinks away once it is empty
+  const open = sm(clamp((p - 0.02) / 0.12)), away = sm(clamp((p - 0.42) / 0.18));
+  const boxY = lerp(0.25, 0.7, away) * H, boxS = lerp(1, 0.86, away);
+  box.style.transform = `translate(-50%,-50%) translate(0,${boxY.toFixed(1)}px) scale(${boxS.toFixed(3)})`;
+  box.style.opacity = (1 - away).toFixed(3);
+  const lidTop = boxY - box.offsetHeight * boxS / 2 - 4;
+  lid.style.transform = `translate(-50%,-50%) translate(${lerp(0, 0.2 * W, open).toFixed(1)}px,${lerp(lidTop, -0.45 * H, open).toFixed(1)}px) rotate(${lerp(0, 16, open).toFixed(2)}deg)`;
+  lid.style.opacity = (1 - sm(clamp((p - 0.1) / 0.08))).toFixed(3);
+
+  // 2. the name sits above the box, moves to the centre for the orbit, then rises for the line-up
+  const land = sm(clamp((p - 0.72) / 0.22));
+  const wy = lerp(lerp(-0.15, 0, sm(clamp((p - 0.3) / 0.25))), -0.33, land) * H, ws = lerp(lerp(0.78, 1, sm(clamp((p - 0.3) / 0.25))), 0.46, land);
+  word.style.transform = `translate(-50%,-50%) translate(0,${wy.toFixed(1)}px) scale(${ws.toFixed(3)})`;
+
+  // 3. products leave the box one by one and join the orbit around the name
+  const spin = p * Math.PI * 2.2;
+  items.forEach((o, i) => {
+    const t0 = 0.1 + i * 0.055;
+    const rise = sm(clamp((p - t0) / 0.07)), join = sm(clamp((p - t0 - 0.06) / 0.12));
+    const inside = { x: (i - 2.5) * 0.04 * W * boxS, y: boxY + 0.01 * H, s: 0.6 * boxS };
+    const above = { x: (i - 2.5) * 0.05 * W, y: boxY - 0.3 * H, s: 0.72 };
+    const th = i * Math.PI / 3 + Math.PI / 2 + Math.PI / 6 + spin, d = Math.sin(th);
+    const orb = { x: Math.cos(th) * 0.36 * W, y: wy + d * 0.06 * H + 0.02 * H, s: 0.55 + 0.3 * (d + 1) / 2, r: Math.cos(th) * 16, b: clamp((0.55 - d) / 1.1) };
+    let x = lerp(inside.x, above.x, rise), y = lerp(inside.y, above.y, rise), sc = lerp(inside.s, above.s, rise), r = (i - 2.5) * 5 * rise, bl = 0;
+    x = lerp(x, orb.x, join); y = lerp(y, orb.y, join); sc = lerp(sc, orb.s, join); r = lerp(r, orb.r, join); bl = lerp(0, orb.b, join);
+    let z = rise < 0.35 ? 5 : (join > 0.5 ? (d > 0 ? 3 : 1) : 9);
+    // 4. exploded view: everything lands in a labelled line-up
+    const S = slot(lineup.indexOf(i), W, H);
+    o.t.classList.toggle('up', S.up);
+    x = lerp(x, S.x, land); y = lerp(y, S.y, land); sc = lerp(sc, S.s, land); r = lerp(r, 0, land); bl = lerp(bl, 0, land);
+    if (land > 0.5) z = 3;
+    put(o, x, y, r, sc, bl, z, clamp((land - 0.75) / 0.25));
+  });
+  for (const c of caps) {
+    const o = clamp(Math.min((p - c.a) / 0.03, (c.b - p) / 0.03));
+    c.el.style.opacity = o.toFixed(3); c.el.style.transform = `translateY(${((1 - o) * 16).toFixed(1)}px)`;
+  }
+}
 
 if (!window.gsap || !window.ScrollTrigger) {
-  $('#pin').classList.add('static');
+  draw(1);
+  addEventListener('resize', () => draw(1));
 } else {
   gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
@@ -261,78 +317,13 @@ if (!window.gsap || !window.ScrollTrigger) {
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-
-  const it = n => $('#i-' + n), sharp = n => it(n).querySelector('.s'), soft = n => it(n).querySelector('.b'), tag = n => it(n).querySelector('.tag');
-  const names = ['knife', 'fork', 'spoon', 'straw'];
-  const center = { xPercent: -50, yPercent: -50, transformPerspective: 1100 };
-
-  // hero: spoon in focus in front of the type, fork and knife behind it, straw blurred in the foreground
-  gsap.set(it('spoon'), { ...center, x: '12vw', y: '2vh', rotation: 22 });
-  gsap.set(it('fork'), { ...center, x: '-22vw', y: '-3vh', rotation: -16, scale: 0.82 });
-  gsap.set(it('knife'), { ...center, x: '30vw', y: '-6vh', rotation: 12, scale: 0.7 });
-  gsap.set(it('straw'), { ...center, x: '-30vw', y: '28vh', rotation: 58, scale: 1.5 });
-  gsap.set(it('glass'), { ...center, x: '-38vw', y: '12vh', rotation: -4, scale: 1 });
-  gsap.set(it('cup'), { ...center, x: '36vw', y: '24vh', rotation: 6, scale: 1.2 });
-  ['fork', 'knife', 'straw', 'glass', 'cup'].forEach(n => { gsap.set(soft(n), { opacity: 1 }); gsap.set(sharp(n), { opacity: 0 }); });
-  gsap.set(['#c1', '#c2', '#c3'], { opacity: 0, y: 18 });
-
-  // load-in: the key light comes up on the scene
+  let prog = 0;
+  ScrollTrigger.create({ trigger: pin, start: 'top top', end: () => '+=' + innerHeight * 4, pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => { prog = s.progress; draw(prog); }, onRefresh: () => draw(prog) });
+  draw(0);
   if (!reduce) {
-    gsap.from('#word', { opacity: 0, y: 30, duration: 1.4, ease: 'power3.out' });
-    gsap.from([...names, 'glass', 'cup'].map(it), { opacity: 0, y: '+=6vh', duration: 1.6, ease: 'power3.out', stagger: 0.12, delay: 0.15 });
+    gsap.from([word, box, lid], { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
+    gsap.utils.toArray('.card, .pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
-
-  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: '#pin', start: 'top top', end: () => '+=' + innerHeight * 3.4, pin: true, scrub: reduce ? true : 0.7, anticipatePin: 1, invalidateOnRefresh: true } });
-
-  // 1. rack focus from the spoon to the fork
-  tl.to('#c0', { opacity: 0, y: -12, duration: 0.5 }, 0)
-    .to(it('spoon'), { x: '20vw', y: '10vh', rotation: 30, scale: 0.9, duration: 2 }, 0)
-    .to(soft('spoon'), { opacity: 1, duration: 1.2 }, 0.3).to(sharp('spoon'), { opacity: 0, duration: 1.2 }, 0.3)
-    .to(it('fork'), { x: '-10vw', y: '0vh', rotation: -10, scale: 1.02, duration: 2 }, 0)
-    .to(sharp('fork'), { opacity: 1, duration: 1.2 }, 0.3).to(soft('fork'), { opacity: 0, duration: 1.2 }, 0.3)
-    .set(it('fork').parentNode, { zIndex: 3 }, 1).set(it('spoon').parentNode, { zIndex: 1 }, 1)
-    .to(it('straw'), { y: '20vh', x: '-34vw', rotation: 64, duration: 2 }, 0)
-    .to(it('glass'), { x: '-42vw', y: '6vh', rotation: -8, duration: 2 }, 0)
-    .to(it('cup'), { x: '40vw', y: '30vh', rotation: 10, duration: 2 }, 0)
-    .to('#word', { scale: 1.06, duration: 2 }, 0)
-    .to('#c1', { opacity: 1, y: 0, duration: 0.6 }, 0.6)
-    .to('#c1', { opacity: 0, y: -12, duration: 0.5 }, 2.2);
-
-  // 2. everything comes into focus and gathers into one banded bundle
-  const tight = { knife: '-4.6vh', fork: '-13.8vh', spoon: '5.6vh', straw: '14.4vh' };
-  tl.to(names.map(it), { rotation: 0, rotationY: 0, y: '0vh', scale: 0.86, duration: 2, x: i => tight[names[i]] }, 2.4)
-    .to(names.map(soft), { opacity: 0, duration: 1.2 }, 2.6).to(names.map(sharp), { opacity: 1, duration: 1.2 }, 2.6)
-    .set([it('spoon').parentNode, it('fork').parentNode], { zIndex: 3 }, 3)
-    .to('#word', { opacity: 0.14, scale: 1.18, duration: 2 }, 2.4)
-    .to([it('glass'), it('cup')], { y: '4vh', rotation: 0, scale: 0.95, duration: 2, x: i => i ? '34vw' : '-34vw' }, 2.4)
-    .to([soft('glass'), soft('cup')], { opacity: 0, duration: 1.2 }, 2.8).to([sharp('glass'), sharp('cup')], { opacity: 1, duration: 1.2 }, 2.8)
-    .set([it('glass').parentNode, it('cup').parentNode], { zIndex: 3 }, 3)
-    .fromTo('#band', { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.9 }, 3.7)
-    .to('#c2', { opacity: 1, y: 0, duration: 0.6 }, 3.4)
-    .to('#c2', { opacity: 0, y: -12, duration: 0.5 }, 5);
-
-  // 3. exploded view: the band lifts and the pieces fan out with labels
-  const spread = { fork: ['-33vw', -3, 18], knife: ['-11vw', 3, 8], spoon: ['11vw', -3, -8], straw: ['33vw', 3, -18] };
-  tl.to('#band', { y: '-36vh', rotation: -3, scale: 0.9, duration: 2 }, 5.2)
-    .to(names.map(it), { duration: 2.2, x: i => spread[names[i]][0], y: i => spread[names[i]][1] + 'vh', rotationY: i => spread[names[i]][2], scale: 0.8, ease: 'power3.inOut' }, 5.2)
-    .to([it('glass'), it('cup')], { y: '-30vh', scale: 0.7, duration: 2.2, x: i => i ? '40vw' : '-40vw', ease: 'power3.inOut' }, 5.2)
-    .to([...names, 'glass', 'cup'].map(tag), { opacity: 1, duration: 0.8, stagger: 0.1 }, 6.6)
-    .to('#c3', { opacity: 1, y: 0, duration: 0.6 }, 6.2)
-    .to({}, { duration: 1 });
-
-  // subtle pointer parallax, deeper layers move more
-  if (fine && !reduce) {
-    const layers = [...document.querySelectorAll('.px')].map(el => ({ x: gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3' }), d: +el.dataset.d }));
-    const wx = gsap.quickTo('#word', 'x', { duration: 1, ease: 'power3' });
-    $('#pin').addEventListener('pointermove', e => {
-      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-      layers.forEach(l => { l.x(nx * l.d); l.y(ny * l.d); });
-      wx(nx * -6);
-    });
-  }
-
-  if (!reduce) gsap.utils.toArray('.card, .pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'), t = id === '#top' ? null : document.querySelector(id);
     if (id !== '#top' && !t) return;
