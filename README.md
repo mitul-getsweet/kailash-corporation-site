@@ -1,12 +1,16 @@
 # Kailash Corporation website
 
-A one-page 3D portfolio site for Kailash Corporation: a scroll story (hero spoon with the logo and name in the scene, straws, an exploded view of a cutlery and straw bundle) followed by the product catalogue, about and contact sections.
+A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story layers real photos of a wooden spoon, fork, knife and straw in front of and behind the gold logo and company name, racks focus between them, gathers them into a banded bundle, and pulls it apart in an exploded view. After that come the product catalogue, about and contact sections.
 
-Everything is in `index.html`. The 3D models and product pictures are drawn in the browser with Three.js, and the logo is built into the page, so there are no other files to load. The `assets` folder keeps the logo files for reference.
+## Files
+
+- `index.html`: the whole page (HTML, CSS and JavaScript)
+- `img/`: product cutouts (sharp and soft-focus versions), product photos and the logo
+- `assets/`: the original logo files
 
 ## Run it on your computer
 
-The page loads Three.js, GSAP and Lenis from public CDNs, so you need an internet connection.
+The page loads GSAP and Lenis from public CDNs, so you need an internet connection.
 
 **Quickest:** double-click `index.html` to open it in Chrome or Edge.
 
@@ -18,6 +22,22 @@ npx serve .
 
 and open the address it prints (usually http://localhost:3000).
 
+To get the latest version after an update, run `git pull` in this folder.
+
+## Photos
+
+The product photos are free stock photos from [Pexels](https://www.pexels.com/license/), used until Kailash's own product photos are ready:
+
+- Fork, knife, spoon and straw cutouts: https://www.pexels.com/photo/wooden-cutlery-and-tube-with-brush-on-marble-table-4397817/
+- Ice cream stick: https://www.pexels.com/photo/chocolate-ice-cream-bar-with-chocolate-shavings-38321419/
+- Toothpicks: https://www.pexels.com/photo/close-up-shot-of-toothpicks-12246685/
+- Bamboo skewers: https://www.pexels.com/photo/a-delicious-assorted-grilled-food-on-stick-9200388/
+- Straws: https://www.pexels.com/photo/close-up-photo-of-a-box-of-drinking-straws-9475306/
+- Bouffant caps: https://www.pexels.com/photo/chefs-cooking-in-a-kitchen-while-wearing-face-masks-7488820/
+- Gloves: https://www.pexels.com/photo/a-pair-of-blue-latex-gloves-7856715/
+
+Still without a photo: wooden spork, ice cream spoon, wooden stirrer, magic tablet tissue and gold foil sweet tray.
+
 ## What's still a placeholder
 
 - Address, phone, email and hours in the Contact section
@@ -26,6 +46,5 @@ and open the address it prints (usually http://localhost:3000).
 
 ## Built with
 
-- [Three.js r128](https://threejs.org) with BokehPass for depth of field
-- [GSAP 3.12.5 + ScrollTrigger](https://gsap.com) for scroll animation
+- [GSAP 3.12.5 + ScrollTrigger](https://gsap.com) for the scroll animation
 - [Lenis 1.1.13](https://github.com/darkroomengineering/lenis) for smooth scrolling
