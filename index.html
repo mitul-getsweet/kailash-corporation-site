@@ -259,6 +259,15 @@ nav a.cta:hover,nav a.cta:focus-visible{background:linear-gradient(135deg,#e2bd6
 .pm-info.swap>*{animation:infoIn .45s cubic-bezier(.2,.8,.2,1) backwards}
 .pm-info.swap>*:nth-child(2){animation-delay:.04s}.pm-info.swap>*:nth-child(3){animation-delay:.08s}.pm-info.swap>*:nth-child(4){animation-delay:.12s}
 @keyframes infoIn{from{opacity:0;transform:translateY(10px)}}
+.pm-3d{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:2;opacity:0;transition:opacity .5s;touch-action:none;cursor:grab}
+.pm-3d:active{cursor:grabbing}
+.pm.is3d .pm-3d{opacity:1}
+.pm.is3d .pm-spin,.pm.is3d .pm-floor{opacity:0;transition:opacity .4s}
+.pm:not(.is3d) .pm-3d{pointer-events:none}
+.pm .pm-hint{z-index:3;pointer-events:none;transition:opacity .4s}
+.pm-badge3d{position:absolute;top:14px;left:14px;z-index:3;font-size:12px;font-weight:700;letter-spacing:.08em;color:#8a6420;background:rgba(255,253,248,.85);border:1px solid rgba(201,160,70,.5);border-radius:999px;padding:5px 10px;opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s;pointer-events:none}
+.pm.is3d .pm-badge3d{opacity:1;transform:none}
+.pm.loading3d .pm-spin>img{filter:drop-shadow(10px 20px 16px rgba(90,61,26,.3)) brightness(1.03)}
 html.pm-lock{overflow:hidden}
 @media(max-width:720px){.pm{padding:0;place-items:end center}.pm-card{grid-template-columns:minmax(0,1fr);border-radius:24px 24px 0 0;max-height:92svh}.pm-stage{min-height:0;height:min(44svh,320px)}.pm-spin{width:74%}.pm.open .pm-card{transform:none}.pm-card{transform:translateY(60px)}}
 @media(prefers-reduced-motion:reduce){.pm-card,.pm-bg,.pm-spin{transition:none}.pm-spin>img,.swipe-hint,.pm-soon .ring{animation:none}.pm-info.swap>*{animation:none}}
@@ -381,6 +390,7 @@ footer img{width:28px;height:28px}
       <div class="pm-spin" id="pmSpin"><img id="pmImg" alt="" draggable="false"><div class="pm-soon" id="pmSoon"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div></div>
       <div class="pm-floor"></div>
       <p class="pm-hint" id="pmHint">Drag to turn it · double-tap to zoom</p>
+      <span class="pm-badge3d" aria-hidden="true">360° 3D</span>
     </div>
     <div class="pm-info">
       <span class="pm-cat" id="pmC"></span>
@@ -695,6 +705,168 @@ if (!window.gsap || !window.ScrollTrigger) {
 }
 </script>
 <script>
+// Real 3D product models for the pop-up, so a product can be turned all the way round.
+// Three.js loads only when a pop-up with a model opens. Products without a model keep the photo with its drag-tilt.
+window.KC3D = (() => {
+  const MODELS = new Set(['straws', 'cups', 'glasses', 'spoon', 'fork', 'knife', 'icestick', 'toothpick', 'skewer']);
+  const pm = document.getElementById('pm'), stage = document.getElementById('pmStage'), hint = document.getElementById('pmHint');
+  let libP = null, R = null, want = null, running = false, glOK = null;
+  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const lib = () => libP || (libP = (window.THREE ? Promise.resolve() : load('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))
+    .then(() => window.THREE.OrbitControls ? null : load('https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js')));
+  const webgl = () => { if (glOK === null) { try { const c = document.createElement('canvas'); glOK = !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { glOK = false; } } return glOK; };
+
+  function init() {
+    const T = THREE; R = { cache: {} };
+    const r = R.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = T.sRGBEncoding;
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    r.domElement.className = 'pm-3d'; stage.appendChild(r.domElement);
+    const sc = R.scene = new T.Scene();
+    const cam = R.camera = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 1.4, 8);
+    sc.add(new T.HemisphereLight(0xfff6e8, 0xcdb48c, 0.85));
+    const key = new T.DirectionalLight(0xffffff, 1.15); key.position.set(-3, 6, 4); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 }); key.shadow.bias = -0.0006; key.shadow.radius = 4;
+    sc.add(key);
+    const fill = new T.DirectionalLight(0xffe4bd, 0.45); fill.position.set(4, 2, -3); sc.add(fill);
+    const rim = new T.DirectionalLight(0xffffff, 0.4); rim.position.set(0, 3, -6); sc.add(rim);
+    const ground = R.ground = new T.Mesh(new T.PlaneGeometry(14, 14), new T.ShadowMaterial({ opacity: 0.16 }));
+    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+    const ctl = R.controls = new T.OrbitControls(cam, r.domElement);
+    Object.assign(ctl, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 3.6, maxDistance: 12, autoRotate: true, autoRotateSpeed: 1.6, rotateSpeed: 0.9, zoomSpeed: 0.8 });
+    ctl.addEventListener('start', () => { ctl.autoRotate = false; hint.style.opacity = 0; });
+    const tl = new T.TextureLoader();
+    const tex = (src, rx, ry) => { const t = tl.load(src); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t; };
+    R.mat = {
+      wood: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1 / 0.5, 1 / 2.8), roughness: 0.62 }),
+      woodStick: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1, 1.2), roughness: 0.62 }),
+      ripple: new T.MeshStandardMaterial({ map: tex('img/tex-ripple.webp', 3, 1), roughness: 0.88 }),
+      cream: new T.MeshStandardMaterial({ color: 0xeadfc6, roughness: 0.8 }),
+      paperIn: new T.MeshStandardMaterial({ color: 0xd8c29c, roughness: 0.9, side: T.BackSide }),
+      lid: new T.MeshStandardMaterial({ color: 0x070707, roughness: 0.32, metalness: 0.1 }),
+      clear: new T.MeshStandardMaterial({ color: 0xeef4f8, transparent: true, opacity: 0.13, roughness: 0.05, metalness: 0.15, side: T.DoubleSide, depthWrite: false }),
+      clearEdge: new T.MeshStandardMaterial({ color: 0xe8eef2, transparent: true, opacity: 0.55, roughness: 0.1 })
+    };
+    R.mat.paperWhite = new T.MeshStandardMaterial({ map: paper('#fbfaf6', 'rgba(0,0,0,0.05)'), roughness: 0.75 });
+    R.mat.paperKraft = new T.MeshStandardMaterial({ map: paper('#b98a52', 'rgba(70,40,10,0.18)'), roughness: 0.8 });
+    addEventListener('resize', size);
+  }
+  // paper straw texture: base colour with faint spiral seams
+  function paper(base, seam) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 256, 1024);
+    for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * 0.04})`; g.fillRect(Math.random() * 256, Math.random() * 1024, 2, 2); }
+    g.strokeStyle = seam; g.lineWidth = 3;
+    for (let y = -512; y < 1536; y += 128) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y + 256); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 3); return t;
+  }
+  const V2 = (x, y) => new THREE.Vector2(x, y);
+  const lathe = (pts, mat, seg = 96) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => V2(p[0], p[1])), seg), mat); m.castShadow = true; m.receiveShadow = true; return m; };
+  const extrude = (pts, depth = 0.07) => { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => V2(p[0], p[1]))), { depth, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 3, curveSegments: 12 }); g.translate(0, 0, -depth / 2); return g; };
+  const mesh = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = true; x.receiveShadow = true; return x; };
+  // outline from a half-width profile w(y): up the right side, back down the left
+  const profile = (y0, y1, w, n = 220) => { const R_ = [], L = []; for (let i = 0; i <= n; i++) { const y = y0 + (y1 - y0) * i / n, x = Math.max(0.001, w(y)); R_.push([x, y]); L.unshift([-x, y]); } return R_.concat(L); };
+  const handleW = y => { let w = 0.075 + 0.03 * (y + 1.35) / 1.8; if (y < -1.27) w *= Math.sqrt(Math.max(0, 1 - ((-1.27 - y) / 0.08) ** 2)); return w; };
+
+  function build(id) {
+    const T = THREE, M = R.mat, g = new T.Group();
+    if (id === 'spoon') {
+      const c = 0.82, ry = 0.53, rx = 0.34;
+      const geo = extrude(profile(-1.35, c + ry, y => Math.max(y <= 0.5 ? handleW(y) : 0, Math.abs(y - c) <= ry ? rx * Math.sqrt(1 - ((y - c) / ry) ** 2) : 0)));
+      const pos = geo.attributes.position;   // dish the bowl a little
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), d = (x / rx) ** 2 + ((y - c) / ry) ** 2; if (d < 1) pos.setZ(i, pos.getZ(i) - 0.11 * (1 - d)); }
+      geo.computeVertexNormals(); g.add(mesh(geo, M.wood));
+    } else if (id === 'fork') {
+      const pts = [];
+      for (let i = 0; i <= 120; i++) { const y = -1.35 + 1.6 * i / 120; pts.push([handleW(y), y]); }
+      pts.push([0.23, 0.6]);
+      const tw = 0.075, gap = (0.46 - 4 * tw) / 3;
+      for (let t = 0; t < 4; t++) { const xr = 0.23 - t * (tw + gap), xl = xr - tw;
+        pts.push([xr, 1.28], [(xr + xl) / 2, 1.35], [xl, 1.28]); if (t < 3) pts.push([xl, 0.78], [xl - gap, 0.78]); }
+      pts.push([-0.23, 0.6]);
+      for (let i = 120; i >= 0; i--) { const y = -1.35 + 1.6 * i / 120; pts.push([-handleW(y), y]); }
+      g.add(mesh(extrude(pts), M.wood));
+    } else if (id === 'knife') {
+      const pts = [];
+      for (let i = 0; i <= 120; i++) { const y = -1.35 + 1.55 * i / 120; pts.push([handleW(y), y]); }
+      for (let y = 0.22; y <= 1.05; y += 0.02) { const k = Math.round((y - 0.22) / 0.02); pts.push([0.135 + (k % 2 ? 0.012 : 0) + 0.02 * Math.min(1, (y - 0.22) / 0.3), y]); }
+      for (let i = 1; i <= 16; i++) { const a = i / 16 * Math.PI / 2; pts.push([0.155 * Math.cos(a), 1.05 + 0.3 * Math.sin(a)]); }
+      pts.push([-0.1, 1.3], [-0.1, 0.2]);
+      for (let i = 120; i >= 0; i--) { const y = -1.35 + 1.55 * i / 120; pts.push([-handleW(y), y]); }
+      g.add(mesh(extrude(pts, 0.05), M.wood));
+    } else if (id === 'icestick') {
+      const one = () => { const s = new T.Shape(), w = 0.17, h = 1.1; s.moveTo(-w, -h); s.lineTo(-w, h); s.absarc(0, h, w, Math.PI, 0, true); s.lineTo(w, -h); s.absarc(0, -h, w, 0, Math.PI, true);
+        const geo = new T.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 20 }); geo.translate(0, 1.1 + 0.17, -0.025); return mesh(geo, M.wood); };
+      [-14, 0, 14].forEach((d, i) => { const p = new T.Group(); const s = one(); s.position.z = (i - 1) * 0.08; p.add(s); p.rotation.z = T.MathUtils.degToRad(d); p.position.y = -1.3; g.add(p); });
+    } else if (id === 'toothpick' || id === 'skewer') {
+      const sk = id === 'skewer', n = sk ? 5 : 9, rad = sk ? 0.03 : 0.018, len = sk ? 3.2 : 2.4;
+      const stick = () => { const s = new T.Group();
+        s.add(mesh(new T.CylinderGeometry(rad, rad, len, 16), M.woodStick));
+        const tip = mesh(new T.ConeGeometry(rad, sk ? 0.28 : 0.14, 16), M.woodStick); tip.position.y = len / 2 + (sk ? 0.14 : 0.07); s.add(tip);
+        if (!sk) { const t2 = tip.clone(); t2.rotation.z = Math.PI; t2.position.y = -tip.position.y; s.add(t2); } return s; };
+      for (let i = 0; i < n; i++) { const s = stick();
+        if (sk) { s.position.set((i - 2) * 0.09, 0, (i % 2) * 0.07); s.rotation.z = -0.5; }
+        else { s.rotation.z = (i - 4) * 0.09 + (Math.sin(i * 7) * 0.05); s.rotation.x = Math.cos(i * 3) * 0.25; s.position.z = (i - 4) * 0.03; }
+        g.add(s); }
+    } else if (id === 'straws') {
+      const tube = (mat, x, rz) => { const s = new T.Group(), L = 3.4, r = 0.11;
+        s.add(mesh(new T.CylinderGeometry(r, r, L, 48, 1, true), mat));
+        s.add(mesh(new T.CylinderGeometry(r * 0.93, r * 0.93, L, 48, 1, true), new T.MeshStandardMaterial({ color: mat === M.paperKraft ? 0x8a6238 : 0xdedad2, roughness: 0.9, side: T.BackSide })));
+        [1, -1].forEach(e => { const ring = mesh(new T.RingGeometry(r * 0.93, r, 48), mat); ring.rotation.x = -e * Math.PI / 2; ring.position.y = e * L / 2; s.add(ring); });
+        s.position.x = x; s.rotation.z = rz; return s; };
+      g.add(tube(M.paperWhite, -0.22, 0.09), tube(M.paperKraft, 0.22, -0.09), tube(M.paperWhite, 0, 0.0)); g.children[2].position.z = -0.28;
+    } else if (id === 'cups') {
+      const rb = 0.78, rt = 1.0, H = 2.4, r = y => rb + (rt - rb) * y / H;
+      g.add(lathe([[r(0.28) + 0.003, 0.28], [rt, H]], M.ripple));
+      g.add(lathe([[rb, 0], [r(0.28) + 0.003, 0.28]], M.cream));
+      g.add(lathe([[rb - 0.04, 0.2], [rt - 0.03, H]], M.paperIn));
+      const rimM = mesh(new T.TorusGeometry(rt, 0.036, 14, 120), M.cream); rimM.rotation.x = Math.PI / 2; rimM.position.y = H; g.add(rimM);
+      const fl = mesh(new T.CircleGeometry(rb - 0.04, 64), new T.MeshStandardMaterial({ color: 0xc9ad84, roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.2; g.add(fl);
+      const bt = mesh(new T.CircleGeometry(rb, 64), M.cream); bt.rotation.x = Math.PI / 2; g.add(bt);
+    } else if (id === 'glasses') {
+      const rb = 0.7, rt = 0.95, H = 2.45;
+      const body = lathe([[rb, 0.02], [rt, H]], M.clear); body.castShadow = false; g.add(body);
+      const base = mesh(new T.CylinderGeometry(rb, rb - 0.01, 0.1, 64), M.clearEdge); base.position.y = 0.05; g.add(base);
+      const bring = mesh(new T.TorusGeometry(rb, 0.012, 8, 96), M.clearEdge); bring.castShadow = false; bring.rotation.x = Math.PI / 2; bring.position.y = 0.1; g.add(bring);
+      const trim = mesh(new T.TorusGeometry(rt - 0.005, 0.014, 8, 120), M.clearEdge); trim.castShadow = false; trim.rotation.x = Math.PI / 2; trim.position.y = H - 0.02; g.add(trim);
+      [[-0.55, 0.5], [0.62, 0.35]].forEach(([a, o]) => { const st = mesh(new T.PlaneGeometry(0.09, H - 0.35), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: o * 0.5, depthWrite: false, side: T.DoubleSide })); st.position.set(Math.sin(a) * 0.86, H / 2 + 0.05, Math.cos(a) * 0.86); st.rotation.y = a; st.rotation.z = 0.05 * Math.sign(a); st.castShadow = false; g.add(st); });
+      const lidPts = [[0.001, 2.74], [0.3, 2.74], [0.58, 2.72], [0.82, 2.68], [0.97, 2.62], [1.03, 2.57], [1.04, 2.45], [0.97, 2.42]];
+      const lidM = lathe(lidPts.slice().reverse(), M.lid); lidM.castShadow = false; g.add(lidM);
+      const sp = mesh(new T.CylinderGeometry(0.17, 0.2, 0.2, 40), M.lid); sp.position.set(0.34, 2.82, 0); sp.castShadow = false; g.add(sp);
+      const hole = mesh(new T.CircleGeometry(0.075, 32), new T.MeshStandardMaterial({ color: 0x000000, roughness: 0.7 })); hole.rotation.x = -Math.PI / 2; hole.position.set(0.34, 2.921, 0); g.add(hole);
+    }
+    // centre it and stand it on the floor
+    const box = new T.Box3().setFromObject(g), sz = box.getSize(new T.Vector3()), ct = box.getCenter(new T.Vector3());
+    const s = 2.7 / Math.max(sz.y, sz.x * 0.9, sz.z * 0.9);
+    g.scale.setScalar(s); g.position.set(-ct.x * s, -ct.y * s, -ct.z * s);
+    const holder = new T.Group(); holder.add(g); holder.userData.floor = -sz.y * s / 2 - 0.02; return holder;
+  }
+  function size() { if (!R) return; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
+  function setModel(id) {
+    if (R.current) R.scene.remove(R.current);
+    const m = R.cache[id] || (R.cache[id] = build(id)); R.current = m; R.scene.add(m);
+    R.ground.position.y = m.userData.floor;
+    R.camera.position.set(0, 1.4, 8); R.controls.target.set(0, 0, 0); R.controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; R.controls.update();
+    hint.style.opacity = '';
+  }
+  function tick() { if (!running) return; R.controls.update(); R.renderer.render(R.scene, R.camera); requestAnimationFrame(tick); }
+  function show(id) {
+    want = id;
+    if (!MODELS.has(id) || !webgl()) { pm.classList.remove('is3d'); return; }
+    pm.classList.add('loading3d');
+    lib().then(() => {
+      if (want !== id || pm.hidden) return;
+      if (!R) init();
+      size(); setModel(id); pm.classList.add('is3d'); pm.classList.remove('loading3d');
+      if (!running) { running = true; tick(); }
+    }).catch(() => { pm.classList.remove('is3d', 'loading3d'); });
+  }
+  function close() { running = false; want = null; }
+  return { show, close, has: id => MODELS.has(id) && webgl() };
+})();
+</script>
+<script>
 // Products: range filters with animated re-sorting, a swipe bar on phones, and a detail pop-up you can turn by dragging
 (() => {
   const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -757,12 +929,13 @@ if (!window.gsap || !window.ScrollTrigger) {
     $i('pmP').innerHTML = (p.pts || []).map(t => `<li>${t}</li>`).join('');
     const keys = visibleKeys(); $i('pmN').textContent = `${keys.indexOf(k) + 1} / ${keys.length}`;
     rx = 0; ry = dir ? dir * -40 : 0; zoom = 1; stage.classList.remove('zoom'); setSpin();
+    if (window.KC3D) { pm.classList.toggle('is3d', KC3D.has(p.img) && pm.classList.contains('is3d')); $i('pmHint').textContent = KC3D.has(p.img) ? 'Drag to turn it all the way round · pinch or scroll to zoom' : 'Drag to tilt it · double-tap to zoom'; $i('pmHint').style.opacity = ''; }
     if (dir) requestAnimationFrame(() => requestAnimationFrame(() => { ry = 0; setSpin(); }));
     info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+    if (window.KC3D && !pm.hidden) KC3D.show(p.img);
   }
   function open(card) {
-    lastFocus = card; fill(+card.dataset.k, 0);
-    pm.hidden = false; document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
+    lastFocus = card; pm.hidden = false; fill(+card.dataset.k, 0); document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
     requestAnimationFrame(() => pm.classList.add('open'));
     // the product picture flies from the card into the pop-up
     const from = card.querySelector('.pic');
@@ -771,7 +944,7 @@ if (!window.gsap || !window.ScrollTrigger) {
     setTimeout(() => pm.querySelector('.pm-x').focus(), 60);
   }
   function close() {
-    pm.classList.remove('open'); document.documentElement.classList.remove('pm-lock'); if (window.__lenis) window.__lenis.start();
+    pm.classList.remove('open'); if (window.KC3D) KC3D.close(); document.documentElement.classList.remove('pm-lock'); if (window.__lenis) window.__lenis.start();
     setTimeout(() => { pm.hidden = true; }, reduceM ? 0 : 380);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
@@ -790,7 +963,7 @@ if (!window.gsap || !window.ScrollTrigger) {
   });
   // drag to turn the product in 3D; it springs back when let go; double-tap zooms
   let drag = null, lastTap = 0;
-  stage.addEventListener('pointerdown', e => { if (pm.classList.contains('nopic')) return; drag = { x: e.clientX, y: e.clientY, rx, ry, moved: false }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
+  stage.addEventListener('pointerdown', e => { if (pm.classList.contains('nopic') || pm.classList.contains('is3d')) return; drag = { x: e.clientX, y: e.clientY, rx, ry, moved: false }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
   stage.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
     ry = Math.max(-65, Math.min(65, drag.ry + dx * 0.45)); rx = Math.max(-35, Math.min(35, drag.rx - dy * 0.35)); setSpin(); });
   const endDrag = () => { if (!drag) return; const moved = drag.moved; drag = null; stage.classList.remove('dragging');
