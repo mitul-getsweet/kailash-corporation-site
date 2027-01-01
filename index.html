@@ -352,7 +352,7 @@ function draw(p) {
   shadow.style.transform = `translate(-50%,-50%) translate(0px,${(boxY + boxH * 0.62 * boxS).toFixed(1)}px) scale(${boxS.toFixed(3)})`;
 
   // 2. the name sits above the box, moves to the centre for the orbit, then rises for the line-up
-  const land = sm(clamp((p - 0.72) / 0.22));
+  const land = sm(clamp((p - 0.74) / 0.2));
   const mid = sm(clamp((p - 0.38) / 0.24));
   const wy = lerp(lerp(-0.25, 0, mid), -0.33, land) * H, ws = lerp(lerp(0.7, 1, mid), 0.4, land);
   word.style.transform = `translate(-50%,-50%) translate(0,${wy.toFixed(1)}px) scale(${ws.toFixed(3)})`;
@@ -366,26 +366,36 @@ function draw(p) {
   // 3. products rise out of the open carton one by one, then join the orbit around the name.
   //    While any part is still inside, the item sits between the carton's back and front layers,
   //    so the front wall hides it; it only moves above the carton once it has fully cleared the rim.
-  const spin = p * Math.PI * 2.2, kS = Math.min(1, (W / H) / 1.1 + 0.2);
+  // once every product is out (p about 0.47), they move together into one ring around the name
+  // and the ring turns like a carousel: items cross the front from left to right.
+  const kS = Math.min(1, (W / H) / 1.1 + 0.2);
+  const join = sm(clamp((p - 0.47) / 0.1));
+  const spin = -Math.max(0, p - 0.47) * Math.PI * 2 * 2.2;
+  const fanW = Math.min(0.34 * W, boxW * 1.15);
   items.forEach((o, i) => {
     const t0 = 0.14 + i * 0.05;
-    const rise = clamp((p - t0) / 0.08), join = sm(clamp((p - t0 - 0.085) / 0.12));
+    const rise = clamp((p - t0) / 0.08);
     const ease = 1 - Math.pow(1 - rise, 3);
     const hpx = o.h / 100 * H;
     const slotX = ((i - 2.5) / 2.5) * boxW * 0.26;
-    const sIn = Math.min(0.44, (boxH * 0.78) / hpx, (boxW * 0.16) / (hpx * o.ar)) ;
-    const sUp = Math.max(sIn, Math.min(0.7 * kS, 0.42 * H * kS / hpx));
+    const sIn = Math.min(0.44, (boxH * 0.78) / hpx, (boxW * 0.16) / (hpx * o.ar));
+    const sUp = Math.max(sIn, Math.min(0.62 * kS, 0.36 * H * kS / hpx));
     const yIn = floorY - hpx * sIn / 2;
-    const yUp = rimY - hpx * sUp / 2 - 0.025 * H;
-    let sc = lerp(sIn, sUp, ease), x = slotX * lerp(1, 1.5, ease), y = lerp(yIn, yUp, ease);
+    const yUp = rimY - hpx * sUp / 2 - 0.03 * H;
+    // rise straight up out of the box, then drift out into a waiting fan above it
+    const drift = sm(clamp((p - t0 - 0.06) / 0.07));
+    const fanX = ((i - 2.5) / 2.5) * fanW, fanY = yUp - 0.02 * H + Math.abs(i - 2.5) * 0.012 * H;
+    let sc = lerp(sIn, sUp, ease), x = lerp(slotX, slotX * 1.4, ease), y = lerp(yIn, yUp, ease);
     const bottom = y + hpx * sc / 2;
-    let r = (i - 2.5) * 3.2 * ease, bl = 0;
-    const th = i * Math.PI / 3 + Math.PI / 2 + Math.PI / 6 + spin, d = Math.sin(th);
-    const orb = { x: Math.cos(th) * 0.36 * W, y: wy + d * 0.06 * H + 0.02 * H, s: (0.55 + 0.3 * (d + 1) / 2) * kS, r: Math.cos(th) * 16, b: clamp((0.55 - d) / 1.1) };
-    x = lerp(x, orb.x, join); y = lerp(y, orb.y, join); sc = lerp(sc, orb.s, join); r = lerp(r, orb.r, join); bl = lerp(0, orb.b, join);
-    const clear = bottom < rimY - 2 || join > 0;
+    x = lerp(x, fanX, drift); y = lerp(y, fanY, drift);
+    let r = lerp((i - 2.5) * 3.2 * ease, (i - 2.5) * 5, drift), bl = 0;
+    // the ring
+    const th = Math.PI / 2 - (i - 2.5) * (Math.PI / 3) + spin, d = Math.sin(th);
+    const ring = { x: Math.cos(th) * 0.37 * W, y: wy + d * 0.075 * H + 0.03 * H, s: (0.48 + 0.4 * (d + 1) / 2) * kS, r: Math.cos(th) * 14, b: clamp((0.45 - d) / 1.05) };
+    x = lerp(x, ring.x, join); y = lerp(y, ring.y, join); sc = lerp(sc, ring.s, join); r = lerp(r, ring.r, join); bl = lerp(bl, ring.b, join);
+    const clear = bottom < rimY - 2 || drift > 0;
     let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 9 : 1) : 9);
-    const dark = (1 - ease) * 0.55 * (1 - join);
+    const dark = (1 - ease) * 0.55;
     const S = slot(lineup.indexOf(i), W, H);
     o.t.classList.toggle('up', S.up);
     x = lerp(x, S.x, land); y = lerp(y, S.y, land); sc = lerp(sc, S.s, land); r = lerp(r, 0, land); bl = lerp(bl, 0, land);
