@@ -77,8 +77,19 @@ nav a.cta:hover,nav a.cta:focus-visible{background:linear-gradient(135deg,#e2bd6
 .it .b{position:absolute;inset:0;opacity:0}
 .it .s{filter:drop-shadow(14px 22px 16px #5a3d1a3d)}
 .it .dk{position:absolute;inset:0;background:#24160a;opacity:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
-.tag{position:absolute;left:50%;top:96%;transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:4px 10px}
-.tag.up{top:auto;bottom:96%;transform-origin:50% 100%}
+/* product labels float beside, above or below their product, each bobbing at its own pace */
+.tag{position:absolute;left:50%;top:96%;transform-origin:50% 0;white-space:nowrap;font-size:13px;font-weight:600;opacity:0;padding-top:14px;pointer-events:none}
+.tag.up{top:auto;bottom:96%;transform-origin:50% 100%;padding:0 0 14px}
+.tag.lf{left:auto;right:80%;top:36%;transform-origin:100% 50%;padding:0 18px 0 0}
+.tag.rt{left:80%;top:36%;transform-origin:0 50%;padding:0 0 0 18px}
+.tag b{position:relative;display:block;font-weight:600;background:#fffdf9;border:1px solid var(--gold2);border-radius:999px;padding:5px 12px;box-shadow:0 10px 20px -8px rgba(70,45,15,.45),0 2px 5px rgba(70,45,15,.1);animation:bob var(--bd,3s) ease-in-out var(--bw,0s) infinite alternate}
+.tag b::before{content:"";position:absolute;background:linear-gradient(var(--gold2),rgba(201,160,70,.2))}
+.tag.dn b::before{left:50%;top:-15px;width:1px;height:14px}
+.tag.up b::before{left:50%;bottom:-15px;width:1px;height:14px;background:linear-gradient(rgba(201,160,70,.2),var(--gold2))}
+.tag.lf b::before{right:-19px;top:50%;height:1px;width:18px;background:linear-gradient(90deg,var(--gold2),rgba(201,160,70,.2))}
+.tag.rt b::before{left:-19px;top:50%;height:1px;width:18px;background:linear-gradient(90deg,rgba(201,160,70,.2),var(--gold2))}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.tag b{animation:none}}
 .stage3d{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%;pointer-events:none;will-change:opacity}
 .back3d{z-index:4}.front3d{z-index:7}
 .inbottom{background-image:radial-gradient(ellipse at 50% 60%,rgba(25,14,5,.55),rgba(25,14,5,.2) 70%),url(img/kraft-in.webp)!important;background-size:auto,320px!important}
@@ -389,9 +400,9 @@ const P = [
   { k: 'glass2', n: 'Plastic glass', h: 34 }
 ];
 const lineup = [2, 0, 1, 3, 4, 5]; // left-to-right order in the final layout: cup, fork, spoon, knife, straw, glass
-const items = P.map(p => {
+const items = P.map((p, i) => {
   const el = document.createElement('div'); el.className = 'it'; el.style.height = p.h + 'vh';
-  el.innerHTML = `<img class="s" src="img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="img/cut-${p.k}-soft.webp" alt=""><div class="dk"></div><div class="tag">${p.n}</div>`;
+  el.innerHTML = `<img class="s" src="img/cut-${p.k}.webp" alt="${p.n}"><img class="b" src="img/cut-${p.k}-soft.webp" alt=""><div class="dk"></div><div class="tag dn"><b style="--bd:${(2.6 + (i % 3) * 0.45).toFixed(2)}s;--bw:-${(i * 0.7).toFixed(1)}s">${p.n}</b></div>`;
   el.style.setProperty('--m', `url(img/cut-${p.k}.webp)`);
   pin.appendChild(el);
   return { el, s: el.querySelector('.s'), b: el.querySelector('.b'), dk: el.querySelector('.dk'), t: el.querySelector('.tag'), h: p.h, ar: { fork: 0.284, spoon: 0.329, cup1: 0.811, knife: 0.263, straw: 0.215, glass2: 0.67 }[p.k] };
@@ -401,18 +412,21 @@ function put(o, x, y, r, sc, blur, z, tag, dark = 0) {
   o.el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
   const b = clamp(blur); o.b.style.opacity = b.toFixed(3); o.s.style.opacity = (1 - b).toFixed(3);
   o.el.style.zIndex = z;
-  o.t.style.opacity = tag.toFixed(3); o.t.style.transform = `translateX(-50%) scale(${(1 / sc).toFixed(3)})`;
+  o.t.style.opacity = tag.toFixed(3); o.t.style.transform = (o.mode === 'lf' || o.mode === 'rt' ? 'translateY(-50%)' : 'translateX(-50%)') + ` scale(${(1 / sc).toFixed(3)})`;
 }
-// final line-up: every label sits under its product, and the whole line-up fits between the heading and the bottom edge
+// final line-up: labels sit in different places (above, beside, below) and everything fits between the heading and the bottom edge
 function slot(j, W, H, o, topY) {
-  const LBL = 44, GAP = 14, bot = H / 2 - 18;
+  const LBL = 50, GAP = 10, bot = H / 2 - 16;
   const wide = W / H > 0.9, cols = wide ? 6 : 3, row = wide ? 0 : (j < 3 ? 0 : 1), col = wide ? j : j % 3;
-  const span = Math.min(W * 0.9, wide ? 1500 : W), cw = span / cols;
+  const span = Math.min(W * 0.92, wide ? 1500 : W), cw = span / cols;
+  // beside-labels need room between products; on tighter screens they go above or below instead
+  const sideOK = wide && cw >= 180;
+  const mode = wide ? (sideOK ? ['up', 'rt', 'dn', 'lf', 'up', 'dn'] : ['up', 'dn', 'up', 'dn', 'up', 'dn'])[j] : ['up', 'dn', 'up', 'dn', 'up', 'dn'][j];
   const rows = wide ? 1 : 2, rowH = (bot - topY - GAP * rows) / rows;
   const hpx = o.h / 100 * H;
-  const s = Math.max(0.2, Math.min(wide ? 0.8 : 0.58, (rowH - LBL) / hpx, (cw * 0.78) / (hpx * o.ar)));
-  const foot = topY + GAP + row * (rowH + GAP) + (rowH - LBL);   // the bottom of the product; its label hangs below
-  return { x: -span / 2 + cw * (col + 0.5), y: foot - hpx * s / 2, s, up: false };
+  const s = Math.max(0.2, Math.min(wide ? 0.78 : 0.56, (rowH - 2 * LBL) / hpx, (cw * 0.7) / (hpx * o.ar)));
+  const mid = topY + GAP + row * (rowH + GAP) + rowH / 2;   // every product is centred in its row, labels fill the space above or below
+  return { x: -span / 2 + cw * (col + 0.5), y: mid, s, mode };
 }
 
 function draw(p, t = performance.now() / 1000) {
@@ -500,7 +514,7 @@ function draw(p, t = performance.now() / 1000) {
     let z = !clear ? 5 : (join > 0.5 ? (d > 0 ? 10 : 1) : 8);
     const dark = (1 - ease) * 0.55;
     const S = slot(lineup.indexOf(i), W, H, o, lineTop);
-    o.t.classList.toggle('up', S.up);
+    if (o.mode !== S.mode) { o.mode = S.mode; o.t.className = 'tag ' + S.mode; }
     x = lerp(x, S.x, land); y = lerp(y, S.y, land); sc = lerp(sc, S.s, land); r = lerp(r, 0, land); bl = lerp(bl, 0, land);
     if (land > 0.5) z = 3;
     o.el.style.visibility = (rise <= 0 && p < 0.9) ? 'hidden' : 'visible';
