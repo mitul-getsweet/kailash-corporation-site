@@ -163,13 +163,30 @@ nav a.cta:hover,nav a.cta:focus-visible{background:linear-gradient(135deg,#e2bd6
 .range h3{font-size:clamp(26px,3vw,34px);display:flex;align-items:baseline;gap:12px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--line)}
 .range h3 span{font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
-.card:hover{box-shadow:0 14px 34px #5a3d1a1f;transform:translateY(-3px)}
-.shot{aspect-ratio:4/3;position:relative;overflow:hidden;background:radial-gradient(80% 90% at 35% 30%,#fffaf2,#efe4d2)}
-.shot img.ph{width:100%;height:100%;object-fit:cover;display:block}
-.shot img.cut{position:absolute;left:50%;top:50%;height:135%;width:auto;transform:translate(-50%,-50%) rotate(-38deg);filter:drop-shadow(12px 16px 12px #5a3d1a40)}
-.shot .none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--mute);font-size:14px}
-.shot .none img{width:56px;height:56px;opacity:.55}
+/* ranges share rows by size, so short ranges sit side by side instead of leaving gaps */
+#ranges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px}
+#ranges .range{grid-column:span 4}#ranges .range.n1{grid-column:span 1}#ranges .range.n2{grid-column:span 2}#ranges .range.n3{grid-column:span 3}
+#ranges .grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ranges .n1 .grid{grid-template-columns:minmax(0,1fr)}#ranges .n2 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ranges .n3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ranges .range h3{flex-wrap:wrap;row-gap:2px}
+#ranges .range{display:flex;flex-direction:column}#ranges .range .grid{flex:1;align-items:stretch}
+@media(max-width:1020px){#ranges{grid-template-columns:repeat(2,minmax(0,1fr))}#ranges .range,#ranges .range.n2,#ranges .range.n3{grid-column:span 2}#ranges .range.n1{grid-column:span 1}#ranges .grid,#ranges .n3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#ranges{grid-template-columns:minmax(0,1fr)}#ranges .range,#ranges .range.n1,#ranges .range.n2,#ranges .range.n3{grid-column:span 1}#ranges .grid,#ranges .n2 .grid,#ranges .n3 .grid{grid-template-columns:minmax(0,1fr)}}
+/* product cards: same size, one clean picture each, a lift and tilt on hover */
+.grid{perspective:1200px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;transition:box-shadow .35s,border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.card:hover{box-shadow:0 22px 40px -18px rgba(90,61,26,.45),0 0 0 1px rgba(201,160,70,.35);border-color:rgba(201,160,70,.55)}
+.shot{aspect-ratio:4/3;position:relative;overflow:hidden;background:radial-gradient(75% 85% at 40% 30%,#fffdf8 0%,#f7eee0 55%,#ecdfc9 100%)}
+.shot::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,61,26,.22),transparent);pointer-events:none;transition:transform .5s,opacity .5s}
+.shot img.pic{position:absolute;inset:6% 7% 9%;width:86%;height:85%;object-fit:contain;z-index:1;filter:drop-shadow(8px 14px 12px rgba(90,61,26,.28));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot img.pic{transform:translateY(-6px) scale(1.06) rotate(-1.5deg)}
+.card:hover .shot::after{transform:scaleX(.86);opacity:.7}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,240,205,.5) 48%,transparent 60%) -160% 0/250% 100% no-repeat;transition:background-position .9s ease}
+.card:hover::before{background-position:160% 0}
+.shot .none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#9a7a3e;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.shot .none .ring{width:86px;height:86px;border-radius:50%;border:1.5px dashed rgba(201,160,70,.7);display:grid;place-items:center;background:rgba(255,253,248,.7);animation:soonPulse 3.2s ease-in-out infinite}
+.shot .none img{width:46px;height:46px;opacity:.75}
+@keyframes soonPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,160,70,.25)}50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(201,160,70,0)}}
+@media(prefers-reduced-motion:reduce){.shot .none .ring{animation:none}.card,.card::before,.shot img.pic{transition:none}}
 .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h4{font-size:21px;line-height:1.15}
 .card p{margin:0;color:var(--mute);font-size:15px}
@@ -246,7 +263,7 @@ footer img{width:28px;height:28px}
     <p class="lede">Wooden cutlery, dessert spoons and sticks, picks and skewers, paper cups and plastic glasses, straws, and kitchen hygiene supplies. Sizes and pack details are waiting on Kailash's specifications.</p>
     <nav class="scroll" id="chips" aria-label="Product ranges"></nav>
     <div id="ranges"></div>
-    <p class="note">Cup and glass photos are Kailash's own. The other photos are free stock photos from Pexels, used until Kailash's own are ready. Cards marked “Photo to come” need a photo. Lines marked “to confirm” are placeholders.</p>
+    <p class="note">The cup and glass pictures are made from Kailash's own photos. The cutlery, straw and glove pictures come from free Pexels stock photos, and the sticks, picks, skewers and cap are drawn illustrations, all used until Kailash's own photos are ready. Cards marked “Photo coming soon” need a photo. Lines marked “to confirm” are placeholders.</p>
   </div>
 </section>
 
@@ -322,37 +339,36 @@ footer img{width:28px;height:28px}
 {
   const ranges = [
     { id: 'cutlery', name: 'Wooden cutlery', items: [
-      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', cut: 'spoon' },
-      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', cut: 'fork' },
-      { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', cut: 'knife' },
+      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', img: 'spoon' },
+      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork' },
+      { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', img: 'knife' },
       { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.' }] },
     { id: 'dessert', name: 'Ice cream and dessert', items: [
       { n: 'Ice cream spoon', d: 'Small paddle spoon for cups, tubs and sundaes.' },
-      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', ph: 'icestick' }] },
+      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick' }] },
+    { id: 'cups', name: 'Cups and glasses', items: [
+      { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', img: 'cups' },
+      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses' }] },
     { id: 'sticks', name: 'Sticks and picks', items: [
       { n: 'Wooden stirrer', d: 'Flat stirrer for tea, coffee and hot drinks.' },
-      { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', ph: 'toothpick' },
-      { n: 'Bamboo skewers', d: 'Pointed bamboo sticks for kebabs, grills and starters.', ph: 'skewer' }] },
-    { id: 'cups', name: 'Cups and glasses', items: [
-      { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', ph: 'cups' },
-      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', ph: 'glasses' }] },
+      { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', img: 'toothpick' },
+      { n: 'Bamboo skewers', d: 'Pointed bamboo sticks for kebabs, grills and starters.', img: 'skewer' }] },
     { id: 'straws', name: 'Straws', items: [
-      { n: 'Disposable straws', d: 'Straight straws in kraft and white finishes.', ph: 'straw' }] },
+      { n: 'Disposable straws', d: 'Straight straws in kraft and white finishes.', img: 'straws' }] },
     { id: 'hygiene', name: 'Kitchen and hygiene', items: [
-      { n: 'Bouffant cap', d: 'Pleated cap with an elastic edge for kitchen and food-handling staff.', ph: 'cap' },
-      { n: 'Disposable gloves', d: 'Single-use hand gloves for food prep and serving.', ph: 'gloves' },
+      { n: 'Bouffant cap', d: 'Pleated cap with an elastic edge for kitchen and food-handling staff.', img: 'cap' },
+      { n: 'Disposable gloves', d: 'Single-use hand gloves for food prep and serving.', img: 'gloves' },
       { n: 'Magic tablet tissue', d: 'A compressed tablet that opens into a full towel with a little water.' },
       { n: 'Gold foil sweet tray', d: 'Gold foil tray for mithai boxes and sweet counters.' }] }
   ];
-  const shot = p => p.cut ? `<img class="cut" src="img/cut-${p.cut}.webp" alt="${p.n}" loading="lazy">`
-    : p.ph ? `<img class="ph" src="img/photo-${p.ph}.webp" alt="${p.n}" loading="lazy">`
-    : `<div class="none"><img src="img/logo.webp" alt="">Photo to come</div>`;
+  const shot = p => p.img ? `<img class="pic" src="img/card-${p.img}.webp" alt="${p.n}" loading="lazy">`
+    : `<div class="none"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div>`;
   document.getElementById('chips').innerHTML = ranges.map(r => `<a href="#r-${r.id}">${r.name} <span>${r.items.length}</span></a>`).join('');
   document.getElementById('ranges').innerHTML = ranges.map(r => `
-    <div class="range" id="r-${r.id}">
+    <div class="range n${Math.min(r.items.length, 4)}" id="r-${r.id}">
       <h3>${r.name} <span>${r.items.length} ${r.items.length > 1 ? 'products' : 'product'}</span></h3>
       <div class="grid">${r.items.map(p => `
-        <article class="card">
+        <article class="card${p.img ? '' : ' soon'}">
           <div class="shot">${shot(p)}</div>
           <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">Sizes and pack: <span class="tbc">to confirm</span></p></div>
         </article>`).join('')}</div>
@@ -547,7 +563,21 @@ if (!window.gsap || !window.ScrollTrigger) {
   draw(0);
   if (!reduce) {
     gsap.from(stages, { opacity: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1, clearProps: 'opacity', onComplete: () => draw(prog) });
-    gsap.utils.toArray('.card, .pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    gsap.utils.toArray('.pair div, .rows').forEach(el => gsap.from(el, { y: 40, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    // product cards rise in one after another as each range scrolls into view; pictures settle in a beat later
+    gsap.utils.toArray('.range').forEach(r => {
+      const cards = r.querySelectorAll('.card'), pics = r.querySelectorAll('.pic, .none .ring'), head = r.querySelector('h3');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 85%' } });
+      tl.from(head, { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out' })
+        .from(cards, { y: 60, opacity: 0, rotateX: -8, duration: 0.8, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.3')
+        .from(pics, { y: 30, scale: 0.9, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.1, clearProps: 'transform,opacity' }, '-=0.7');
+    });
+    // gentle 3D tilt that follows the pointer on each card
+    if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = `translateY(-6px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`; });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'), t = id === '#top' ? null : document.querySelector(id);

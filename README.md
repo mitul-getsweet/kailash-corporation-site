@@ -26,16 +26,14 @@ To get the latest version after an update, run `git pull` in this folder.
 
 ## Photos
 
-The paper cup and plastic glass photos are Kailash's own. The other product photos are free stock photos from [Pexels](https://www.pexels.com/license/), used until Kailash's own product photos are ready:
+The paper cup and plastic glass pictures are made from Kailash's own photos (the cup is rebuilt upright from the ripple texture of Kailash's cup, the glass keeps Kailash's black sipper lid). The rest are placeholders until Kailash's own product photos are ready:
 
-- Fork, knife, spoon and straw cutouts: https://www.pexels.com/photo/wooden-cutlery-and-tube-with-brush-on-marble-table-4397817/
-- Ice cream stick: https://www.pexels.com/photo/chocolate-ice-cream-bar-with-chocolate-shavings-38321419/
-- Toothpicks: https://www.pexels.com/photo/close-up-shot-of-toothpicks-12246685/
-- Bamboo skewers: https://www.pexels.com/photo/a-delicious-assorted-grilled-food-on-stick-9200388/
-- Straws: https://www.pexels.com/photo/close-up-photo-of-a-box-of-drinking-straws-9475306/
-- Bouffant caps: https://www.pexels.com/photo/chefs-cooking-in-a-kitchen-while-wearing-face-masks-7488820/
-- Gloves: https://www.pexels.com/photo/a-pair-of-blue-latex-gloves-7856715/
+- Fork, knife, spoon and kraft straw cutouts: free [Pexels](https://www.pexels.com/license/) stock photo https://www.pexels.com/photo/wooden-cutlery-and-tube-with-brush-on-marble-table-4397817/ (the white straw is redrawn)
+- Gloves: cut out from the Pexels stock photo https://www.pexels.com/photo/a-pair-of-blue-latex-gloves-7856715/
+- Ice cream sticks, toothpicks, bamboo skewers and the bouffant cap: drawn illustrations (the wood grain is taken from the bamboo knife cutout)
 - Carton texture: https://www.pexels.com/photo/close-up-of-cardboard-canvas-surface-16549277/ and https://pexels.com/photo/brown-cardboard-close-up-corrugated-479450
+
+The Products cards use `img/card-*.webp`, one picture per card. The older `img/photo-*.webp` files are no longer used by the page.
 
 Still without a photo: wooden spork, ice cream spoon, wooden stirrer, magic tablet tissue and gold foil sweet tray.
 
