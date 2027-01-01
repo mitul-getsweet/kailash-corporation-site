@@ -1,6 +1,6 @@
 # Kailash Corporation website
 
-A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story layers real photos of a wooden spoon, fork, knife, straw, Kailash ripple paper cups and a Kailash plastic glass in front of and behind the gold logo and company name, racks focus between them, gathers them into a banded bundle, and pulls it apart in an exploded view. After that come the product catalogue, about and contact sections.
+A one-page portfolio site for Kailash Corporation in a light theme. The opening scroll story layers real photos of a wooden spoon, fork, knife, straw, a Kailash ripple paper cup and a Kailash plastic glass in front of and behind the gold logo and company name, racks focus between them, gathers them into a banded bundle, and pulls it apart in an exploded view. After that come the product catalogue, about and contact sections.
 
 ## Files
 
