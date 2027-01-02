@@ -1027,34 +1027,43 @@ window.KC3D = (() => {
         fg.beginPath(); fg.moveTo(x, y); fg.quadraticCurveTo(x + Math.cos(a + 0.6) * l * 0.6, y + Math.sin(a + 0.6) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l); fg.stroke(); }
       const ft = new T.CanvasTexture(fc); ft.encoding = T.sRGBEncoding; ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(10, 5); ft.anisotropy = 4;
       const bt2 = new T.CanvasTexture(fc); bt2.wrapS = bt2.wrapT = T.RepeatWrapping; bt2.repeat.set(10, 5);
-      const cloth = new T.MeshStandardMaterial({ map: ft, bumpMap: bt2, bumpScale: 0.03, roughness: 0.96 });
+      const cloth = new T.MeshStandardMaterial({ map: ft, bumpMap: bt2, bumpScale: 0.045, roughness: 0.96 });
       const wav = (a, b) => Math.sin(a * 7 + b * 3) * 0.5 + Math.sin(a * 13 - b * 5 + 1.3) * 0.3 + Math.sin(a * 23 + b * 11 + 0.7) * 0.2;
-      // the fabric runs over the crown, round a soft puffy edge and back underneath to an oval opening;
-      // the elastic gathers it into many soft folds that fan out from the opening and run over the edge
-      const R0 = 1.25, HT = 0.8, PH = Math.PI * 0.84, SX = 1.3, SZ = 1.0, NF = 40;
-      const dome = new T.SphereGeometry(1, 260, 110, 0, Math.PI * 2, 0, PH), pa = dome.attributes.position, v = new T.Vector3();
+      // soft non-woven cap: a loose dome that wraps under to the elastic; random crumples all over and
+      // uneven gathers of different depths at the hem, so it reads as light fabric, not a moulded shape
+      const hsh = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+      const vn = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+        const u = xf * xf * (3 - 2 * xf), w = yf * yf * (3 - 2 * yf), q = zf * zf * (3 - 2 * zf), L = (a, b, t) => a + (b - a) * t;
+        const c = (i, j, k) => hsh(xi + i, yi + j, zi + k);
+        return L(L(L(c(0,0,0), c(1,0,0), u), L(c(0,1,0), c(1,1,0), u), w), L(L(c(0,0,1), c(1,0,1), u), L(c(0,1,1), c(1,1,1), u), w), q) * 2 - 1; };
+      const fbm = (x, y, z) => vn(x, y, z) * 0.55 + vn(x * 2.1, y * 2.1, z * 2.1) * 0.28 + vn(x * 4.3, y * 4.3, z * 4.3) * 0.17;
+      const ridge = (x, y, z) => 1 - Math.abs(vn(x, y, z));                             // sharp-ish creases
+      const R0 = 1.25, HT = 0.7, PH = Math.PI * 0.87, SX = 1.25, SZ = 1.02;
+      const dome = new T.SphereGeometry(1, 240, 120, 0, Math.PI * 2, 0, PH), pa = dome.attributes.position, v = new T.Vector3();
       const sst = (a0, a1, x) => { const t = Math.max(0, Math.min(1, (x - a0) / (a1 - a0))); return t * t * (3 - 2 * t); };
+      // uneven gathers: random fold angles with random depths
+      const folds = []; { let a = 0, sd = 3; while (a < Math.PI * 2) { sd = (sd * 16807) % 2147483647; const r1 = sd / 2147483647; sd = (sd * 16807) % 2147483647; const r2 = sd / 2147483647;
+        a += 0.09 + r1 * 0.16; folds.push([a, 0.5 + r2]); } }
+      const gat = th => { let m = 0; for (const [fa, d] of folds) { let dd = Math.abs(((th - fa + Math.PI * 3) % (Math.PI * 2)) - Math.PI); m = Math.max(m, d * Math.exp(-(dd * dd) / 0.0016)); } return m; };
       let yOpen = 0, rOpen = 0;
       for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i);
         const th = Math.atan2(v.z, v.x), ph = Math.acos(Math.max(-1, Math.min(1, v.y))), t = ph / PH;
-        const thw = th + 0.05 * Math.sin(th * 5 + 1) + 0.03 * Math.sin(th * 11);       // folds not perfectly even
-        const fold = 0.5 + 0.5 * Math.cos(thw * NF), fold2 = 0.5 + 0.5 * Math.cos(thw * NF * 2 + 0.7);
-        const gath = sst(0.35, 1, t);                                                  // folds grow towards the elastic
-        let rad = R0 * (1 + 0.05 * Math.sin(Math.PI * Math.min(1, t * 1.25)));
-        rad *= 1 - (0.13 * fold + 0.03 * fold2) * Math.pow(gath, 1.6);
-        rad *= 1 + 0.012 * wav(th, t * 3);
-        const c = Math.cos(ph); let y = c > 0 ? HT * c : HT * 0.5 * c;
-        y -= 0.1 * (fold - 0.5) * sst(0.4, 0.95, t);                                 // folds also ripple the underside
-        const k = Math.sin(ph);
+        const hem = sst(0.4, 1, t), k = Math.sin(ph), c = Math.cos(ph);
+        const px = v.x * 2.2, py = v.y * 2.2, pz = v.z * 2.2;
+        let rad = R0 * (1 + 0.06 * Math.sin(Math.PI * Math.min(1, t * 1.2)));
+        rad *= 1 + 0.045 * fbm(px, py, pz) * (0.6 + 0.4 * t) + 0.02 * (ridge(px * 1.7, py * 1.7, pz * 1.7) - 0.6);   // crumples
+        rad *= 1 - 0.16 * gat(th) * Math.pow(hem, 1.7);                                                          // gathers at the hem
+        let y = c > 0 ? HT * c * (1 + 0.08 * fbm(px + 5, py, pz)) : HT * 0.45 * c;
+        y += 0.06 * fbm(px * 1.3 + 9, py * 1.3, pz * 1.3) * (0.4 + 0.6 * hem) - 0.09 * gat(th) * sst(0.45, 0.97, t) * (1 - sst(0.97, 1, t));
         pa.setXYZ(i, Math.cos(th) * k * rad * SX, y, Math.sin(th) * k * rad * SZ);
-        if (t > 0.999) { yOpen = y; rOpen = k * R0 * (1 - 0.08 * Math.pow(1, 1.6)); } }
-      dome.computeVertexNormals(); const cap = new T.Group(); cap.add(mesh(dome, cloth)); cap.add(mesh(dome, new T.MeshStandardMaterial({ color: 0xbdbab3, roughness: 1, side: T.BackSide })));
-      // thin elastic, crinkled tight where it gathers the fabric
-      const band = new T.TorusGeometry(rOpen * 0.995, 0.048, 12, 600), pb = band.attributes.position;
-      for (let i = 0; i < pb.count; i++) { v.fromBufferAttribute(pb, i); const th = Math.atan2(v.y, v.x), s2 = 1 + 0.012 * Math.sin(th * 150) + 0.01 * Math.sin(th * NF);
-        pb.setXYZ(i, v.x * s2 * SX, v.y * s2 * SZ, v.z + 0.014 * Math.sin(th * 150 + 1.2)); }
-      band.computeVertexNormals(); const bm = mesh(band, cloth); bm.rotation.x = Math.PI / 2; bm.position.y = yOpen - 0.005; cap.add(bm);
-      cap.rotation.x = -2.7; g.add(cap); g.userData.precise = true;
+        if (t > 0.999) { yOpen = y; rOpen = k * R0; } }
+      dome.computeVertexNormals(); const cap = new T.Group(); cap.add(mesh(dome, cloth)); cap.add(mesh(dome, new T.MeshStandardMaterial({ color: 0xc9c6bf, roughness: 1, side: T.BackSide })));
+      // the elastic: a thin soft band, wavy where it bunches the fabric
+      const band = new T.TorusGeometry(rOpen * 0.985, 0.04, 10, 500), pb = band.attributes.position;
+      for (let i = 0; i < pb.count; i++) { v.fromBufferAttribute(pb, i); const th = Math.atan2(v.y, v.x), gg = gat(th), s2 = 1 - 0.03 * gg + 0.008 * Math.sin(th * 120);
+        pb.setXYZ(i, v.x * s2 * SX, v.y * s2 * SZ, v.z + 0.02 * (gg - 0.3) + 0.01 * Math.sin(th * 120 + 1)); }
+      band.computeVertexNormals(); const bm = mesh(band, cloth); bm.rotation.x = Math.PI / 2; bm.position.y = yOpen; cap.add(bm);
+      cap.rotation.x = -2.45; g.add(cap); g.userData.precise = true;
     } else if (id === 'stirrer') {
       // flat birch stirrers with rounded ends in three lengths, lying in a row lined up at one end
       const one = (L, w) => board(profile(-L / 2, L / 2, y => w * endCap(y, -L / 2, w) * endCap(-y, -L / 2, w), 140));
