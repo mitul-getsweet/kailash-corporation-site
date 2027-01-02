@@ -310,6 +310,29 @@ footer img{width:28px;height:28px}
 .pm-soon{color:#ecd9b6}.pm-soon .ring{border-color:rgba(236,210,160,.65);background:rgba(40,27,19,.5)}
 .pm-x{background:rgba(255,250,240,.92);box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
 .pm-x:hover{background:#fff}
+.spec b{font-weight:600;color:var(--ink)}
+/* size pictures in the pop-up: the 360° view first, then one picture per size */
+.pm-size{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity .35s}
+.pm-size img{width:100%;height:100%;object-fit:cover;display:block}
+.pm.sizeOn .pm-size{opacity:1;pointer-events:auto}
+.pm.sizeOn .pm-badge3d,.pm.sizeOn .pm-hint{opacity:0!important}
+.pm-thumbs{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;gap:8px;padding:10px 12px 12px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,transparent,rgba(18,10,6,.6))}
+.pm-thumbs::-webkit-scrollbar{display:none}
+.pm.hasSizes .pm-thumbs{display:flex}
+.pm-thumbs button{flex:none;display:grid;justify-items:center;gap:4px;padding:3px;border-radius:10px;border:1.5px solid rgba(255,240,215,.25);background:rgba(30,20,14,.55);color:#f1e4cc;font:600 11px/1.1 Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s;min-width:64px}
+.pm-thumbs button img{width:64px;height:44px;object-fit:cover;border-radius:7px;display:block}
+.pm-thumbs button span{padding:0 2px 2px;white-space:nowrap}
+.pm-thumbs button.t3d{padding:3px 8px}
+.pm-thumbs button.t3d b{display:grid;place-items:center;width:64px;height:44px;border-radius:7px;background:rgba(255,245,230,.12);font-size:14px;letter-spacing:.04em}
+.pm-thumbs button:hover{border-color:rgba(236,200,130,.8);transform:translateY(-2px)}
+.pm-thumbs button.on{border-color:#e2bd6a;box-shadow:0 0 0 2px rgba(226,189,106,.35)}
+.pm-thumbs button:focus-visible{outline:2px solid #e2bd6a;outline-offset:2px}
+.pm-sarrow{position:absolute;top:42%;z-index:6;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,240,.88);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:none;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);transition:transform .2s}
+.pm-sarrow:hover{transform:scale(1.08)}
+.pm-sarrow.prev{left:12px}.pm-sarrow.next{right:12px}
+.pm.hasSizes .pm-sarrow{display:block}
+.pm.hasSizes .pm-hint{bottom:86px}
+@media(max-width:720px){.pm-thumbs button img,.pm-thumbs button.t3d b{width:54px;height:38px}.pm-thumbs button{min-width:54px}.pm.hasSizes .pm-hint{bottom:76px}.pm-sarrow{width:36px;height:36px;font-size:22px}}
 .engrave{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:-12px 0 28px;font-size:15px;color:var(--mute)}
 .engrave b{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .rows address{font-style:normal}
@@ -414,13 +437,16 @@ footer .ft-c a:hover{color:#e2bd6a}
       <div class="pm-floor"></div>
       <p class="pm-hint" id="pmHint">Drag to turn it · double-tap to zoom</p>
       <span class="pm-badge3d" aria-hidden="true">360° 3D</span>
+      <div class="pm-size" id="pmSize" aria-live="polite"><img id="pmSizeImg" alt=""></div>
+      <button type="button" class="pm-sarrow prev" id="pmSPrev" aria-label="Previous picture">&#8249;</button><button type="button" class="pm-sarrow next" id="pmSNext" aria-label="Next picture">&#8250;</button>
+      <div class="pm-thumbs" id="pmThumbs" role="group" aria-label="Sizes"></div>
     </div>
     <div class="pm-info">
       <span class="pm-cat" id="pmC"></span>
       <h3 id="pmT"></h3>
       <p id="pmD"></p>
       <ul class="pm-pts" id="pmP"></ul>
-      <p class="spec">Sizes and pack: <span class="tbc">to confirm</span></p>
+      <p class="spec" id="pmS">Sizes and pack: <span class="tbc">to confirm</span></p>
       <div class="pm-act">
         <a class="pm-enq" href="#contact" id="pmE">Enquire about this</a>
         <div class="pm-nav"><button type="button" id="pmPrev" aria-label="Previous product">&#8249;</button><span id="pmN"></span><button type="button" id="pmNext" aria-label="Next product">&#8250;</button></div>
@@ -470,16 +496,16 @@ footer .ft-c a:hover{color:#e2bd6a}
 {
   const ranges = [
     { id: 'cutlery', name: 'Wooden cutlery', items: [
-      { n: 'Wooden spoon', d: 'Flat wooden spoon with an egg-shaped head, for meals, desserts and takeaway.', img: 'spoon', pts: ['Flat, egg-shaped head', 'For meals, desserts and takeaway'] },
-      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork', pts: ['Four tines', 'For salads, noodles and hot meals'] },
+      { n: 'Wooden spoon', d: 'Flat wooden spoon with an egg-shaped head, for meals, desserts and takeaway.', img: 'spoon', sz: '75, 140, 160 and 165 mm, and 160 mm Roman', sizes: [['75 mm', 'spoon-75'], ['140 mm', 'spoon-140'], ['160 mm', 'spoon-160'], ['165 mm', 'spoon-165'], ['160 mm Roman', 'spoon-160-roman']], pts: ['Flat, egg-shaped head', 'For meals, desserts and takeaway'] },
+      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork', sz: '140 and 160 mm', sizes: [['140 mm', 'fork-140'], ['160 mm', 'fork-160']], pts: ['Four tines', 'For salads, noodles and hot meals'] },
       { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', img: 'knife', pts: ['Serrated edge', 'For spreading and light cutting'] },
-      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.', img: 'spork', pts: ['Spoon bowl with short tines', 'One piece for both jobs'] }] },
+      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.', img: 'spork', sz: '140 and 160 mm', sizes: [['140 mm', 'spork-140'], ['160 mm', 'spork-160']], pts: ['Spoon bowl with short tines', 'One piece for both jobs'] }] },
     { id: 'dessert', name: 'Ice cream and dessert', items: [
-      { n: 'Ice cream spoon', d: 'Small flat spoon for cups, tubs and sundaes, with an egg-shaped or square tip.', img: 'icespoon', pts: ['Egg-shaped or square tip', 'For cups, tubs and sundaes'] },
-      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick', pts: ['Rounded ends', 'For kulfi, candy and frozen bars'] }] },
+      { n: 'Ice cream spoon', d: 'Small flat spoon for cups, tubs and sundaes, with an egg-shaped or square tip.', img: 'icespoon', sz: '95 mm favda (square tip) and 110 mm', sizes: [['95 mm Favda', 'icespoon-95-favda'], ['110 mm', 'icespoon-110']], pts: ['Egg-shaped or square tip', 'For cups, tubs and sundaes'] },
+      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick', sz: '93, 114 and 140 mm', sizes: [['93 mm', 'icestick-93'], ['114 mm', 'icestick-114'], ['140 mm', 'icestick-140']], pts: ['Rounded ends', 'For kulfi, candy and frozen bars'] }] },
     { id: 'cups', name: 'Cups and glasses', items: [
       { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', img: 'cups', pts: ['Double-wall ripple', 'Plain kraft or brown check print', 'A range of sizes'] },
-      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses', pts: ['Clear plastic', 'Flat, dome and sipper lids', 'Plain or printed with your design'] }] },
+      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses', sz: '120, 150, 200, 250 and 300 ml', sizes: [['120 ml', 'glass-120'], ['150 ml', 'glass-150'], ['200 ml', 'glass-200'], ['250 ml', 'glass-250'], ['300 ml', 'glass-300']], pts: ['Clear plastic', 'Flat, dome and sipper lids', 'Plain or printed with your design'] }] },
     { id: 'sticks', name: 'Sticks and picks', items: [
       { n: 'Wooden stirrer', d: 'Flat stirrer for tea, coffee and hot drinks.', pts: ['Flat stirrer', 'For tea, coffee and hot drinks'] },
       { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', img: 'toothpick', pts: ['Fine picks', 'Pointed at both ends'] },
@@ -492,6 +518,8 @@ footer .ft-c a:hover{color:#e2bd6a}
       { n: 'Magic tablet tissue', d: 'A compressed tablet that opens into a full towel with a little water.', pts: ['Compressed tablet', 'Opens into a full towel with a little water'] },
       { n: 'Gold foil sweet tray', d: 'Gold foil tray for mithai boxes and sweet counters.', pts: ['Gold foil', 'For mithai boxes and sweet counters'] }] }
   ];
+  const specHTML = p => p.sz ? `Sizes: <b>${p.sz}</b>` : 'Sizes and pack: <span class="tbc">to confirm</span>';
+  window.__specHTML = specHTML;
   const shot = p => p.img ? `<img class="pic" src="img/card-${p.img}.webp" alt="${p.n}" loading="lazy">`
     : `<div class="none"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div>`;
   const total = ranges.reduce((a, r) => a + r.items.length, 0);
@@ -504,7 +532,7 @@ footer .ft-c a:hover{color:#e2bd6a}
       <div class="grid">${r.items.map(p => { const k = window.__products.push({ ...p, cat: r.name }) - 1; return `
         <article class="card${p.img ? '' : ' soon'}" tabindex="0" role="button" data-k="${k}" aria-label="See details: ${p.n}">
           <div class="shot">${shot(p)}</div>
-          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">Sizes and pack: <span class="tbc">to confirm</span><b class="more" aria-hidden="true">View</b></p></div>
+          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">${specHTML(p)}<b class="more" aria-hidden="true">View</b></p></div>
         </article>`; }).join('')}</div>
       ${r.items.length > 1 ? '<div class="swipe-bar" aria-hidden="true"><i></i></div>' : ''}
     </div>`).join('');
@@ -963,6 +991,8 @@ window.KC3D = (() => {
       g.add(sweep(t => { const y = -1.35 + 2.7 * t, cap = endCap(y, -1.35, 0.135), c = y < -1.215 ? 0 : (leftX(y) + rightX(y)) / 2, hw_ = y < -1.215 ? 0.135 * cap : (rightX(y) - leftX(y)) / 2;
         const blade = sstep((y + 0.1) / 0.5);
         return { y, L: c - hw_, R: c + hw_, th: TH * (1 - 0.35 * blade) * Math.max(0.45, Math.min(1, hw_ / 0.05)), tl: 0.6 * blade }; }, 320, 48), engrave(...ENGY));
+    } else if (id === 'icestick1') {
+      g.add(board(profile(-1.35, 1.35, y => 0.13 * endCap(y, -1.35, 0.13) * endCap(-y, -1.35, 0.13), 160)));
     } else if (id === 'icestick') {
       const one = () => board(profile(-1.35, 1.35, y => 0.13 * endCap(y, -1.35, 0.13) * endCap(-y, -1.35, 0.13), 160));
       [-18, -6, 6, 18].forEach((d, i) => { const p = new T.Group(), st = one(); st.position.set(0, 1.35, (i - 1.5) * 0.07); p.add(st); p.rotation.z = T.MathUtils.degToRad(d); p.position.y = -1.3; g.add(p); });
@@ -1106,6 +1136,8 @@ window.KC3D = (() => {
     if (p.img) { img.src = `img/card-${p.img}.webp`; img.alt = p.n; }
     $i('pmC').textContent = p.cat; $i('pmT').textContent = p.n; $i('pmD').textContent = p.d;
     $i('pmP').innerHTML = (p.pts || []).map(t => `<li>${t}</li>`).join('');
+    $i('pmS').innerHTML = window.__specHTML ? window.__specHTML(p) + (p.sz ? ' · Pack: <span class="tbc">to confirm</span>' : '') : '';
+    setSizes(p);
     const keys = visibleKeys(); $i('pmN').textContent = `${keys.indexOf(k) + 1} / ${keys.length}`;
     rx = 0; ry = dir ? dir * -40 : 0; zoom = 1; stage.classList.remove('zoom'); setSpin();
     if (window.KC3D) { pm.classList.toggle('is3d', KC3D.has(p.img) && pm.classList.contains('is3d')); $i('pmHint').textContent = KC3D.has(p.img) ? 'Drag to turn it all the way round · pinch or scroll to zoom' : 'Drag to tilt it · double-tap to zoom'; $i('pmHint').style.opacity = ''; }
@@ -1113,6 +1145,24 @@ window.KC3D = (() => {
     info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
     if (window.KC3D && !pm.hidden) KC3D.show(p.img);
   }
+  // size pictures: the first thumbnail is the 360° view, then one per size
+  const thumbs = $i('pmThumbs'), sizeImg = $i('pmSizeImg');
+  let slide = -1, sizes = [];
+  function showSlide(i) {
+    slide = i; pm.classList.toggle('sizeOn', i >= 0);
+    if (i >= 0) { sizeImg.src = `img/size-${sizes[i][1]}.webp`; sizeImg.alt = `${P[cur].n}, ${sizes[i][0]}`; }
+    thumbs.querySelectorAll('button').forEach(b => { const on = +b.dataset.s === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      if (on) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+  }
+  function setSizes(p) {
+    sizes = p.sizes || []; pm.classList.toggle('hasSizes', sizes.length > 0);
+    thumbs.innerHTML = sizes.length ? `<button type="button" class="t3d" data-s="-1"><b>360°</b><span>Turn it</span></button>` +
+      sizes.map((z, i) => `<button type="button" data-s="${i}" aria-label="${z[0]}"><img src="img/size-${z[1]}.webp" alt="" loading="lazy"><span>${z[0]}</span></button>`).join('') : '';
+    showSlide(-1);
+  }
+  thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSlide(+b.dataset.s); });
+  const stepSlide = d => { if (!sizes.length) return; const n = sizes.length + 1; showSlide(((slide + 1 + d + n) % n) - 1); };
+  $i('pmSPrev').addEventListener('click', () => stepSlide(-1)); $i('pmSNext').addEventListener('click', () => stepSlide(1));
   function open(card) {
     lastFocus = card; pm.hidden = false; fill(+card.dataset.k, 0); document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
     requestAnimationFrame(() => pm.classList.add('open'));
@@ -1137,12 +1187,12 @@ window.KC3D = (() => {
   document.addEventListener('keydown', e => {
     if (pm.hidden) return;
     if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'Tab') { const f = [...pm.querySelectorAll('button, a[href]')]; const i = f.indexOf(document.activeElement);
+    else if (e.key === 'Tab') { const f = [...pm.querySelectorAll('button, a[href]')].filter(el => el.offsetParent !== null); const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
   });
   // drag to turn the product in 3D; it springs back when let go; double-tap zooms
   let drag = null, lastTap = 0;
-  stage.addEventListener('pointerdown', e => { if (pm.classList.contains('nopic') || pm.classList.contains('is3d')) return; drag = { x: e.clientX, y: e.clientY, rx, ry, moved: false }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
+  stage.addEventListener('pointerdown', e => { if (pm.classList.contains('nopic') || pm.classList.contains('is3d') || pm.classList.contains('sizeOn') || e.target.closest('.pm-thumbs, .pm-sarrow')) return; drag = { x: e.clientX, y: e.clientY, rx, ry, moved: false }; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); });
   stage.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
     ry = Math.max(-65, Math.min(65, drag.ry + dx * 0.45)); rx = Math.max(-35, Math.min(35, drag.rx - dy * 0.35)); setSpin(); });
   const endDrag = () => { if (!drag) return; const moved = drag.moved; drag = null; stage.classList.remove('dragging');
