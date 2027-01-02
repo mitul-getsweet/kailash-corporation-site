@@ -240,7 +240,7 @@ nav a.cta:hover,nav a.cta:focus-visible{background:linear-gradient(135deg,#e2bd6
 .pm-soon{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:14px;color:#9a7a3e;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .pm-soon .ring{width:120px;height:120px;border-radius:50%;border:1.5px dashed rgba(201,160,70,.7);display:grid;place-items:center;background:rgba(255,253,248,.7);animation:soonPulse 3.2s ease-in-out infinite}
 .pm-soon img{width:64px;height:64px}
-.pm.nopic .pm-soon{display:grid}.pm.nopic #pmImg{display:none}.pm.nopic .pm-hint{visibility:hidden}.pm.nopic .pm-stage{cursor:default}
+.pm.nopic.is3d .pm-hint{visibility:visible}.pm.nopic .pm-soon{display:grid}.pm.nopic #pmImg{display:none}.pm.nopic .pm-hint{visibility:hidden}.pm.nopic .pm-stage{cursor:default}
 .pm-hint{position:absolute;bottom:10px;left:0;right:0;margin:0;text-align:center;font-size:13px;color:var(--mute);z-index:2}
 .pm-info{padding:clamp(24px,4vw,44px) clamp(22px,3.5vw,40px);display:flex;flex-direction:column;gap:12px}
 .pm-cat{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
@@ -296,6 +296,55 @@ footer{background:#22180f;color:#d8ccbb;padding:28px max(5vw,16px);font-size:14p
 footer span:first-child{display:flex;align-items:center;gap:10px}
 footer img{width:28px;height:28px}
 @media(max-width:380px){.logo span{font-size:15px}}
+nav > a:nth-child(4){animation-delay:1.6s}
+.rows address{font-style:normal}
+.rows a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(201,160,70,.5);overflow-wrap:anywhere;transition:color .2s,border-color .2s}
+.rows a:hover{color:var(--gold);border-color:var(--gold)}
+footer .ft-c{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+footer .ft-c a{color:#f1e6d4;text-decoration:none;overflow-wrap:anywhere}
+footer .ft-c a:hover{color:#e2bd6a}
+.spec b{font-weight:600;color:var(--ink)}
+/* sizes: one card per size in a sideways row, each with its own turning 3D model */
+#sizes{background:linear-gradient(180deg,var(--bg) 0%,#f1e7d6 100%);padding-left:0;padding-right:0;overflow:hidden}
+#sizes .sz-head,#sizes .sz-foot{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.sz-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;max-width:calc(1240px + 10vw)}
+.sz-head .lede{margin-bottom:18px}
+.sz-ctl{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sz-ctl .scroll{margin:0;padding-bottom:2px;max-width:min(760px,100%)}
+.sz-ctl .scroll button{min-height:40px;padding:8px 14px;font-size:14px}
+.sz-arrows{display:flex;gap:8px}
+.sz-arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-size:26px;line-height:1;cursor:pointer;color:var(--ink);transition:border-color .2s,transform .2s,opacity .2s}
+.sz-arrows button:hover{border-color:var(--gold2);transform:scale(1.07)}
+.sz-arrows button:disabled{opacity:.35;cursor:default;transform:none}
+.sz-view{position:relative;--sh:clamp(230px,44svh,360px)}
+.sz-track{display:flex;gap:18px;padding:10px max(5vw,16px) 22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sz-track::-webkit-scrollbar{display:none}
+.sz-view.pinned .sz-track{overflow:visible;scroll-snap-type:none;width:max-content;will-change:transform}
+.sz-gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sz-card{flex:0 0 calc(var(--sh) * .78);scroll-snap-align:start;scroll-margin-left:max(5vw,16px);background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .35s,border-color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.sz-card.g0{margin-left:22px}
+.sz-card:first-child{margin-left:0}
+.sz-card:hover{box-shadow:0 22px 40px -18px rgba(90,61,26,.45);border-color:rgba(201,160,70,.55);transform:translateY(-4px)}
+.sz-stage{position:relative;height:var(--sh);background:radial-gradient(75% 80% at 45% 32%,#fffdf8 0%,#f6ecdc 58%,#eadcc3 100%);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}
+.sz-stage:active{cursor:grabbing}
+.sz-stage .sz-floor{position:absolute;left:50%;top:76.5%;width:calc(56% * var(--k,1));height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(90,61,26,.28),transparent)}
+.sz-stage img{position:absolute;left:50%;bottom:21%;height:calc(70% * var(--k,1));max-width:90%;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(6px 12px 10px rgba(90,61,26,.25))}
+.sz-view.gl .sz-stage img,.sz-view.gl .sz-stage .sz-soon{display:none}
+.sz-soon{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#9a7a3e;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.sz-soon img{position:static;height:40px;transform:none;filter:none;opacity:.7}
+.sz-tag{position:absolute;top:12px;left:12px;z-index:3;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8a6420;background:rgba(255,253,248,.88);border:1px solid rgba(201,160,70,.5);border-radius:999px;padding:4px 9px}
+.sz-info{padding:14px 16px 16px;display:grid;gap:2px;border-top:1px solid var(--line);position:relative;z-index:3;background:var(--bg2)}
+.sz-cat{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.sz-val{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:800;font-stretch:108%;font-size:34px;line-height:1.05;color:var(--ink)}
+.sz-val small{font-size:.5em;font-weight:700;margin-left:4px;color:var(--mute)}
+.sz-note{font-size:14px;color:var(--mute);min-height:1.5em}
+.sz-foot{display:flex;align-items:center;gap:16px;max-width:calc(1240px + 10vw);margin-top:4px}
+.sz-bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.sz-bar i{display:block;height:100%;width:20%;border-radius:3px;background:linear-gradient(90deg,#d9b25e,#b8892f);transform-origin:0 0}
+.sz-hint{font-size:13px;color:var(--mute);white-space:nowrap}
+#sizes.pinmode{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:28px}
+@media(max-width:600px){.sz-val{font-size:30px}.sz-track{gap:14px}.sz-card.g0{margin-left:14px}.sz-view{--sh:clamp(230px,40svh,320px)}.sz-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.sz-card{transition:none}}
 @media(prefers-reduced-motion:reduce){.cue b{animation:none}.card{transition:none}}
 </style>
 </head>
@@ -303,7 +352,7 @@ footer img{width:28px;height:28px}
 <header>
   <a class="logo" href="#top" aria-label="Kailash Corporation, back to top"><img src="img/logo.webp" alt=""><span>Kailash Corporation</span></a>
   <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><i></i><i></i><i></i></button>
-  <nav id="siteNav"><a href="#products">Products</a><a href="#about">About</a><a href="#contact" class="cta">Contact</a></nav>
+  <nav id="siteNav"><a href="#products">Products</a><a href="#sizes">Sizes</a><a href="#about">About</a><a href="#contact" class="cta">Contact</a></nav>
 </header>
 
 <main id="top">
@@ -345,11 +394,21 @@ footer img{width:28px;height:28px}
 <section class="band2" id="products">
   <div class="wrap">
     <h2>Products</h2>
-    <p class="lede">Wooden cutlery, dessert spoons and sticks, picks and skewers, paper cups and plastic glasses, straws, and kitchen hygiene supplies. Sizes and pack details are waiting on Kailash's specifications.</p>
+    <p class="lede">Wooden cutlery, dessert spoons and sticks, picks and skewers, paper cups and plastic glasses, straws, and kitchen hygiene supplies. Sizes are listed on each product. Pack details are still to confirm.</p>
     <div class="scroll filters" id="chips" role="toolbar" aria-label="Show a product range"></div>
     <div id="ranges"></div>
     <p class="note">The cup and glass pictures are made from Kailash's own photos. The cutlery, straw and glove pictures come from free Pexels stock photos, and the sticks, picks, skewers and cap are drawn illustrations, all used until Kailash's own photos are ready. Cards marked “Photo coming soon” need a photo. Lines marked “to confirm” are placeholders.</p>
   </div>
+</section>
+
+<section class="band2" id="sizes">
+  <div class="sz-head">
+    <div><h2>Sizes</h2><p class="lede">Every size Kailash makes, side by side and to scale within each product. Each model turns by itself: drag one to turn it yourself, or tap it for the full 360° view.</p></div>
+    <div class="sz-ctl"><div class="scroll filters" id="szChips" role="toolbar" aria-label="Jump to a product"></div>
+      <div class="sz-arrows"><button type="button" id="szPrev" aria-label="Previous sizes">&#8249;</button><button type="button" id="szNext" aria-label="Next sizes">&#8250;</button></div></div>
+  </div>
+  <div class="sz-view" id="szView"><div class="sz-track" id="szTrack"></div><canvas class="sz-gl" id="szGl" aria-hidden="true"></canvas></div>
+  <div class="sz-foot"><div class="sz-bar" aria-hidden="true"><i id="szBar"></i></div><span class="sz-hint" id="szHint">Swipe or scroll sideways</span></div>
 </section>
 
 <section class="band2" id="about">
@@ -374,9 +433,9 @@ footer img{width:28px;height:28px}
       <p class="lede">For orders, samples and pricing, reach the Kailash team directly.</p>
     </div>
     <div class="rows">
-      <div><span>Address</span><em class="tbc">to be added</em></div>
-      <div><span>Phone</span><em class="tbc">to be added</em></div>
-      <div><span>Email</span><em class="tbc">to be added</em></div>
+      <div><span>Address</span><address>111, VR Industrial Park, Kathwada-Singarva Road, Ahmedabad, Gujarat 382430, India</address></div>
+      <div><span>Phone</span><a href="tel:+919313025123">9313025123</a></div>
+      <div><span>Email</span><a href="mailto:Kailashcorporation.cs@gmail.com">Kailashcorporation.cs@gmail.com</a></div>
       <div><span>Hours</span><em class="tbc">to be added</em></div>
     </div>
   </div>
@@ -397,7 +456,7 @@ footer img{width:28px;height:28px}
       <h3 id="pmT"></h3>
       <p id="pmD"></p>
       <ul class="pm-pts" id="pmP"></ul>
-      <p class="spec">Sizes and pack: <span class="tbc">to confirm</span></p>
+      <p class="spec" id="pmS">Sizes and pack: <span class="tbc">to confirm</span></p>
       <div class="pm-act">
         <a class="pm-enq" href="#contact" id="pmE">Enquire about this</a>
         <div class="pm-nav"><button type="button" id="pmPrev" aria-label="Previous product">&#8249;</button><span id="pmN"></span><button type="button" id="pmNext" aria-label="Next product">&#8250;</button></div>
@@ -405,14 +464,14 @@ footer img{width:28px;height:28px}
     </div>
   </div>
 </div>
-<footer><span><img src="img/logo.webp" alt="">© 2027 Kailash Corporation</span><span>Wooden cutlery · Straws · Food-service disposables</span></footer>
+<footer><span><img src="img/logo.webp" alt="">© 2027 Kailash Corporation</span><span class="ft-c"><a href="tel:+919313025123">9313025123</a><a href="mailto:Kailashcorporation.cs@gmail.com">Kailashcorporation.cs@gmail.com</a><span>111, VR Industrial Park, Kathwada-Singarva Road, Ahmedabad, Gujarat 382430, India</span></span></footer>
 
 <script>
 // pop-up header: shrinks a little once you scroll, and on phones the menu button opens a small pop-up menu
 (() => {
   const hd = document.querySelector('header'), btn = hd.querySelector('.menu-btn'), nav = document.getElementById('siteNav');
   // stays on screen and shrinks a little once you scroll, growing back at the top
-  const secs = ['products', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const secs = ['products', 'sizes', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
   const ink = document.createElement('span'); ink.className = 'ink'; nav.appendChild(ink);
   const links = [...nav.querySelectorAll('a')];
   let hoverA = null, activeA = null;
@@ -447,16 +506,17 @@ footer img{width:28px;height:28px}
 {
   const ranges = [
     { id: 'cutlery', name: 'Wooden cutlery', items: [
-      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', img: 'spoon', pts: ['Shallow bowl', 'For meals, desserts and takeaway'] },
-      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork', pts: ['Four tines', 'For salads, noodles and hot meals'] },
+      { n: 'Wooden spoon', d: 'Spoon with a shallow bowl for meals, desserts and takeaway.', img: 'spoon', sz: '75, 140, 160 and 165 mm, and 160 mm roman', pts: ['Shallow bowl', 'For meals, desserts and takeaway'] },
+      { n: 'Wooden fork', d: 'Four-tine fork for salads, noodles and hot meals.', img: 'fork', sz: '140 and 160 mm', pts: ['Four tines', 'For salads, noodles and hot meals'] },
       { n: 'Wooden knife', d: 'Flat knife with a serrated edge for spreading and light cutting.', img: 'knife', pts: ['Serrated edge', 'For spreading and light cutting'] },
-      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.', pts: ['Spoon bowl with short tines', 'One piece for both jobs'] }] },
+      { n: 'Wooden spork', d: 'A spoon bowl with short tines, one piece for both jobs.', m: 'spork', sz: '140 and 160 mm', pts: ['Spoon bowl with short tines', 'One piece for both jobs'] }] },
     { id: 'dessert', name: 'Ice cream and dessert', items: [
-      { n: 'Ice cream spoon', d: 'Small paddle spoon for cups, tubs and sundaes.', pts: ['Small paddle shape', 'For cups, tubs and sundaes'] },
-      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick', pts: ['Rounded ends', 'For kulfi, candy and frozen bars'] }] },
+      { n: 'Ice cream spoon', d: 'Small paddle spoon for cups, tubs and sundaes.', m: 'icespoon', sz: '95 mm favda and 110 mm', pts: ['Small paddle shape', 'For cups, tubs and sundaes'] },
+      { n: 'Ice cream cup', d: 'Cup for serving ice cream, in 100 ml and 130 ml.', m: 'icecup', sz: '100 and 130 ml', pts: ['For serving ice cream', '100 ml and 130 ml'] },
+      { n: 'Ice cream stick', d: 'Rounded stick for kulfi, candy and frozen bars.', img: 'icestick', sz: '93, 114 and 140 mm', pts: ['Rounded ends', 'For kulfi, candy and frozen bars'] }] },
     { id: 'cups', name: 'Cups and glasses', items: [
       { n: 'Ripple paper cups', d: 'Double-wall ripple cups for tea and coffee, in plain kraft and a brown check print, in a range of sizes.', img: 'cups', pts: ['Double-wall ripple', 'Plain kraft or brown check print', 'A range of sizes'] },
-      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses', pts: ['Clear plastic', 'Flat, dome and sipper lids', 'Plain or printed with your design'] }] },
+      { n: 'Plastic glasses', d: 'Clear glasses for juice, shakes and cold coffee, with flat, dome and sipper lids. Plain or printed with your design.', img: 'glasses', sz: '120, 150, 200, 250 and 300 ml', pts: ['Clear plastic', 'Flat, dome and sipper lids', 'Plain or printed with your design'] }] },
     { id: 'sticks', name: 'Sticks and picks', items: [
       { n: 'Wooden stirrer', d: 'Flat stirrer for tea, coffee and hot drinks.', pts: ['Flat stirrer', 'For tea, coffee and hot drinks'] },
       { n: 'Wooden toothpick', d: 'Fine toothpicks, pointed at both ends.', img: 'toothpick', pts: ['Fine picks', 'Pointed at both ends'] },
@@ -469,6 +529,8 @@ footer img{width:28px;height:28px}
       { n: 'Magic tablet tissue', d: 'A compressed tablet that opens into a full towel with a little water.', pts: ['Compressed tablet', 'Opens into a full towel with a little water'] },
       { n: 'Gold foil sweet tray', d: 'Gold foil tray for mithai boxes and sweet counters.', pts: ['Gold foil', 'For mithai boxes and sweet counters'] }] }
   ];
+  const specHTML = p => p.sz ? `Sizes: <b>${p.sz}</b>` : 'Sizes and pack: <span class="tbc">to confirm</span>';
+  window.__specHTML = specHTML;
   const shot = p => p.img ? `<img class="pic" src="img/card-${p.img}.webp" alt="${p.n}" loading="lazy">`
     : `<div class="none"><span class="ring"><img src="img/logo.webp" alt=""></span><span>Photo coming soon</span></div>`;
   const total = ranges.reduce((a, r) => a + r.items.length, 0);
@@ -481,7 +543,7 @@ footer img{width:28px;height:28px}
       <div class="grid">${r.items.map(p => { const k = window.__products.push({ ...p, cat: r.name }) - 1; return `
         <article class="card${p.img ? '' : ' soon'}" tabindex="0" role="button" data-k="${k}" aria-label="See details: ${p.n}">
           <div class="shot">${shot(p)}</div>
-          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">Sizes and pack: <span class="tbc">to confirm</span><b class="more" aria-hidden="true">View</b></p></div>
+          <div class="body"><h4>${p.n}</h4><p>${p.d}</p><p class="spec">${specHTML(p)}<b class="more" aria-hidden="true">View</b></p></div>
         </article>`; }).join('')}</div>
       ${r.items.length > 1 ? '<div class="swipe-bar" aria-hidden="true"><i></i></div>' : ''}
     </div>`).join('');
@@ -708,7 +770,7 @@ if (!window.gsap || !window.ScrollTrigger) {
 // Real 3D product models for the pop-up, so a product can be turned all the way round.
 // Three.js loads only when a pop-up with a model opens. Products without a model keep the photo with its drag-tilt.
 window.KC3D = (() => {
-  const MODELS = new Set(['straws', 'cups', 'glasses', 'spoon', 'fork', 'knife', 'icestick', 'toothpick', 'skewer']);
+  const MODELS = new Set(['straws', 'cups', 'glasses', 'spoon', 'fork', 'knife', 'icestick', 'toothpick', 'skewer', 'spork', 'icespoon', 'favda', 'icecup', 'icestick1']);
   const pm = document.getElementById('pm'), stage = document.getElementById('pmStage'), hint = document.getElementById('pmHint');
   let libP = null, R = null, want = null, running = false, glOK = null;
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
@@ -717,7 +779,7 @@ window.KC3D = (() => {
   const webgl = () => { if (glOK === null) { try { const c = document.createElement('canvas'); glOK = !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { glOK = false; } } return glOK; };
 
   function init() {
-    const T = THREE; R = { cache: {} };
+    const T = THREE; mats();
     const r = R.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = T.sRGBEncoding;
     r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.92;
@@ -733,9 +795,13 @@ window.KC3D = (() => {
     const rim = new T.DirectionalLight(0xffffff, 0.3); rim.position.set(0, 3, -6); sc.add(rim);
     const ground = R.ground = new T.Mesh(new T.PlaneGeometry(14, 14), new T.ShadowMaterial({ opacity: 0.16 }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; sc.add(ground);
+    addEventListener('resize', size);
     const ctl = R.controls = new T.OrbitControls(cam, r.domElement);
     Object.assign(ctl, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 3.6, maxDistance: 12, autoRotate: true, autoRotateSpeed: 1.6, rotateSpeed: 0.9, zoomSpeed: 0.8 });
     ctl.addEventListener('start', () => { ctl.autoRotate = false; hint.style.opacity = 0; });
+  }
+  function mats() {
+    if (R) return; const T = THREE; R = { cache: {} };
     // each texture starts as a drawn one in the product's real colours, then switches to the photo texture
     // when the browser allows it (a page opened straight from disk often blocks photo textures in 3D)
     const tex = (src, rx, ry, draw) => {
@@ -765,7 +831,8 @@ window.KC3D = (() => {
       'float kcF = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 1.7);\n diffuseColor.a = mix(diffuseColor.a, 0.8, kcF);\n outgoingLight = mix(outgoingLight, vec3(0.42, 0.47, 0.52), kcF * 0.7);\n#include <output_fragment>'); };
     R.mat.paperWhite = new T.MeshStandardMaterial({ map: paper('#fbfaf6', 'rgba(0,0,0,0.05)'), roughness: 0.75 });
     R.mat.paperKraft = new T.MeshStandardMaterial({ map: paper('#a9763f', 'rgba(70,40,10,0.22)'), roughness: 0.8 });
-    addEventListener('resize', size);
+    R.mat.cupWhite = new T.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.62 });
+    R.mat.cupIn = new T.MeshStandardMaterial({ color: 0xeee9df, roughness: 0.85, side: T.BackSide });
   }
   // paper straw texture: base colour with faint spiral seams
   function paper(base, seam) {
@@ -838,6 +905,41 @@ window.KC3D = (() => {
         const cx = (bladeL + bladeR) / 2 * b3, w = hw * (1 - b3) + Math.max(0.0005, (bladeR - bladeL) / 2) * b3;
         return { y: -1.35 + 2.7 * s, cx, w, th: (0.07 - 0.03 * b3) * Math.max(0.3, endRound(s, 0.03, 0.03)), zc: bend(s), taper: 0.75 * b3, n: 4 };
       }));
+    } else if (id === 'spork') {
+      // spoon bowl with three short tines at its tip
+      const sc = 0.77, hl = 0.19;
+      const bbOf = s => Math.abs(s - sc) < hl ? Math.sqrt(1 - ((s - sc) / hl) ** 2) : 0;
+      const wOf = s => smax(s < 0.86 ? handle(s) : 0, 0.34 * bbOf(s) * (1 + 0.18 * (s - sc) / hl), 0.04) * endRound(s, 0.03, 0.001);
+      g.add(solid(s => {
+        const bb = bbOf(s), inBowl = Math.max(0, Math.min(1, (s - 0.56) / 0.08));
+        return { y: -1.35 + 2.7 * s, cx: 0, w: Math.max(wOf(s), 0.0005), th: (0.075 - 0.03 * inBowl) * Math.max(0.35, endRound(s, 0.03, 0.02)), zc: bend(s), dish: 0.1 * bb * bb, n: 4 - 1.4 * inBowl };
+      }));
+      [-0.12, 0, 0.12].forEach(x0 => g.add(solid(t => {
+        const y = 0.98 + 0.42 * t, s = (y + 1.35) / 2.7, w0 = Math.max(wOf(Math.min(s, 0.955)), 0.05), bb = bbOf(Math.min(s, 0.955)), px = Math.min(0.95, Math.abs(x0) / w0);
+        return { y, cx: x0, w: 0.036 * (1 - 0.25 * t) * endRound(t, 0.001, 0.2), th: 0.044 * Math.max(0.5, endRound(t, 0.001, 0.12)), zc: bend(Math.min(s, 1)) - 0.1 * bb * bb * (1 - px * px), n: 4 };
+      }, 60, 24)));
+    } else if (id === 'icespoon') {
+      // flat wooden paddle spoon for ice cream
+      g.add(solid(s => {
+        const f = Math.max(0, Math.min(1, (s - 0.35) / 0.5)), e = f * f * (3 - 2 * f);
+        return { y: -1.35 + 2.7 * s, cx: 0, w: (0.1 + 0.11 * e) * endRound(s, 0.04, 0.17), th: 0.046 * Math.max(0.55, endRound(s, 0.04, 0.1)), zc: 0.04 * (1 - s), dish: 0.025 * e, n: 5 };
+      }));
+    } else if (id === 'favda') {
+      // small shovel-shaped scoop: narrow handle, wide flat end with a straight front edge
+      g.add(solid(s => {
+        const f = Math.max(0, Math.min(1, (s - 0.42) / 0.3)), e = f * f * (3 - 2 * f);
+        return { y: -1.35 + 2.7 * s, cx: 0, w: (0.085 + 0.17 * e) * endRound(s, 0.04, 0.025), th: 0.046 * Math.max(0.55, endRound(s, 0.04, 0.02)), zc: 0.05 * (1 - s), dish: 0.04 * e, n: 6 - 1.5 * e };
+      }));
+    } else if (id === 'icestick1') {
+      g.add(solid(s => ({ y: 2.7 * s, cx: 0, w: 0.16 * endRound(s, 0.065, 0.065), th: 0.045 * Math.max(0.5, endRound(s, 0.065, 0.065)), zc: 0, n: 5 }), 120, 32));
+    } else if (id === 'icecup') {
+      // plain white paper ice cream cup: short, wide and tapered, with a rolled rim
+      const rb = 0.58, rt = 0.82, H = 0.86, r = y => rb + (rt - rb) * y / H;
+      g.add(lathe([[rb - 0.02, 0], [rb, 0.025], [rt, H]], M.cupWhite));
+      g.add(lathe([[rb - 0.03, 0.07], [rt - 0.02, H]], M.cupIn));
+      const rimM = mesh(new T.TorusGeometry(rt, 0.028, 14, 120), M.cupWhite); rimM.rotation.x = Math.PI / 2; rimM.position.y = H; g.add(rimM);
+      const fl = mesh(new T.CircleGeometry(rb - 0.03, 64), new T.MeshStandardMaterial({ color: 0xe9e4d9, roughness: 0.9 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.07; g.add(fl);
+      const bt = mesh(new T.CircleGeometry(rb - 0.02, 64), M.cupWhite); bt.rotation.x = Math.PI / 2; g.add(bt); g.userData.fit = 0.72;
     } else if (id === 'icestick') {
       const one = () => solid(s => ({ y: 2.7 * s, cx: 0, w: 0.16 * endRound(s, 0.065, 0.065), th: 0.045 * Math.max(0.5, endRound(s, 0.065, 0.065)), zc: 0, n: 5 }), 120, 32);
       [-22, -7.5, 7.5, 22].forEach((d, i) => { const p = new T.Group(); const s = one(); s.position.z = (i - 1.5) * 0.06; p.add(s); p.rotation.z = T.MathUtils.degToRad(d); p.position.y = -1.3; g.add(p); });
@@ -889,11 +991,11 @@ window.KC3D = (() => {
     }
     // centre it and stand it on the floor
     const box = new T.Box3().setFromObject(g), sz = box.getSize(new T.Vector3()), ct = box.getCenter(new T.Vector3());
-    const s = 2.7 / Math.max(sz.y, sz.x * 0.9, sz.z * 0.9);
+    const s = 2.7 * (g.userData.fit || 1) / Math.max(sz.y, sz.x * 0.9, sz.z * 0.9);
     g.scale.setScalar(s); g.position.set(-ct.x * s, -ct.y * s, -ct.z * s);
     const holder = new T.Group(); holder.add(g); holder.userData.floor = -sz.y * s / 2 - 0.02; holder.userData.flat = !!g.userData.flat; return holder;
   }
-  function size() { if (!R) return; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
+  function size() { if (!R || !R.renderer) return; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.renderer.setSize(w, h, false); R.camera.aspect = w / h; R.camera.updateProjectionMatrix(); }
   function setModel(id) {
     if (R.current) R.scene.remove(R.current);
     const m = R.cache[id] || (R.cache[id] = build(id)); R.current = m; R.scene.add(m);
@@ -908,7 +1010,7 @@ window.KC3D = (() => {
     pm.classList.add('loading3d');
     lib().then(() => {
       if (want !== id || pm.hidden) return;
-      if (!R) init();
+      if (!R || !R.renderer) init();
       size(); setModel(id); pm.classList.add('is3d'); pm.classList.remove('loading3d');
       if (!running) { running = true; tick(); }
     }).catch(() => { pm.classList.remove('is3d', 'loading3d'); });
@@ -916,7 +1018,54 @@ window.KC3D = (() => {
   function close() { running = false; want = null; }
   // set a viewing angle (degrees round and up), used for checking the models
   const view = (az, el) => { if (!R) return; const d = R.camera.position.length(), a = az * Math.PI / 180, e = el * Math.PI / 180; R.controls.autoRotate = false; R.camera.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a)); R.controls.update(); };
-  return { show, close, view, has: id => MODELS.has(id) && webgl() };
+  // the Sizes row: one WebGL canvas laid over the row; each visible card gets its model drawn inside its own box
+  function sizes(view, cv, cards) {
+    if (!webgl()) return false;
+    const pmEl = document.getElementById('pm'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let S = null, vis = false, on = false, last = 0;
+    const go = () => lib().then(() => { if (!S) setup(); if (!on && vis) { on = true; last = performance.now(); requestAnimationFrame(loop); } }).catch(() => view.classList.remove('gl'));
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) go(); }, { rootMargin: '300px 0px' }).observe(view);
+    function setup() {
+      const T = THREE; mats();
+      const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
+      r.setClearColor(0x000000, 0); r.autoClear = false;
+      const sc = new T.Scene();
+      sc.add(new T.HemisphereLight(0xfff3e0, 0xb89a70, 0.62));
+      const key = new T.DirectionalLight(0xfff8ee, 1.0); key.position.set(-3, 6, 4); sc.add(key);
+      const fill = new T.DirectionalLight(0xffe4bd, 0.35); fill.position.set(4, 2, -3); sc.add(fill);
+      const rim = new T.DirectionalLight(0xffffff, 0.3); rim.position.set(0, 3, -6); sc.add(rim);
+      const cam = new T.PerspectiveCamera(30, 1, 0.1, 100); cam.position.set(0, 0.95, 8.4); cam.lookAt(0, -0.05, 0);
+      cards.forEach((c, i) => {
+        const base = R.cache[c.m] || (R.cache[c.m] = build(c.m)), h = base.clone();
+        h.traverse(o => { o.castShadow = false; });
+        h.scale.setScalar(c.k); h.position.y = -1.3 - base.userData.floor * c.k; h.visible = false; sc.add(h);
+        c.obj = h; c.ry = still ? 0.6 : i * 0.7; c.drag = null;
+      });
+      S = { r, sc, cam, w: 0, h: 0 }; view.classList.add('gl');
+    }
+    function loop(now) {
+      if (!vis) { on = false; return; }
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!pmEl.hidden) return;
+      const { r, sc, cam } = S, w = view.clientWidth, h = view.clientHeight;
+      if (w !== S.w || h !== S.h) { S.w = w; S.h = h; r.setSize(w, h, false); }
+      r.setScissorTest(false); r.clear(); r.setScissorTest(true);
+      const vr = view.getBoundingClientRect();
+      for (const c of cards) {
+        if (!still && !c.drag) c.ry += dt * 0.55;
+        const b = c.el.getBoundingClientRect();
+        if (b.right < vr.left || b.left > vr.right || !b.width) continue;
+        const x = b.left - vr.left, y = vr.bottom - b.bottom;
+        r.setViewport(x, y, b.width, b.height); r.setScissor(x, y, b.width, b.height);
+        cam.aspect = b.width / b.height; cam.updateProjectionMatrix();
+        c.obj.rotation.y = c.ry; c.obj.visible = true; r.render(sc, cam); c.obj.visible = false;
+      }
+    }
+    return true;
+  }
+  return { show, close, view, sizes, has: id => MODELS.has(id) && webgl() };
 })();
 </script>
 <script>
@@ -980,18 +1129,19 @@ window.KC3D = (() => {
     if (p.img) { img.src = `img/card-${p.img}.webp`; img.alt = p.n; }
     $i('pmC').textContent = p.cat; $i('pmT').textContent = p.n; $i('pmD').textContent = p.d;
     $i('pmP').innerHTML = (p.pts || []).map(t => `<li>${t}</li>`).join('');
+    $i('pmS').innerHTML = window.__specHTML ? window.__specHTML(p) + (p.sz ? ' · Pack: <span class="tbc">to confirm</span>' : '') : '';
     const keys = visibleKeys(); $i('pmN').textContent = `${keys.indexOf(k) + 1} / ${keys.length}`;
     rx = 0; ry = dir ? dir * -40 : 0; zoom = 1; stage.classList.remove('zoom'); setSpin();
-    if (window.KC3D) { pm.classList.toggle('is3d', KC3D.has(p.img) && pm.classList.contains('is3d')); $i('pmHint').textContent = KC3D.has(p.img) ? 'Drag to turn it all the way round · pinch or scroll to zoom' : 'Drag to tilt it · double-tap to zoom'; $i('pmHint').style.opacity = ''; }
+    if (window.KC3D) { pm.classList.toggle('is3d', KC3D.has(p.m || p.img) && pm.classList.contains('is3d')); $i('pmHint').textContent = KC3D.has(p.m || p.img) ? 'Drag to turn it all the way round · pinch or scroll to zoom' : 'Drag to tilt it · double-tap to zoom'; $i('pmHint').style.opacity = ''; }
     if (dir) requestAnimationFrame(() => requestAnimationFrame(() => { ry = 0; setSpin(); }));
     info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
-    if (window.KC3D && !pm.hidden) KC3D.show(p.img);
+    if (window.KC3D && !pm.hidden) KC3D.show(p.m || p.img);
   }
-  function open(card) {
-    lastFocus = card; pm.hidden = false; fill(+card.dataset.k, 0); document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
+  function open(card, back) {
+    lastFocus = back || card; pm.hidden = false; fill(+card.dataset.k, 0); document.documentElement.classList.add('pm-lock'); if (window.__lenis) window.__lenis.stop();
     requestAnimationFrame(() => pm.classList.add('open'));
     // the product picture flies from the card into the pop-up
-    const from = card.querySelector('.pic');
+    const from = back ? null : card.querySelector('.pic');
     if (from && !reduceM) requestAnimationFrame(() => { const a = from.getBoundingClientRect(), b = img.getBoundingClientRect();
       if (b.width) img.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 620, easing: 'cubic-bezier(.2,.9,.25,1.05)' }); });
     setTimeout(() => pm.querySelector('.pm-x').focus(), 60);
@@ -1003,6 +1153,10 @@ window.KC3D = (() => {
   }
   function step(d) { const keys = visibleKeys(); const i = keys.indexOf(cur); fill(keys[(i + d + keys.length) % keys.length], d); }
   rangesEl.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c); });
+  // the Sizes row opens a product's pop-up too
+  window.__openProduct = (k, back) => { const c = rangesEl.querySelector(`.card[data-k="${k}"]`); if (!c) return;
+    if (c.closest('.range').classList.contains('gone')) chips.querySelector('[data-f="all"]').click();
+    open(c, back); };
   rangesEl.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(c); } });
   pm.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
   $i('pmPrev').addEventListener('click', () => step(-1)); $i('pmNext').addEventListener('click', () => step(1));
@@ -1026,6 +1180,93 @@ window.KC3D = (() => {
   // swipe left or right on the pop-up picture (phones) moves to the next product
   let sx = null; info.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
   info.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); sx = null; });
+})();
+</script>
+<script>
+// Sizes: one card per size, in a row that moves sideways. On a wide screen with a mouse the section holds still
+// while you scroll and the row slides across; on phones you swipe it. Every card has its own turning 3D model,
+// drawn to scale within its product (cups and glasses by volume, cutlery and sticks by length).
+(() => {
+  const P = window.__products || [], byName = n => P.findIndex(p => p.n === n);
+  const G = [
+    { p: 'Plastic glasses', cat: 'Plastic glass', m: 'glasses', u: 'ml', v: [120, 150, 200, 250, 300], k: v => Math.cbrt(v / 300) },
+    { p: 'Ice cream cup', cat: 'Ice cream cup', m: 'icecup', u: 'ml', v: [100, 130], k: v => 0.86 * Math.cbrt(v / 130) },
+    { p: 'Wooden spoon', cat: 'Wooden spoon', m: 'spoon', u: 'mm', v: [75, 140, 160, 165, [160, 'Roman']] },
+    { p: 'Wooden fork', cat: 'Wooden fork', m: 'fork', u: 'mm', v: [140, 160] },
+    { p: 'Wooden spork', cat: 'Wooden spork', m: 'spork', u: 'mm', v: [140, 160] },
+    { p: 'Ice cream spoon', cat: 'Ice cream spoon', m: 'icespoon', u: 'mm', v: [[95, 'Favda', 'favda'], 110] },
+    { p: 'Ice cream stick', cat: 'Ice cream stick', m: 'icestick1', u: 'mm', v: [93, 114, 140] }
+  ];
+  const sec = document.getElementById('sizes'), view = document.getElementById('szView'), track = document.getElementById('szTrack');
+  const chips = document.getElementById('szChips'), bar = document.getElementById('szBar'), hint = document.getElementById('szHint');
+  const prev = document.getElementById('szPrev'), next = document.getElementById('szNext');
+  const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [];
+  G.forEach((g, gi) => g.v.forEach((e, j) => {
+    const [v, note, m] = Array.isArray(e) ? e : [e];
+    const k = g.k ? g.k(v) : v / 165, pk = byName(g.p), prod = P[pk] || {};
+    cards.push({ g: gi, v, u: g.u, note: note || '', m: m || g.m, k, pk, cat: g.cat, img: prod.img, first: j === 0 });
+  }));
+  track.innerHTML = cards.map((c, i) => `
+    <article class="sz-card${c.first && i ? ' g0' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${c.cat}, ${c.v} ${c.u}${c.note ? ' ' + c.note : ''}: open the 360 degree view">
+      <div class="sz-stage" style="--k:${c.k.toFixed(3)}"><span class="sz-floor"></span>${c.first ? '<span class="sz-tag">360°</span>' : ''}
+        ${c.img ? `<img src="img/card-${c.img}.webp" alt="" loading="lazy">` : '<span class="sz-soon"><img src="img/logo.webp" alt="">Photo coming soon</span>'}</div>
+      <div class="sz-info"><span class="sz-cat">${c.cat}</span><b class="sz-val">${c.v}<small>${c.u}</small></b><span class="sz-note">${c.note}</span></div>
+    </article>`).join('');
+  const els = [...track.querySelectorAll('.sz-card')];
+  cards.forEach((c, i) => { c.card = els[i]; c.el = els[i].querySelector('.sz-stage'); });
+  chips.innerHTML = G.map((g, gi) => `<button type="button" data-g="${gi}">${g.cat} <span>${g.v.length}</span></button>`).join('');
+
+  const pinMode = !!(window.gsap && window.ScrollTrigger) && !reduceM && matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches && innerHeight >= 620;
+  const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const dist = () => Math.max(0, track.scrollWidth - view.clientWidth);
+  let st = null;
+  const curX = () => pinMode ? -(gsap.getProperty(track, 'x') || 0) : track.scrollLeft;
+  const goX = x => {
+    x = Math.max(0, Math.min(dist(), x));
+    if (pinMode && st) { const y = st.start + (dist() ? x / dist() : 0) * (st.end - st.start);
+      window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }); }
+    else track.scrollTo({ left: x, behavior: reduceM ? 'auto' : 'smooth' });
+  };
+  const indexAt = x => { let i = 0; els.forEach((e, j) => { if (e.offsetLeft - padL() <= x + 12) i = j; }); return i; };
+  const update = () => {
+    const d = dist(), x = curX(), vis = d ? view.clientWidth / track.scrollWidth : 1;
+    bar.style.width = (Math.min(1, vis) * 100).toFixed(1) + '%';
+    bar.style.transform = `translateX(${d ? (x / d) * ((1 / Math.min(1, vis)) - 1) * 100 : 0}%)`;
+    prev.disabled = x < 4; next.disabled = x > d - 4;
+    const g = x > d - 4 ? cards[cards.length - 1].g : cards[indexAt(x + 60)].g;
+    if (g === update.g) return; update.g = g;
+    chips.querySelectorAll('button').forEach(b => { const on = +b.dataset.g === g; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      if (on) chips.scrollTo({ left: b.offsetLeft - chips.offsetLeft - 8, behavior: reduceM ? 'auto' : 'smooth' }); });
+  };
+  const step = d => { const i = indexAt(curX()), n = Math.max(1, Math.floor(view.clientWidth / (els[0].offsetWidth + 18)) - 1);
+    const t = els[Math.max(0, Math.min(els.length - 1, i + d * n))]; goX(t.offsetLeft - padL()); };
+  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = cards.findIndex(c => c.g === +b.dataset.g); goX(els[i].offsetLeft - padL()); });
+
+  if (pinMode) {
+    sec.classList.add('pinmode'); view.classList.add('pinned'); hint.textContent = 'Scroll down to move sideways';
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', onUpdate: update, scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + Math.max(1, dist()), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: update, onRefresh: update } });
+    st = tw.scrollTrigger;
+    ScrollTrigger.refresh();
+  } else {
+    if (matchMedia('(hover: none)').matches) hint.textContent = 'Swipe sideways';
+    track.addEventListener('scroll', update, { passive: true });
+  }
+  addEventListener('resize', update); update();
+
+  // drag a model with the mouse to turn it; a tap or click opens the product's full 360° pop-up
+  let justDragged = false;
+  cards.forEach(c => {
+    let d = null;
+    c.el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; d = { x: e.clientX, ry: c.ry || 0, moved: false }; c.drag = d; c.el.setPointerCapture(e.pointerId); });
+    c.el.addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5) d.moved = true; c.ry = d.ry + dx * 0.013; });
+    const end = () => { if (!d) return; if (d.moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); } d = null; c.drag = null; };
+    c.el.addEventListener('pointerup', end); c.el.addEventListener('pointercancel', end);
+    c.card.addEventListener('click', () => { if (!justDragged && window.__openProduct) window.__openProduct(c.pk, c.card); });
+    c.card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.__openProduct) window.__openProduct(c.pk, c.card); } });
+  });
+  if (window.KC3D) KC3D.sizes(view, document.getElementById('szGl'), cards);
 })();
 </script>
 </body>
