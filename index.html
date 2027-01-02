@@ -1034,7 +1034,10 @@ window.KC3D = (() => {
       prof.push([0.0004, len / 2]);
       const geo = new T.LatheGeometry(prof.map(p => V2(p[0], p[1])), 20);
       const pick = new T.MeshStandardMaterial({ color: 0xcdb57a, roughness: 0.82 });
-      [[-0.45, 0.12, -0.16], [0.02, 0.32, 0.05], [0.48, -0.06, 0.1]].forEach(([x, z, r]) => { const st = mesh(geo, pick); st.rotation.x = -Math.PI / 2; st.rotation.z = r; st.position.set(x, rad, z); g.add(st); });
+      // a fan: eleven picks with their carved tops gathered near one point and their tips spreading out
+      for (let i = 0; i < 11; i++) { const arm = new T.Group(), st = mesh(geo, pick);
+        st.rotation.x = Math.PI / 2; st.position.set(0, rad, -(0.16 + len / 2)); arm.add(st);
+        arm.rotation.y = T.MathUtils.degToRad(-70 + 14 * i); arm.position.z = 1.1; g.add(arm); }
       g.userData.flat = true;
     } else if (id === 'skewer') {
       // smooth turned sticks: round, tapering to a fine point (both ends for toothpicks, one end for skewers)
