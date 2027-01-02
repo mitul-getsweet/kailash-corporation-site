@@ -1029,25 +1029,28 @@ window.KC3D = (() => {
       const bt2 = new T.CanvasTexture(fc); bt2.wrapS = bt2.wrapT = T.RepeatWrapping; bt2.repeat.set(6, 3);
       const cloth = new T.MeshStandardMaterial({ map: ft, bumpMap: bt2, bumpScale: 0.03, roughness: 0.96, side: T.DoubleSide });
       const wav = (a, b) => Math.sin(a * 7 + b * 3) * 0.5 + Math.sin(a * 13 - b * 5 + 1.3) * 0.3 + Math.sin(a * 23 + b * 11 + 0.7) * 0.2;
-      const R0 = 1.2, HT = 1.05, rim = 0.86;
-      const dome = new T.SphereGeometry(1, 160, 64, 0, Math.PI * 2, 0, Math.PI / 2), pa = dome.attributes.position, v = new T.Vector3();
+      // the fabric runs over the crown, round the puffy edge and back underneath to an oval opening,
+      // pleating in as it is gathered by the elastic; the cap lies tipped back so the opening faces you
+      const R0 = 1.25, HT = 0.72, PH = Math.PI * 0.81, SX = 1.3, SZ = 1.0;
+      const dome = new T.SphereGeometry(1, 180, 90, 0, Math.PI * 2, 0, PH), pa = dome.attributes.position, v = new T.Vector3();
+      const sst = (a0, a1, x) => { const t = Math.max(0, Math.min(1, (x - a0) / (a1 - a0))); return t * t * (3 - 2 * t); };
+      let yOpen = 0, rOpen = 0;
       for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i);
-        const th = Math.atan2(v.z, v.x), ph = Math.acos(Math.max(-1, Math.min(1, v.y))), t = ph / (Math.PI / 2);     // t: 0 at the crown, 1 at the rim
-        const gather = Math.pow(t, 4.5), puff = 1 + 0.07 * Math.sin(Math.PI * t);
-        let rad = R0 * puff * (1 - (1 - rim) * gather) * (1 + 0.03 * wav(th, t * 4) * t);
-        rad *= 1 - 0.045 * gather * (0.5 + 0.5 * Math.sin(th * 90));                 // small pleats where it is gathered
-        const h = HT * Math.cos(ph) * (1 + 0.035 * wav(th + 2, t * 3) * t);
-        const k = Math.sin(ph); pa.setXYZ(i, Math.cos(th) * k * rad, 0.12 + h, Math.sin(th) * k * rad); }
-      dome.computeVertexNormals(); g.add(mesh(dome, cloth));
-      // elastic band: a ruffled ring with a short frill below it
-      const band = new T.TorusGeometry(R0 * rim, 0.055, 12, 360), pb = band.attributes.position;
-      for (let i = 0; i < pb.count; i++) { v.fromBufferAttribute(pb, i); const th = Math.atan2(v.y, v.x), s2 = 1 + 0.012 * Math.sin(th * 90);
-        pb.setXYZ(i, v.x * s2, v.y * s2, v.z + 0.012 * Math.sin(th * 90 + 1)); }
-      band.computeVertexNormals(); const bm = mesh(band, cloth); bm.rotation.x = Math.PI / 2; bm.position.y = 0.12; g.add(bm);
-      const frill = new T.CylinderGeometry(R0 * rim * 1.0, R0 * rim * 1.04, 0.1, 360, 2, true), pf = frill.attributes.position;
-      for (let i = 0; i < pf.count; i++) { v.fromBufferAttribute(pf, i); const th = Math.atan2(v.z, v.x), low = 0.5 - v.y / 0.1, s2 = 1 + 0.02 * low * Math.sin(th * 90);
-        pf.setXYZ(i, v.x * s2, v.y, v.z * s2); }
-      frill.computeVertexNormals(); const fm = mesh(frill, cloth); fm.position.y = 0.05; g.add(fm);
+        const th = Math.atan2(v.z, v.x), ph = Math.acos(Math.max(-1, Math.min(1, v.y))), t = ph / PH;
+        const under = sst(0.5, 1, t);                                           // 0 over the top, 1 at the opening
+        let rad = R0 * (1 + 0.04 * Math.sin(Math.PI * Math.min(1, t * 1.4))) * (1 + 0.028 * wav(th, t * 5) * Math.min(1, t * 2));
+        rad *= 1 - 0.11 * under * Math.pow(0.5 + 0.5 * Math.sin(th * 56), 1.5);            // pleats running in to the elastic
+        const c = Math.cos(ph), y = c > 0 ? HT * c : HT * 0.42 * c;
+        const k = Math.sin(ph);
+        pa.setXYZ(i, Math.cos(th) * k * rad * SX, y + 0.02 * wav(th + 1, t * 4) * Math.min(1, t * 2), Math.sin(th) * k * rad * SZ);
+        if (t > 0.999) { yOpen = y; rOpen = k * R0; } }
+      dome.computeVertexNormals(); const cap = new T.Group(); cap.add(mesh(dome, cloth));
+      // gathered elastic round the opening
+      const band = new T.TorusGeometry(rOpen * 0.99, 0.05, 12, 360), pb = band.attributes.position;
+      for (let i = 0; i < pb.count; i++) { v.fromBufferAttribute(pb, i); const th = Math.atan2(v.y, v.x), s2 = 1 + 0.012 * Math.sin(th * 80);
+        pb.setXYZ(i, v.x * s2 * SX, v.y * s2 * SZ, v.z + 0.015 * Math.sin(th * 80 + 1)); }
+      band.computeVertexNormals(); const bm = mesh(band, cloth); bm.rotation.x = Math.PI / 2; bm.position.y = yOpen; cap.add(bm);
+      cap.rotation.x = -2.85; g.add(cap); g.userData.precise = true;
     } else if (id === 'stirrer') {
       // flat birch stirrers with rounded ends in three lengths, lying in a row lined up at one end
       const one = (L, w) => board(profile(-L / 2, L / 2, y => w * endCap(y, -L / 2, w) * endCap(-y, -L / 2, w), 140));
@@ -1123,7 +1126,10 @@ window.KC3D = (() => {
       const hole = mesh(new T.CircleGeometry(0.1, 32), new T.MeshStandardMaterial({ color: 0x000000, roughness: 0.8 })); hole.rotation.x = -Math.PI / 2; hole.position.set(0.3, H + 0.499, 0); g.add(hole);
     }
     // centre it and stand it on the floor
-    const box = new T.Box3().setFromObject(g), sz = box.getSize(new T.Vector3()), ct = box.getCenter(new T.Vector3());
+    let box = new T.Box3().setFromObject(g);
+    if (g.userData.precise) { box = new T.Box3(); g.updateMatrixWorld(true); const p = new T.Vector3();   // exact box for tipped shapes
+      g.traverse(o => { if (o.isMesh) { const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) box.expandByPoint(p.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld)); } }); }
+    const sz = box.getSize(new T.Vector3()), ct = box.getCenter(new T.Vector3());
     const s = 2.7 / Math.max(sz.y, sz.x * 0.9, sz.z * 0.9);
     g.scale.setScalar(s); g.position.set(-ct.x * s, -ct.y * s, -ct.z * s);
     const holder = new T.Group(); holder.add(g); holder.userData.floor = -sz.y * s / 2 - 0.02; holder.userData.flat = !!g.userData.flat; return holder;
