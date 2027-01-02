@@ -751,6 +751,7 @@ window.KC3D = (() => {
     R.mat = {
       wood: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1 / 0.5, 1 / 2.8, grain), color: 0xf0d2a8, roughness: 0.6 }),
       woodStick: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1, 1.2, grain), color: 0xf0d2a8, roughness: 0.6 }),
+      woodSurf: new T.MeshStandardMaterial({ map: tex('img/tex-wood.webp', 1, 1, grain), color: 0xf0d2a8, roughness: 0.55, side: T.DoubleSide }),
       ripple: new T.MeshStandardMaterial({ map: tex('img/tex-ripple.webp', 3, 1, ripples), roughness: 0.88 }),
       cream: new T.MeshStandardMaterial({ color: 0xf1e8d6, roughness: 0.8 }),
       paperIn: new T.MeshStandardMaterial({ color: 0xd8c29c, roughness: 0.9, side: T.BackSide }),
@@ -781,34 +782,61 @@ window.KC3D = (() => {
 
   function build(id) {
     const T = THREE, M = R.mat, g = new T.Group();
+    // cutlery and sticks are built as smooth solids along their length: at each step a rounded cross-section
+    // with its own width, thickness, bend and (for the spoon) a dish, so bowls are hollow and necks taper smoothly
+    const smax = (a, b, k) => { const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k)); return a * (1 - h) + b * h + k * h * (1 - h); };
+    const sp = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+    const solid = (f, N = 160, Mr = 40) => {
+      const pos = [], uv = [], idx = [];
+      for (let i = 0; i <= N; i++) {
+        const q = f(i / N);
+        for (let j = 0; j <= Mr; j++) {
+          const ph = j / Mr * Math.PI * 2, px = sp(Math.cos(ph), 2 / q.n), pz = sp(Math.sin(ph), 2 / q.n);
+          const x = q.cx + q.w * px;
+          const edge = q.taper ? 1 - q.taper * Math.max(0, px) : 1;           // thinner towards a cutting edge
+          const z = q.zc + q.th / 2 * pz * edge - (q.dish || 0) * (1 - px * px);
+          pos.push(x, q.y, z); uv.push(x * 1.6 + 0.5, q.y / 2.8 + 0.5);
+        }
+      }
+      for (let i = 0; i < N; i++) for (let j = 0; j < Mr; j++) { const a = i * (Mr + 1) + j, b = a + Mr + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      return mesh(g, M.woodSurf);
+    };
+    const endRound = (s, a, b) => { let k = 1; if (s < a) k = Math.sqrt(Math.max(0, 1 - ((a - s) / a) ** 2)); if (s > 1 - b) k = Math.min(k, Math.sqrt(Math.max(0, 1 - ((s - (1 - b)) / b) ** 2))); return k; };
+    // shared handle: wider at the end, narrowing to the neck, with a gentle rise towards the end
+    const handle = s => 0.118 - 0.05 * Math.min(1, s / 0.6);
+    const bend = s => 0.2 * (1 - s) ** 2 - 0.06;
     if (id === 'spoon') {
-      const c = 0.82, ry = 0.53, rx = 0.34;
-      const geo = extrude(profile(-1.35, c + ry, y => Math.max(y <= 0.5 ? handleW(y) : 0, Math.abs(y - c) <= ry ? rx * Math.sqrt(1 - ((y - c) / ry) ** 2) : 0)));
-      const pos = geo.attributes.position;   // dish the bowl a little
-      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), d = (x / rx) ** 2 + ((y - c) / ry) ** 2; if (d < 1) pos.setZ(i, pos.getZ(i) - 0.11 * (1 - d)); }
-      geo.computeVertexNormals(); g.add(mesh(geo, M.wood));
+      const sc = 0.8, hl = 0.2;
+      g.add(solid(s => {
+        const bb = Math.abs(s - sc) < hl ? Math.sqrt(1 - ((s - sc) / hl) ** 2) : 0;
+        const w = smax(s < 0.86 ? handle(s) : 0, 0.34 * bb, 0.04) * endRound(s, 0.03, 0.001);
+        const inBowl = Math.max(0, Math.min(1, (s - 0.58) / 0.08));
+        return { y: -1.35 + 2.7 * s, cx: 0, w: Math.max(w, 0.0005), th: (0.075 - 0.03 * inBowl) * Math.max(0.35, endRound(s, 0.03, 0.02)), zc: bend(s), dish: 0.12 * bb * bb, n: 4 - 1.4 * inBowl };
+      }));
     } else if (id === 'fork') {
-      const pts = [];
-      for (let i = 0; i <= 120; i++) { const y = -1.35 + 1.6 * i / 120; pts.push([handleW(y), y]); }
-      pts.push([0.23, 0.6]);
-      const tw = 0.075, gap = (0.46 - 4 * tw) / 3;
-      for (let t = 0; t < 4; t++) { const xr = 0.23 - t * (tw + gap), xl = xr - tw;
-        pts.push([xr, 1.28], [(xr + xl) / 2, 1.35], [xl, 1.28]); if (t < 3) pts.push([xl, 0.78], [xl - gap, 0.78]); }
-      pts.push([-0.23, 0.6]);
-      for (let i = 120; i >= 0; i--) { const y = -1.35 + 1.6 * i / 120; pts.push([-handleW(y), y]); }
-      g.add(mesh(extrude(pts), M.wood));
+      g.add(solid(s => {
+        const head = Math.max(0, Math.min(1, (s - 0.5) / 0.24)), hs = head * head * (3 - 2 * head);
+        let w = handle(Math.min(s, 0.6)) * (1 - hs) + 0.23 * hs;
+        w *= endRound(s, 0.03, 0.02);
+        return { y: -1.35 + 2.0 * s, cx: 0, w: Math.max(w, 0.0005), th: (0.072 - 0.022 * hs) * Math.max(0.4, endRound(s, 0.03, 0.0001)), zc: bend(s) - 0.03 * hs, dish: 0.035 * hs, n: 4 };
+      }));
+      const tw = 0.04;
+      [-0.17, -0.057, 0.057, 0.17].forEach(x0 => g.add(solid(s => ({ y: 0.56 + 0.66 * s, cx: x0 * (1 - 0.06 * s), w: tw * (1 - 0.3 * s + (s < 0.16 ? 0.55 * (1 - s / 0.16) ** 2 : 0)) * endRound(s, 0.001, 0.1), th: 0.05 * (1 - 0.3 * s) * Math.max(0.5, endRound(s, 0.001, 0.08)), zc: bend(1) - 0.03 - 0.035 * (1 - (x0 / 0.23) ** 2) - 0.06 * s * s, dish: 0, n: 3 }), 60, 24)));
     } else if (id === 'knife') {
-      const pts = [];
-      for (let i = 0; i <= 120; i++) { const y = -1.35 + 1.55 * i / 120; pts.push([handleW(y), y]); }
-      for (let y = 0.22; y <= 1.05; y += 0.02) { const k = Math.round((y - 0.22) / 0.02); pts.push([0.135 + (k % 2 ? 0.012 : 0) + 0.02 * Math.min(1, (y - 0.22) / 0.3), y]); }
-      for (let i = 1; i <= 16; i++) { const a = i / 16 * Math.PI / 2; pts.push([0.155 * Math.cos(a), 1.05 + 0.3 * Math.sin(a)]); }
-      pts.push([-0.1, 1.3], [-0.1, 0.2]);
-      for (let i = 120; i >= 0; i--) { const y = -1.35 + 1.55 * i / 120; pts.push([-handleW(y), y]); }
-      g.add(mesh(extrude(pts, 0.05), M.wood));
+      g.add(solid(s => {
+        const bl = Math.max(0, Math.min(1, (s - 0.5) / 0.1)), b3 = bl * bl * (3 - 2 * bl);
+        const xl = -0.095, tip = s > 0.86 ? Math.sqrt(Math.max(0, 1 - ((s - 0.86) / 0.14) ** 2)) : 1;
+        let xr = 0.12 + 0.015 * Math.min(1, Math.max(0, (s - 0.55) / 0.2));
+        if (s > 0.56 && s < 0.86) xr += 0.007 * Math.sin(s * 420);                  // serrated edge
+        const bladeL = xl + (0.02 - xl) * (1 - tip) * 0.2, bladeR = bladeL + (xr - bladeL) * tip;
+        const hw = handle(Math.min(s, 0.6)) * endRound(s, 0.03, 0.0001);
+        const cx = (bladeL + bladeR) / 2 * b3, w = hw * (1 - b3) + Math.max(0.0005, (bladeR - bladeL) / 2) * b3;
+        return { y: -1.35 + 2.7 * s, cx, w, th: (0.07 - 0.03 * b3) * Math.max(0.3, endRound(s, 0.03, 0.03)), zc: bend(s), taper: 0.75 * b3, n: 4 };
+      }));
     } else if (id === 'icestick') {
-      const one = () => { const s = new T.Shape(), w = 0.17, h = 1.1; s.moveTo(-w, -h); s.lineTo(-w, h); s.absarc(0, h, w, Math.PI, 0, true); s.lineTo(w, -h); s.absarc(0, -h, w, 0, Math.PI, true);
-        const geo = new T.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 20 }); geo.translate(0, 1.1 + 0.17, -0.025); return mesh(geo, M.wood); };
-      [-14, 0, 14].forEach((d, i) => { const p = new T.Group(); const s = one(); s.position.z = (i - 1) * 0.08; p.add(s); p.rotation.z = T.MathUtils.degToRad(d); p.position.y = -1.3; g.add(p); });
+      const one = () => solid(s => ({ y: 2.6 * s, cx: 0, w: 0.17 * endRound(s, 0.07, 0.07), th: 0.055 * Math.max(0.5, endRound(s, 0.07, 0.07)), zc: 0, n: 5 }), 120, 32);
+      [-14, 0, 14].forEach((d, i) => { const p = new T.Group(); const s = one(); s.position.z = (i - 1) * 0.07; p.add(s); p.rotation.z = T.MathUtils.degToRad(d); p.position.y = -1.3; g.add(p); });
     } else if (id === 'toothpick' || id === 'skewer') {
       const sk = id === 'skewer', n = sk ? 5 : 9, rad = sk ? 0.03 : 0.018, len = sk ? 3.2 : 2.4;
       const stick = () => { const s = new T.Group();
@@ -873,7 +901,9 @@ window.KC3D = (() => {
     }).catch(() => { pm.classList.remove('is3d', 'loading3d'); });
   }
   function close() { running = false; want = null; }
-  return { show, close, has: id => MODELS.has(id) && webgl() };
+  // set a viewing angle (degrees round and up), used for checking the models
+  const view = (az, el) => { if (!R) return; const d = R.camera.position.length(), a = az * Math.PI / 180, e = el * Math.PI / 180; R.controls.autoRotate = false; R.camera.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a)); R.controls.update(); };
+  return { show, close, view, has: id => MODELS.has(id) && webgl() };
 })();
 </script>
 <script>
