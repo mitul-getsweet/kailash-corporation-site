@@ -785,7 +785,7 @@ if (!window.gsap || !window.ScrollTrigger) {
 // Real 3D product models for the pop-up, so a product can be turned all the way round.
 // Three.js loads only when a pop-up with a model opens. Products without a model keep the photo with its drag-tilt.
 window.KC3D = (() => {
-  const MODELS = new Set(['straws', 'cups', 'glasses', 'spoon', 'fork', 'knife', 'icestick', 'toothpick', 'skewer', 'spork', 'icespoon', 'favda', 'stirrer']);
+  const MODELS = new Set(['straws', 'cups', 'glasses', 'spoon', 'fork', 'knife', 'icestick', 'toothpick', 'skewer', 'spork', 'icespoon', 'favda', 'stirrer', 'cap']);
   const pm = document.getElementById('pm'), stage = document.getElementById('pmStage'), hint = document.getElementById('pmHint');
   let libP = null, R = null, want = null, running = false, glOK = null;
   const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
@@ -1017,6 +1017,37 @@ window.KC3D = (() => {
       g.add(sweep(t => { const y = -1.35 + 2.7 * t, cap = endCap(y, -1.35, 0.135), c = y < -1.215 ? 0 : (leftX(y) + rightX(y)) / 2, hw_ = y < -1.215 ? 0.135 * cap : (rightX(y) - leftX(y)) / 2;
         const blade = sstep((y + 0.1) / 0.5);
         return { y, L: c - hw_, R: c + hw_, th: TH * (1 - 0.35 * blade) * Math.max(0.45, Math.min(1, hw_ / 0.05)), tl: 0.6 * blade }; }, 320, 48), engrave(...ENGY));
+    } else if (id === 'cap') {
+      // white non-woven bouffant cap: a soft puffy dome gathered into a ruffled elastic band
+      const fc = document.createElement('canvas'); fc.width = fc.height = 1024; const fg = fc.getContext('2d');
+      fg.fillStyle = '#f3f2ee'; fg.fillRect(0, 0, 1024, 1024);
+      const rr = (() => { let a = 11; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+      for (let i = 0; i < 2600; i++) { const x = rr() * 1024, y = rr() * 1024, a = rr() * Math.PI * 2, l = 30 + rr() * 90;
+        fg.strokeStyle = rr() < 0.55 ? `rgba(105,105,100,${0.1 + rr() * 0.14})` : `rgba(255,255,255,${0.35 + rr() * 0.4})`; fg.lineWidth = 0.6 + rr() * 1.2;
+        fg.beginPath(); fg.moveTo(x, y); fg.quadraticCurveTo(x + Math.cos(a + 0.6) * l * 0.6, y + Math.sin(a + 0.6) * l * 0.6, x + Math.cos(a) * l, y + Math.sin(a) * l); fg.stroke(); }
+      const ft = new T.CanvasTexture(fc); ft.encoding = T.sRGBEncoding; ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(6, 3); ft.anisotropy = 4;
+      const bt2 = new T.CanvasTexture(fc); bt2.wrapS = bt2.wrapT = T.RepeatWrapping; bt2.repeat.set(6, 3);
+      const cloth = new T.MeshStandardMaterial({ map: ft, bumpMap: bt2, bumpScale: 0.03, roughness: 0.96, side: T.DoubleSide });
+      const wav = (a, b) => Math.sin(a * 7 + b * 3) * 0.5 + Math.sin(a * 13 - b * 5 + 1.3) * 0.3 + Math.sin(a * 23 + b * 11 + 0.7) * 0.2;
+      const R0 = 1.2, HT = 1.05, rim = 0.86;
+      const dome = new T.SphereGeometry(1, 160, 64, 0, Math.PI * 2, 0, Math.PI / 2), pa = dome.attributes.position, v = new T.Vector3();
+      for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i);
+        const th = Math.atan2(v.z, v.x), ph = Math.acos(Math.max(-1, Math.min(1, v.y))), t = ph / (Math.PI / 2);     // t: 0 at the crown, 1 at the rim
+        const gather = Math.pow(t, 4.5), puff = 1 + 0.07 * Math.sin(Math.PI * t);
+        let rad = R0 * puff * (1 - (1 - rim) * gather) * (1 + 0.03 * wav(th, t * 4) * t);
+        rad *= 1 - 0.045 * gather * (0.5 + 0.5 * Math.sin(th * 90));                 // small pleats where it is gathered
+        const h = HT * Math.cos(ph) * (1 + 0.035 * wav(th + 2, t * 3) * t);
+        const k = Math.sin(ph); pa.setXYZ(i, Math.cos(th) * k * rad, 0.12 + h, Math.sin(th) * k * rad); }
+      dome.computeVertexNormals(); g.add(mesh(dome, cloth));
+      // elastic band: a ruffled ring with a short frill below it
+      const band = new T.TorusGeometry(R0 * rim, 0.055, 12, 360), pb = band.attributes.position;
+      for (let i = 0; i < pb.count; i++) { v.fromBufferAttribute(pb, i); const th = Math.atan2(v.y, v.x), s2 = 1 + 0.012 * Math.sin(th * 90);
+        pb.setXYZ(i, v.x * s2, v.y * s2, v.z + 0.012 * Math.sin(th * 90 + 1)); }
+      band.computeVertexNormals(); const bm = mesh(band, cloth); bm.rotation.x = Math.PI / 2; bm.position.y = 0.12; g.add(bm);
+      const frill = new T.CylinderGeometry(R0 * rim * 1.0, R0 * rim * 1.04, 0.1, 360, 2, true), pf = frill.attributes.position;
+      for (let i = 0; i < pf.count; i++) { v.fromBufferAttribute(pf, i); const th = Math.atan2(v.z, v.x), low = 0.5 - v.y / 0.1, s2 = 1 + 0.02 * low * Math.sin(th * 90);
+        pf.setXYZ(i, v.x * s2, v.y, v.z * s2); }
+      frill.computeVertexNormals(); const fm = mesh(frill, cloth); fm.position.y = 0.05; g.add(fm);
     } else if (id === 'stirrer') {
       // flat birch stirrers with rounded ends in three lengths, lying in a row lined up at one end
       const one = (L, w) => board(profile(-L / 2, L / 2, y => w * endCap(y, -L / 2, w) * endCap(-y, -L / 2, w), 140));
